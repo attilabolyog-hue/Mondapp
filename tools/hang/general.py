@@ -27,6 +27,7 @@ else:
         w, _ = s.synthesize(t, voice_style=st, lang='hu', total_steps=12, speed=(.9, .8, 1)[k // 5 % 3]); return np.asarray(w, np.float32).reshape(-1), s.sample_rate
 
 import librosa
+from sziszeg import hiba, SR as SZR
 from faster_whisper import WhisperModel
 asr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4)
 num = {'0': 'nulla', '1': 'egy', '2': 'kettő', '3': 'három', '4': 'négy', '5': 'öt', '6': 'hat', '7': 'hét', '8': 'nyolc', '9': 'kilenc', '10': 'tíz'}
@@ -50,9 +51,9 @@ for it in items:
     for k in range(TRIES if old is None else 15):
         w, sr = tts(say, k); w = trim(w, sr)
         seg, _ = asr.transcribe(librosa.resample(w, orig_sr=sr, target_sr=16000), language='hu', beam_size=5, condition_on_previous_text=False, initial_prompt=None if old is None else 'Egy magyar szó következik.')
-        h = ' '.join(q.text for q in seg).strip(); c = cer(norm(say), norm(h))
+        h = ' '.join(q.text for q in seg).strip(); c = cer(norm(say), norm(h)) + hiba(t, librosa.resample(w, orig_sr=sr, target_sr=SZR))
         if best is None or c < best[0]: best = (c, h, w, sr)
-        if c == 0: break
+        if c < .02: break
     if old is not None and best[0] >= old: continue
     f = hashlib.sha1((t if old is None else t + '#2').encode()).hexdigest()[:10]; sf.write(f'{f}.wav', best[2], best[3])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{f}.wav', '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', '-application', 'voip', str(out / f'{f}.ogg')], check=True); Path(f'{f}.wav').unlink()

@@ -3,3 +3,4 @@ android/**/build/
 android/.gradle/
 *.p12
 _*.html
+__pycache__/

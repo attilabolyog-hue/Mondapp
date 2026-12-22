@@ -35,7 +35,8 @@ try { add(JSON.parse(src('tools/hang/felulet.json'))); } catch { }       // a fe
 
 const say = t => t.replace(/[„”"]/g, '').replace(/\s*…[.!?]*$/, ',').replace(/\s*…\s*/g, ', ').replace(/^, /, '').replace(/\b112\b/g, 'száztizenkettő').replace(/\bWC\b/g, 'vécé').replace(/[:;]+$/, ',').trim();
 let have = {}; try { have = JSON.parse(src('hang/lista.json')); } catch { }
-const list = [...out].filter(([k]) => !have[k] && !/^[bcdfghjklmnpqrstvwxz]$/.test(k)).map(([, t]) => ({t, ...(say(t) !== t && {m: say(t)})}));
+const csakUjra = /csak ujra/.test(src('tools/hang/keres.txt'));        // keres.txt: „csak ujra” → csak az ujra.json, az új szövegek nem
+const list = [...out].filter(([k]) => !csakUjra && !have[k] && !/^[bcdfghjklmnpqrstvwxz]$/.test(k)).map(([, t]) => ({t, ...(say(t) !== t && {m: say(t)})}));
 try { for (const x of JSON.parse(src('tools/hang/ujra.json'))) list.push({...x, ...(say(x.t) !== x.t && {m: say(x.t)})}); } catch { }   // gyengén sikerült felvételek újra
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(list));
 console.log('szöveg', out.size, 'új', list.length, 'betű', list.reduce((a, x) => a + x.t.length, 0));
