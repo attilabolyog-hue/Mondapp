@@ -493,7 +493,7 @@ $('recPrev').onclick = () => recStep(-1);
 $('recNext').onclick = () => recStep(1);
 home();
 idb('readonly', s => s.getAllKeys()).then(k => { have = new Set(k); if (!$('home').hidden) home(); }).catch(() => {});
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && !window.Nativ && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 
 // Önellenőrzés: index.html#test → konzol
 if (location.hash === '#test') {
