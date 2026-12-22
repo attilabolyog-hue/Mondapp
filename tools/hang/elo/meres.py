@@ -7,7 +7,7 @@ texts, out = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')), Path(sys
 SR = 44100
 
 class Modell:
-    def __init__(s, d, porog='1'):
+    def __init__(s, d, porog='0'):
         import onnxruntime as ort
         o = ort.SessionOptions(); o.intra_op_num_threads = 4; o.add_session_config_entry('session.intra_op.allow_spinning', porog); t = time.time(); d = Path(d)
         s.dp, s.te, s.ve, s.vo = (ort.InferenceSession(str(d / f'{f}.onnx'), o, providers=['CPUExecutionProvider']) for f in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder'))
@@ -41,7 +41,7 @@ else:
         for t in (texts[0][:14], texts[0], ' '.join(texts[5:7])): q = [g(t, steps, k) for k in range(5)]; print('idő: szálak', 'pörögnek' if p == '1' else 'alszanak', round(len(q[0][0]) / SR, 1), 'mp hang', round(float(np.median([x[1] for x in q])), 2), 'mp alatt')
 import torch
 from faster_whisper import WhisperModel
-asr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4); mos = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True)
+asr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4); mos = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True, skip_validation=True)
 for r in rows:
     x = librosa.resample(r.pop('w'), orig_sr=r.pop('sr'), target_sr=16000); seg, _ = asr.transcribe(x, language='hu', beam_size=5, condition_on_previous_text=False)
     r.update(h=' '.join(q.text for q in seg).strip(), mos=round(float(mos(torch.from_numpy(x).unsqueeze(0), 16000)), 2), sec=round(len(x) / 16000, 2))
