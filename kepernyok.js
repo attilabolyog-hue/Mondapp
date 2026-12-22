@@ -25,7 +25,7 @@ kepernyok.ma = () => {
   <button class="het" data-a="napjaim"><em>${sorozat() > 1 ? `Napjaim: ${sorozat()} napja kitartasz` : 'Napjaim'}${ik('jobbra')}</em><div>${['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'].map((x, i) => { const k = ma - het + i; return `<span class="${i === het ? 'm' : ''}">${i > het ? '<i class="vonal"></i>' : napszaj(S.days[k] || 0, 40)}${x}</span>`; }).join('')}</div></button></div>`);
   gombok(el, {
     csalad: () => nyit('csalad'), beszel: () => nyit('beszel'), napjaim: () => nyit('napjaim'),
-    kezd: b => { H.buzz('erint'); const r = $(b, 'svg'), innen = r.getBoundingClientRect(), k = marad > 0 ? marad : 10; nyit('gyak', {cim: 'nap', elemek: napi(k), innen, svg: r.cloneNode(true)}, null); },
+    kezd: b => { H.buzz('erint'); const r = $(b, 'svg'), innen = r.getBoundingClientRect(), k = marad > 0 ? marad : 10; nyit('gyak', {cim: 'nap', elemek: napi(k), innen, kepe: r.outerHTML}, null); },
   });
   return {el, szin: 'ma'};
 };
@@ -67,15 +67,15 @@ kepernyok.hang = ({kulcs, szo}) => {
   // A bemutató: a három lépés egymás után, mindegyiket fel is olvassa, a végén a hang. Bármilyen koppintás megszakítja.
   async function bemutat() {
     const t = ++fut, el_ = () => t === fut; H.hush();
-    for (let n = 0; n < 3; n++) { jel(n); const m = c.toStep(n, lassu), s = nema ? var_(1800) : H.speak(felolvas(kerdo()[n])); await Promise.all([m, s]); if (!el_()) return; await var_(lassu ? 700 : 350); if (!el_()) return; }
+    for (let n = 0; n < 3; n++) { jel(n); const m = c?.toStep(n, lassu), s = nema ? var_(1800) : H.speak(felolvas(kerdo()[n])); await Promise.all([m, s]); if (!el_()) return; await var_(lassu ? 700 : 350); if (!el_()) return; }
     await H.speak(hangja(), {rate: lassu ? .7 : 1});
   }
-  const valt = n => { if (n < 0 || n >= lista.length) return; i = n; H.buzz('erint'); fej(); c.setKey(k(), {play: false}); bemutat(); };
+  const valt = n => { if (n < 0 || n >= lista.length) return; i = n; H.buzz('erint'); fej(); c?.setKey(k(), {play: false}); bemutat(); };
   gombok(el, {
-    vissza: () => vissza(), nezet: () => { nezet = {oldal: 'szemben', szemben: 'fel', fel: 'oldal'}[nezet]; c.setView(nezet); nez(); },
+    vissza: () => vissza(), nezet: () => { nezet = {oldal: 'szemben', szemben: 'fel', fel: 'oldal'}[nezet]; c?.setView(nezet); nez(); },
     ujra: () => bemutat(), lassan: b => { lassu = !lassu; setOpt('lassu3d', lassu); b.classList.toggle('be', lassu); b.setAttribute('aria-pressed', lassu); bemutat(); },
-    elozo: () => valt(i - 1), kovetkezo: () => valt(i + 1), szol: () => { fut++; H.speak(hangja(), {rate: lassu ? .7 : 1}); c.toStep(2, lassu); jel(2); },
-    lepes: b => { fut++; const n = +b.dataset.i; jel(n); c.toStep(n, lassu); H.speak(felolvas(kerdo()[n])); },
+    elozo: () => valt(i - 1), kovetkezo: () => valt(i + 1), szol: () => { fut++; H.speak(hangja(), {rate: lassu ? .7 : 1}); c?.toStep(2, lassu); jel(2); },
+    lepes: b => { fut++; const n = +b.dataset.i; jel(n); c?.toStep(n, lassu); H.speak(felolvas(kerdo()[n])); },
     mondd: () => { fut++; H.hush(); if (szo) return vissza('mondd'); nyit('gyak', {cim: k(), elemek: hanghoz(k())}); },
   });
   // húzásra elfordul, elengedve visszaugrik
@@ -84,7 +84,8 @@ kepernyok.hang = ({kulcs, szo}) => {
   ter.addEventListener('pointermove', e => { if (d) sp.set(Math.max(-40, Math.min(40, d.s + (e.clientX - d.x) * .4))); });
   for (const n of ['pointerup', 'pointercancel']) ter.addEventListener(n, () => { if (d) { d = null; sp.to(0); } });
   fej(); nez(); jel(0);
-  return {el, szin: 'hang', be() { ter.style.height = $(el, '.lapos').offsetTop + 40 + 'px'; if (!c) c = S3.mount(ter, k(), {autoplay: false, view: nezet}); bemutat(); }, szunet() { fut++; H.hush(); }, folytat() { jel(0); }, ki() { fut++; c?.destroy(); }};
+  // előbb a lap jelenik meg, a modell utána töltődik
+  return {el, szin: 'hang', be() { ter.style.height = $(el, '.lapos').offsetTop + 40 + 'px'; if (c) return; requestAnimationFrame(() => setTimeout(() => { if (!el.isConnected || c) return; c = S3.mount(ter, k(), {autoplay: false, view: nezet}); ter.animate([{opacity: 0}, {}], {duration: 260}); bemutat(); }, 40)); }, szunet() { fut++; H.hush(); }, folytat() { jel(0); }, ki() { fut++; c?.destroy(); }};
 };
 // Egy hanghoz: előbb maga a hang, aztán rövid szavak, amelyek ezzel kezdődnek (vagy legalább benne van).
 function hanghoz(k) {
@@ -134,8 +135,8 @@ export function dicser(item) {
     return H.speak(egyet(r.cue > 1 ? P.sugassal : nehez ? P.kitartas : r.tries === 1 && Math.random() < .5 ? P.elsore : P.barmikor));
   };
 }
-kepernyok.gyak = ({cim, elemek, innen, svg}) => {
-  const el = keret('ma'), hely = $(el, '.rug'), hal = $(el, '.halad'), sor = elemek.map(i => ({i})), er = [], jo = []; let n = 0, m = null, kerdve = false, t0 = Date.now(), vege = false;
+kepernyok.gyak = ({cim, elemek, innen, kepe}) => {
+  const el = keret('ma'), hely = $(el, '.rug'), hal = $(el, '.halad'), sor = elemek.map(i => ({i})), er = [], jo = []; let n = 0, m = null, kerdve = false, t0 = Date.now(), vege = false, svg = null;
   const jelol = () => { hal.innerHTML = sor.map((x, k) => `<i class="${x.r ? x.r.skipped ? 'h' : 'k' : k === n ? 'm' : ''}"></i>`).join(''); };
   const kih = $(el, '[data-a=kihagy]');
   async function kov() {
@@ -157,20 +158,20 @@ kepernyok.gyak = ({cim, elemek, innen, svg}) => {
   gombok(el, {vege: () => vissza(), kihagy: () => m?.skip(), eleg: () => { H.speak(egyet(SEG.tired.vege)); kesz(); }, tovabb: () => { H.hush(); kov(); }});
   // a kezdőlap nagy szája lecsúszik, és ő lesz a mikrofon szája
   async function utazik() {
-    const c = $(m.gomb.el, 'svg').getBoundingClientRect(), f = $(el.parentElement, '#also'); if (calm() || !innen) return;
-    svg.removeAttribute('class'); svg.style.cssText = `position:fixed;left:${innen.left}px;top:${innen.top}px;width:${innen.width}px;height:${innen.height}px;transform-origin:0 0;z-index:4;pointer-events:none;will-change:transform`; document.body.append(svg); f && (f.style.zIndex = 6);
-    $(svg, '.felir')?.animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}); m.gomb.el.style.opacity = 0;
+    if (calm()) return; const g = m.gomb, c = $(g.el, 'svg').getBoundingClientRect(), d = h('<div class="nagy" aria-hidden="true"></div>'); svg = d;
+    d.style.cssText = `position:fixed;margin:0;left:${innen.left}px;top:${innen.top}px;width:${innen.width}px;height:${innen.height}px;transform-origin:0 0;z-index:4;pointer-events:none;will-change:transform`;
+    d.innerHTML = kepe.replaceAll('nszaj', 'nszaj2'); document.body.append(d); $(d, '.felir').animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}); g.nyitva(); g.el.style.opacity = 0;
     for (const e of [...el.children].filter(e => !e.contains(m.el))) e.animate([{opacity: 0}, {}], {duration: 260}); $$(m.el, ':scope > :not(.alj)').forEach(e => e.animate([{opacity: 0, transform: 'translateY(16px)'}, {}], {duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)'}));
-    await new Spring(0, x => { svg.style.transform = `translate(${(c.left - innen.left) * x}px,${(c.top - innen.top) * x}px) scale(${1 + (c.width / innen.width - 1) * x},${1 + (c.height / innen.height - 1) * x})`; }, {response: .5, eps: .002}).to(1);
-    m.gomb.el.style.opacity = ''; svg.remove();
+    await new Spring(0, x => { d.style.transform = `translate(${(c.left - innen.left) * x}px,${(c.top - innen.top) * x}px) scale(${1 + (c.width / innen.width - 1) * x},${1 + (c.height / innen.height - 1) * x})`; }, {response: .42, eps: .004}).to(1);
+    g.el.style.opacity = ''; $(g.el, '.mik').animate([{scale: .6, opacity: 0}, {}], {duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)'}); g.enged(); d.remove();
   }
   return {el, szin: 'ma', be() { if (!m && !vege) { H.awake(true); kov(); if (innen) utazik(); } }, szunet() { }, folytat(r) { m?.resume(r); }, ki() { vege = true; svg?.remove(); m?.stop(); H.awake(false); }};
 };
 
 // ---------- kész ----------
 kepernyok.kesz = ({jo, cim, mondat}) => {
-  const n = mai(), g = goal(), nap = n >= g, u = jo.filter(i => !i.elo), txt = mondat || (jo.length ? `Most ${jo.length} ${jo.some(i => i.t.includes(' ')) ? 'feladat' : 'szó'} sikerült.` : 'Holnap is lesz nap. Pihenj egyet!');
-  const el = h(`<div class="kep-er"><div class="nagy kis">${nagySzaj('', '', '').replace(/<g class="felir">.*<\/g>/s, '')}</div><h1>${nap ? 'Mára kész vagy.' : 'Megvan egy kör.'}</h1><p class="monda">${txt}${nap ? '' : ` Mára még ${g - n} van hátra, ha szeretnéd.`}</p>
+  const n = mai(), g = goal(), nap = n >= g, u = jo.filter(i => !i.elo), txt = mondat || (jo.length ? `${jo.length} ${jo.some(i => i.t.includes(' ')) ? 'feladat' : 'szó'} sikerült!` : 'Holnap is lesz nap. Pihenj egyet!');
+  const el = h(`<div class="kep-er"><div class="nagy kis">${nagySzaj('', '', '').replace(/<g class="felir">.*<\/g>/s, '')}</div><h1>${nap ? 'Mára kész vagy.' : 'Megvan egy kör.'}</h1><p class="monda">${txt}${nap ? '' : ` Mára még ${g - n} maradt.`}</p>
   <div class="keszlista rug">${u.slice(0, innerHeight < 681 ? 6 : 10).map(i => `<span>${i.t.length < 13 ? szajSvg(hangjai(i.t)[0], 34) : ''}${esc(i.t.length > 24 ? '' : i.t)}</span>`).join('')}</div>
   <button class="pir feher" data-a="meg">${nap ? 'Még tíz szó' : 'Folytassuk'}</button><button class="cta" data-a="kesz">Kész</button></div>`);
   gombok(el, {meg: () => csere('gyak', {cim: 'nap', elemek: napi(nap ? 10 : Math.max(3, g - n))}), kesz: () => vissza()});
@@ -185,7 +186,7 @@ kepernyok.napjaim = () => {
     const megy = Object.entries(S.snd).filter(([k, x]) => x.n >= 6 && x.bad / x.n < .15 && BETUI.includes(k) && !nh.includes(k)).sort((a, b) => a[1].bad / a[1].n - b[1].bad / b[1].n || b[1].n - a[1].n).slice(0, 3).map(e => e[0]);
     const hs = (c, l) => l.length ? `<div class="hsor"><span>${c}</span><div>${l.map(x => `<button data-a="hang" data-k="${x}">${szajSvg(x, 34)}${x}</button>`).join('')}</div></div>` : '';
     el.innerHTML = `<div class="sor"><button class="pir b" data-a="vissza">${ik('balra')}Ma</button><span class="sor"><button class="kor" data-a="b" aria-label="Előző hónap">${ik('balra')}</button><button class="kor" data-a="j" aria-label="Következő hónap"${ev === most.getFullYear() && ho === most.getMonth() ? ' disabled' : ''}>${ik('jobbra')}</button></span></div><h1>${cap(HO[ho])}</h1>
-    <div class="honap rug">${['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'].map(x => `<em>${x}</em>`).join('')}${'<i></i>'.repeat(el0)}${Array.from({length: db}, (_, k) => `<span class="${k + 1 === most.getDate() && ho === most.getMonth() && ev === most.getFullYear() ? 'm' : ''}">${n(k + 1) ? napszaj(n(k + 1), 30) : ''}<b style="grid-row:2">${k + 1}</b></span>`).join('')}</div>
+    <div class="honap rug">${['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'].map(x => `<em>${x}</em>`).join('')}${'<i></i>'.repeat(el0)}${Array.from({length: db}, (_, k) => `<span class="${k + 1 === most.getDate() && ho === most.getMonth() && ev === most.getFullYear() ? 'm' : n(k + 1) ? 'v' : ''}">${n(k + 1) ? napszaj(n(k + 1), 30) : ''}<b style="grid-row:2">${k + 1}</b></span>`).join('')}</div>
     <p class="monda">${volt ? `Ebben a hónapban ${volt} napon gyakoroltál.` : 'Ebben a hónapban még nem gyakoroltál.'}${s > 1 ? ` Most ${s} napja kitartasz.` : ''}</p>${hs('Jól megy', megy)}${hs('Ezt gyakoroljuk', nh)}`;
   };
   rajz(); gombok(el, {vissza: () => vissza(), b: () => { if (--ho < 0) { ho = 11; ev--; } rajz(); }, j: () => { if (++ho > 11) { ho = 0; ev++; } rajz(); }, hang: b => nyit('hang', {kulcs: b.dataset.k})});

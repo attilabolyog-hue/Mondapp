@@ -90,7 +90,7 @@ köd|0,3,f|🌫️|Ősszel sűrű, alig látni benne.
 hold|2,0,v|🌙|Éjjel világít az égen.
 hó|2,0,f|❄️|Télen esik, fehér és hideg.`),
 rejtveny('A család', 1, `
-unoka|0,2,f||A gyermekem gyermeke.
+unoka|0,2,f||A gyerekem gyereke.
 baba|1,0,f|👶|Egészen kicsi gyerek.
 apa|4,0,v|👨|Nem anya, hanem …`),
 rejtveny('Gyümölcsök', 2, `
@@ -191,10 +191,10 @@ Ha kimondom a nevét, máris vége. Mi az?|csend|ének,tánc|a csend||4`)
 
 // cím|kép|szint|kimondandó mondat|lépés > [ami a következőhöz kell] lépés > …
 const sorrend = rows(`
-Kávézás|☕|1|Megiszom a kávét.|Megfőzöm a kávét. > [kész kávé] Kitöltöm a kész kávét. > [teli csésze] Megiszom a kávét a csészéből.
+Kávézás|☕|1|Megiszom a kávét.|Megfőzöm a kávét. > [kész kávé] Kitöltöm a kész kávét. > [teli csésze] Megiszom a kávét.
 Fogmosás|🪥|1|Megmosom a fogamat.|Fogkrémet teszek a fogkefére. > [fogkrém a kefén] Megmosom a fogamat. > [habos száj] Kiöblítem a habot a számból.
 Hazaérek|🔑|1|Hazaértem.|Előveszem a kulcsot. > [kulcs a kézben] Kinyitom az ajtót. > [nyitott ajtó] Belépek a lakásba.
-Almaevés|🍎|1|Megeszem az almát.|Leszedem az almát a fáról. > [leszedett alma] Megmosom a leszedett almát. > [tiszta alma] Megeszem a tiszta almát.
+Almaevés|🍎|1|Megeszem az almát.|Leszedem az almát a fáról. > [leszedett alma] Megmosom az almát. > [tiszta alma] Megeszem a tiszta almát.
 Olvasás|📖|1|Elolvasom a könyvet.|Kikölcsönzöm a könyvet a könyvtárból. > [könyv otthon] Elolvasom a könyvet. > [elolvasott könyv] Visszaviszem az elolvasott könyvet.
 Kézmosás|🧼|2|Tiszta a kezem.|Megnyitom a csapot. > [folyó víz] Beszappanozom a vizes kezemet. > [szappanos kéz] Leöblítem a szappant. > [tiszta, vizes kéz] Megtörlöm a tiszta kezemet.
 Rántotta|🍳|2|Rántottát sütök.|Feltöröm a tojásokat. > [nyers tojás a tálban] Felverem a tojást a tálban. > [felvert tojás] Megsütöm a felvert tojást. > [kész rántotta] Megeszem a kész rántottát.
@@ -318,6 +318,6 @@ window.JATEKOK2 = [
   game('mondatrako', 'Mondatrakó', '🧱', 15, 'Rakd sorba a szavakat, aztán mondd ki a mondatot!', mondatrako),
   game('beturako', 'Szórakó', '🔤', 185, 'Rakd össze a szót a darabokból, aztán mondd ki!', beturako),
   game('hallod', 'Melyiket hallod?', '👂', 95, 'Hallgasd meg a szót, és koppints arra, amelyiket hallottad! Aztán mondd ki mindkettőt!', hallod),
-  game('ritmus', 'Kopogós', '🥁', 290, 'Koppints minden szótagra, és közben mondd is!', ritmus),
+  game('ritmus', 'Kopogós', '🥁', 290, 'Koppints, és mondd is!', ritmus),
 ];
 })();

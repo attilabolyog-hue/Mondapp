@@ -139,7 +139,7 @@ Miből készül a hóember?|hó|homok,kenyér
 Mivel telefonálunk?|telefon|tévé,könyv
 Mivel söprünk?|seprű|kanál,toll`),
 
-    game('Kakukktojás', '🥚', 270, 'Melyik nem illik?', `
+    game('Kakukktojás', '🥚', 270, 'Melyik nem illik ide?', `
 |autó|alma,körte,banán
 |kutya|kés,villa,kanál
 |cipő|tej,víz,kávé

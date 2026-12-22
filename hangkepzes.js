@@ -116,40 +116,40 @@ const LD = {hi: [64.5, 127], hr: [6, 5], lab: 'felső fog az alsó ajkon', place
 def('f', {m: 'fric', v: 0, pose: P(1.5, {ld: 1}, 'rest'), ...LD, steps: ['Felső fogad az alsó ajkadra.', 'A nyelved lent pihen.', 'Fújj: fff.']});
 def('v w', {m: 'fric', v: 1, pose: P(1.5, {ld: 1}, 'rest'), ...LD, steps: ['Felső fogad az alsó ajkadra.', 'A torkod rezeg: tedd rá a kezed.', 'Zümmögj: vvv.']});
 const TT = {pose: P(2.5, {g: 8, s: .2}, 't'), hi: [77, 113], hr: [5, 8], lab: 'ide ér a nyelved hegye'};
-const T2 = ['Kicsit nyisd ki a szád.', 'Nyelved hegye a felső fogak mögé.'];
+const T2 = ['Nyisd ki kicsit a szád.', 'A nyelved hegye a felső fogak mögé.'];
 def('t', {m: 'stop', v: 0, ...TT, steps: [...T2, 'Pattintsd le: t!']});
 def('d', {m: 'stop', v: 1, ...TT, steps: [...T2, 'Engedd le hanggal: d.']});
 def('n', {m: 'nas', v: 1, ...TT, pose: P(2.5, {g: 8, s: .2}, 't', 1), steps: [...T2, 'A hang az orrodon jön: nnn.']});
 def('l', {m: 'lat', v: 1, pose: P(5.5, {g: 16}, 'l'), hi: [80.5, 106], hr: [6, 5], lab: 'ide ér a nyelved hegye', front: {tg: 'up'},
-  steps: ['Kicsit nyisd ki a szád.', 'Nyelved hegye fent, a fogak mögött.', 'A hang kétoldalt jön ki: lll.']});
+  steps: ['Nyisd ki kicsit a szád.', 'A nyelved hegye fent, a fogak mögött.', 'A hang kétoldalt jön ki: lll.']});
 def('r', {m: 'tril', v: 1, pose: P(5.5, {g: 16}, 'r'), hi: [85, 103.5], hr: [6, 5], lab: 'itt pereg a nyelved hegye', front: {tg: 'up'},
-  steps: ['Kicsit nyisd ki a szád.', 'Nyelved hegye fent, a fogak mögött.', 'Pergesd a nyelved: rrr.']});
+  steps: ['Nyisd ki kicsit a szád.', 'A nyelved hegye fent, a fogak mögött.', 'Pergesd a nyelved: rrr.']});
 const SZ = {pose: P(1.2, {g: 9, s: 1}, 'sz'), hi: [85, 104], hr: [6, 5], lab: 'itt szűk a rés', front: {ut: 1, lt: 1, tg: 'none'}};
-const SZ2 = ['Fogaid majdnem összeérnek, mosolyogj.', 'Nyelved hegye az alsó fogak mögött.'];
+const SZ2 = ['Fogaid majdnem összeérnek, mosolyogj.', 'A nyelved hegye az alsó fogak mögött.'];
 def('sz', {m: 'fric', v: 0, ...SZ, steps: [...SZ2, 'Sziszegj, mint a kígyó: sz-sz.']});
 def('z', {m: 'fric', v: 1, ...SZ, steps: [...SZ2, 'Zümmögj: zzz. A torkod rezeg.']});
 const C = {m: 'aff', pose: P(1.2, {g: 9, s: 1}, 'c'), pose2: SZ.pose, hi: [82, 106], hr: [6, 6], lab: 'ide ér a nyelved', hi2: SZ.hi, lab2: SZ.lab, front: SZ.front};
-def('c', {...C, v: 0, steps: ['Fogaid majdnem összeérnek, mosolyogj.', 'Nyelved a felső fogak mögé tapad.', 'Sziszegve engedd el: c.']});
-def('dz', {...C, v: 1, steps: ['Fogaid majdnem összeérnek, mosolyogj.', 'Nyelved a felső fogak mögé tapad.', 'Zümmögve engedd el: dz.']});
+def('c', {...C, v: 0, steps: ['Fogaid majdnem összeérnek, mosolyogj.', 'A nyelved a felső fogak mögé tapad.', 'Sziszegve engedd el: c.']});
+def('dz', {...C, v: 1, steps: ['Fogaid majdnem összeérnek, mosolyogj.', 'A nyelved a felső fogak mögé tapad.', 'Zümmögve engedd el: dz.']});
 const S = {pose: P(2, {g: 9, p: 6}, 's'), hi: [94, 96], hr: [6, 5], lab: 'itt szűk a rés', front: {ut: 1, lt: 1, tg: 'none'}};
-const S2 = ['Csücsöríts előre, fogaid közel.', 'Nyelved hegye fel, kicsit hátra.'];
+const S2 = ['Csücsöríts előre, fogaid közel.', 'A nyelved hegye fel, kicsit hátra.'];
 def('s', {m: 'fric', v: 0, ...S, steps: [...S2, 'Csitíts: sss.']});
 def('zs', {m: 'fric', v: 1, ...S, steps: [...S2, 'Zümmögj: zzs. A torkod rezeg.']});
 const CS = {m: 'aff', pose: P(2, {g: 9, p: 6}, 'cs'), pose2: S.pose, hi: [90, 97.5], hr: [7, 5], lab: 'ide ér a nyelved', hi2: S.hi, lab2: S.lab, front: S.front};
-def('cs', {...CS, v: 0, steps: ['Csücsöríts előre, fogaid közel.', 'Nyelved fent a szájpadlásra tapad.', 'Sistergve engedd el: cs.']});
-def('dzs', {...CS, v: 1, steps: ['Csücsöríts előre, fogaid közel.', 'Nyelved fent a szájpadlásra tapad.', 'Zümmögve engedd el: dzs.']});
+def('cs', {...CS, v: 0, steps: ['Csücsöríts előre, fogaid közel.', 'A nyelved fent a szájpadlásra tapad.', 'Sistergve engedd el: cs.']});
+def('dzs', {...CS, v: 1, steps: ['Csücsöríts előre, fogaid közel.', 'A nyelved fent a szájpadlásra tapad.', 'Zümmögve engedd el: dzs.']});
 def('j', {m: 'fric', v: 1, pose: P(2.5, {g: 4.5, s: .8}, 'j'), hi: [114, 90.5], hr: [9, 4], lab: 'itt szűk a rés',
-  steps: ['Mosolyogj, kis rés maradjon.', 'Nyelved közepe fel, a szájpadlás felé.', 'Zümmögj: jjj.']});
+  steps: ['Mosolyogj, kis rés maradjon.', 'A nyelved közepe fel, a szájpadlás felé.', 'Zümmögj: jjj.']});
 const TY = {pose: P(2.5, {g: 8}, 'ty'), hi: [104, 91.5], hr: [13, 5], lab: 'ide ér a nyelved közepe'};
-const TY2 = ['Kicsit nyisd ki a szád.', 'Nyelved közepe a szájpadlásra tapad.'];
+const TY2 = ['Nyisd ki kicsit a szád.', 'A nyelved közepe a szájpadlásra tapad.'];
 def('ty', {m: 'stop', v: 0, ...TY, steps: [...TY2, 'Pattintsd le: ty!']});
 def('gy', {m: 'stop', v: 1, ...TY, steps: [...TY2, 'Engedd le hanggal: gy.']});
 def('ny', {m: 'nas', v: 1, ...TY, pose: P(2.5, {g: 8}, 'ty', 1), steps: [...TY2, 'A hang az orrodon jön: nny.']});
 const K = {pose: P(2.5, {g: 8}, 'k'), hi: [163, 94.5], hr: [9, 5], lab: 'ide ér a nyelved hátulja'};
-const K2 = ['Kicsit nyisd ki a szád.', 'Nyelved hegye lent, hátulja fent.'];
+const K2 = ['Nyisd ki kicsit a szád.', 'A nyelved hegye lent, hátulja fent.'];
 def('k q', {m: 'stop', v: 0, ...K, steps: [...K2, 'Pattintsd le, mint egy köhintés: k!']});
 def('g', {m: 'stop', v: 1, ...K, steps: [...K2, 'Engedd le hanggal: g.']});
-def('x', {m: 'aff', v: 0, ...K, pose2: SZ.pose, hi2: SZ.hi, lab2: SZ.lab, front: SZ.front, steps: ['Kicsit nyisd ki a szád.', 'Előbb k: nyelved hátulja fent.', 'Aztán sziszegj, együtt: ksz.']});
+def('x', {m: 'aff', v: 0, ...K, pose2: SZ.pose, hi2: SZ.hi, lab2: SZ.lab, front: SZ.front, steps: ['Nyisd ki kicsit a szád.', 'Előbb k: nyelved hátulja fent.', 'Aztán sziszegj, együtt: ksz.']});
 def('h', {m: 'h', v: 0, pose: P(5, {g: 9}, 'h'), hi: [182, 243], hr: [9, 5], lab: 'innen jön a levegő', lp: [222, 290, 'end'], place: 'throat',
   steps: ['Nyisd ki a szád.', 'A nyelved lazán, lent.', 'Lehelj, mint a tükörre: hhh.']});
 

@@ -51,8 +51,9 @@ const B = {
   // Választós kérdés; koppintani és kimondani is lehet.
   kviz(k, i) {
     const betu = i.q.includes('_'), ell = k.j.kepe === 'ellentet', kakukk = k.j.kepe === 'kakukk', yn = i.opts.includes('igen'), O = yn ? i.opts : mix(i.opts); let miss = 0, kesz = false;
+    const kepes = O.every(o => kepFajl({...(keres(o) || {}), t: o}) || /^\d+$/.test(keres(o)?.e || ''));   // kép csak akkor, ha mindegyik válasznak van
     k.kerd(betu || ell ? k.j.how : i.q, betu ? null : ell ? i.q : i.q); const f = i.e && !kakukk ? kep({e: i.e}) : '';
-    k.tabla.innerHTML = `${betu || yn ? `<div class="tkep">${kep({t: betu ? i.t : '', e: i.e})}</div>` : i.id.startsWith('j2:') || !f || k.j.kepe === 'fejezd' ? '' : ''}${betu ? `<div class="nagyszo">${i.q.replace('_', '<span style="border-bottom:6px solid;display:inline-block;width:.8em;margin:0 .06em">&nbsp;</span>')}</div>` : ell ? `<div class="nagyszo">${esc(i.q)}</div>` : ''}<div class="valaszok ${betu ? '' : gombsor(O)}"${betu ? ' style="grid-template-columns:repeat(3,1fr)"' : ''}>${O.map(o => `<button data-a="v" data-v="${esc(o)}">${betu ? '' : yn ? ik(o === 'igen' ? 'pipa' : 'x') : kep({...(keres(o) || {}), t: o})}<span>${yn ? {igen: 'Igaz', nem: 'Hamis'}[o] && k.j.kepe === 'igaz' ? (o === 'igen' ? 'Igen' : 'Nem') : o : esc(o)}</span></button>`).join('')}</div>`;
+    k.tabla.innerHTML = `${betu || yn ? `<div class="tkep">${kep({t: betu ? i.t : '', e: i.e})}</div>` : i.id.startsWith('j2:') || !f || k.j.kepe === 'fejezd' ? '' : ''}${betu ? `<div class="nagyszo">${i.q.replace('_', '<span style="border-bottom:6px solid;display:inline-block;width:.8em;margin:0 .06em">&nbsp;</span>')}</div>` : ell ? `<div class="nagyszo">${esc(i.q)}</div>` : ''}<div class="valaszok ${betu ? '' : gombsor(O)}"${betu ? ' style="grid-template-columns:repeat(3,1fr)"' : ''}>${O.map(o => `<button data-a="v" data-v="${esc(o)}">${betu ? '' : yn ? ik(o === 'igen' ? 'pipa' : 'x') : kepes ? kep({...(keres(o) || {}), t: o}) : ''}<span>${yn ? {igen: 'Igaz', nem: 'Hamis'}[o] && k.j.kepe === 'igaz' ? (o === 'igen' ? 'Igen' : 'Nem') : o : esc(o)}</span></button>`).join('')}</div>`;
     const v = (o, mondta) => {
       if (kesz) return; const b = $$(k.tabla, '[data-v]').find(x => x.dataset.v === o); if (b.classList.contains('rossz')) return;
       if (o === i.a) { kesz = true; b.classList.add('jol'); b.classList.remove('sugall'); H.stopListening(); H.buzz('jo'); if (betu) $(k.tabla, '.nagyszo').textContent = i.t; k.uz(''); k.kesz(miss, {mondta}); }
@@ -95,12 +96,12 @@ const B = {
     const uz = $(k.tabla, '.uz'), racs = $(k.tabla, '.keresztr');
     const rajz = () => { racs.innerHTML = Object.entries(cella).map(([c, x]) => { const [r, o] = c.split(',').map(Number), n = akt && x.w.includes(akt) ? [...akt.w].findIndex((_, z) => (akt.r + (akt.d === 'f' ? z : 0)) === r && (akt.c + (akt.d === 'v' ? z : 0)) === o) : -1, lat = x.w.some(w => kesz.has(w)) || n >= 0 && n < sug; return `<i class="${akt && x.w.includes(akt) ? 'a' : x.w.some(w => kesz.has(w)) ? 'v' : ''}" style="grid-area:${r + 1}/${o + 1}">${lat ? x.b : ''}</i>`; }).join(''); };
     for (const w of i.words) {
-      if (!k.el()) return; akt = w; sug = 0; rajz(); k.kerd(w.clue, w.clue, kep({e: w.e}));
+      if (!k.el()) return; akt = w; sug = i.level < 3 ? 1 : 0; const alap = sug; rajz(); k.kerd(w.clue, w.clue, kep({e: w.e}));
       const r = await new Promise(kov => {
         const gomb = new Szajgomb(() => p.mic()), e = {...szoElem(w.w), track: undefined}; $(k.tabla, '.alj')?.remove(); $(k.tabla, '.mondo').append(gomb.el);
         const p = new Proba(e, {speak: H.speak, listen: H.listen, stopListening: H.stopListening, recordOnce: H.recordOnce, playBlob: H.playBlob, canHear: H.canHear, buzz: H.buzz, hush: H.hush}, (ev, d) => {
-          if (ev === 'mik') { gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : 'var'); uz.textContent = {figyel: 'Hallgatlak', beszel: 'Hallgatlak', felvesz: 'Mondd most!', ki: 'Nyomd meg, és mondd!', pihen: 'Nyomd meg, ha kész vagy!', net: 'Nincs net. Vedd fel a hangod!', nincs: 'Vedd fel a hangod!', tiltva: 'A mikrofon ki van kapcsolva.'}[d] || 'Figyelj!'; }
-          else if (ev === 'ero') gomb.ero(d); else if (ev === 'segit') { miss++; sug = d >= 4 ? w.w.length : d; rajz(); if (d > 2) k.fontos(); } else if (ev === 'dontes') p.accept();
+          if (ev === 'mik') { gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'var' ? 'szol' : 'var'); uz.textContent = {figyel: 'Mondd ki a választ!', beszel: 'Hallgatlak', felvesz: 'Mondd most!', ki: 'Nyomd meg, és mondd!', pihen: 'Nyomd meg, ha kész vagy!', net: 'Nincs net. Vedd fel a hangod!', nincs: 'Vedd fel a hangod!', tiltva: 'A mikrofon ki van kapcsolva.'}[d] || 'Figyelj!'; }
+          else if (ev === 'ero') gomb.ero(d); else if (ev === 'segit') { miss++; sug = d >= 4 ? w.w.length : Math.min(w.w.length, d + alap); rajz(); if (d > 2) k.fontos(); } else if (ev === 'dontes') p.accept();
           else if (ev === 'kesz') { gomb.allapot(d.skipped ? 'var' : 'jo'); kov(d); }
         }, {first: true});
         k.szolo = p; H.speak(w.clue).then(() => k.el() && p.start());
@@ -140,8 +141,8 @@ const B = {
     k.fn.v = b => { if (b.dataset.v === cel) { b.classList.add('jol'); H.buzz('jo'); k.uz(''); k.kesz(miss); } else { miss++; k.uz('Hallgasd meg még egyszer!'); b.animate([{opacity: .3}, {opacity: 1}], 900); H.speak(i[cel], {rate: .7}); } };
   },
   ritmus(k, i) {
-    let n = 0, kor = 0; k.kerd('Koppints minden szótagra, és mondd is!', i.t);
-    k.tabla.innerHTML = `<div class="tkep">${kep({t: i.t, e: i.e})}</div><div class="utem">${i.beats.map(([s, e], x) => `<button class="${e ? 'eros' : ''}" data-a="u" data-i="${x}">${esc(s)}</button>`).join('')}</div>`; k.uz('A nagyobbat mondd erősebben!'); k.szol(); const L = $$(k.tabla, '.utem button');
+    let n = 0, kor = 0; k.kerd('Koppints, és mondd is!', i.t);
+    k.tabla.innerHTML = `<div class="tkep">${kep({t: i.t, e: i.e})}</div><div class="utem">${i.beats.map(([s, e], x) => `<button class="${e ? 'eros' : ''}" data-a="u" data-i="${x}">${esc(s)}</button>`).join('')}</div>`; k.uz('A nagyot mondd erősebben!'); k.szol(); const L = $$(k.tabla, '.utem button');
     k.fn.u = b => { if (+b.dataset.i !== n) { L[n].classList.add('sugall'); return; } b.classList.remove('sugall'); b.classList.add('volt'); H.buzz(i.beats[n][1] ? 'jo' : 'erint'); if (++n < L.length) return; n = 0; if (++kor > 1) { k.uz(''); return k.kesz(0); } k.uz('Jó! Most még egyszer!'); setTimeout(() => L.forEach(x => x.classList.remove('volt')), 500); };
   },
   csakmondd(k) { k.kesz(0); },

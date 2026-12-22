@@ -3,7 +3,7 @@ import {h, $, $$, ik, esc, gombok, kep, szajSvg, H, S, near, nyit, felvett, idb,
 import {Proba} from './gyakorlas.js';
 import {Spring, calm} from './rugo.js';
 import {szajGorbe} from './szaj.js';
-import {units, soundOf, syllables, sample} from './nyelv.js';
+import {units, soundOf, syllables, isVowel} from './nyelv.js';
 
 // ---------- a száj, benne a mikrofonnal ----------
 const POZ = {var: [14, 106, 96], hallgat: [30, 142, 60], jo: [36, 148, 54]};
@@ -25,11 +25,14 @@ export class Szajgomb {
   }
   // var, hallgat, jo, nincs, szol (az app beszél)
   allapot(a) {
-    if (this.a === a) return; this.a = a; const m = $(this.el, '.mik'), poz = POZ[a] || POZ.var;
-    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
+    if (this.zar) { this.ker = a; return; } if (this.a === a) return; this.a = a; const m = $(this.el, '.mik'), poz = POZ[a] || POZ.var;
+    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); m.classList.toggle('szol', a === 'szol'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
     const lassu = POZ.var === poz; if (a !== 'hallgat') this.ero(0);
     this.r.forEach((r, i) => r.to(poz[i], lassu ? {response: .38, damping: 1} : {response: .32, damping: .78}));
   }
+  // tágra nyitva vár, amíg a kezdőlap szája leér; utána beáll a kért állapotba
+  nyitva() { this.zar = true; this.ker = this.a || 'var'; this.a = null; this.r.forEach((r, i) => { r.to(POZ.jo[i]); r.set(POZ.jo[i]); }); }
+  enged() { this.zar = false; this.allapot(this.ker); }
   ero(v) { this.v = v > this.v ? this.v + (v - this.v) * .7 : this.v + (v - this.v) * .3; this.iv?.forEach((p, i) => { p.style.opacity = Math.max(0, Math.min(1, i ? (this.v - .35) * 1.6 : this.v * 1.4)); }); this.rajzol(); }
 }
 
@@ -45,7 +48,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   const masik = mondat ? `<button class="pir igy" data-a="lassan">${ik('teknos')}Lassan</button>` : `<button class="pir igy" data-a="igy">${ik('szajik')}Így mondd</button>`;
   const nagy = !hang && !mondat && !kep(item) && !van, el = h(`<div class="mondo">
     <div class="szo${mondat ? ' mondat' : ''}"></div>${mondat || nagy ? '' : szajsor(hang ? cel : item.t)}
-    <button class="kepe rug" data-a="hallgasd" aria-label="Hallgasd meg">${van ? '<video muted playsinline></video>' : hang ? kep({e: item.e, t: item.cap}) : nagy ? szajsor(item.t, 64) : kep(item)}</button>
+    <button class="kepe rug" data-a="hallgasd" aria-label="Hallgasd meg">${van ? '<video muted playsinline></video>' : hang ? kep({e: item.e, t: item.cap}) : nagy ? `<div class="tagok">${syllables(item.t).map(x => `<span>${szajSvg(hangjai(x).find(isVowel) || hangjai(x)[0], 84)}${esc(x)}</span>`).join('')}</div>` : kep(item)}</button>
     <div class="seg"><button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button>${masik}</div>
     <div class="uz" aria-live="polite"></div></div>`);
   const szo = $(el, '.szo'), uz = $(el, '.uz'), csik = $(el, '.csik'), igy = $(el, '.igy'), seg = $(el, '.seg');
@@ -69,9 +72,11 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   const le3d = () => { m3?.destroy(); m3 = null; $(el, '.har')?.remove(); $$(el, '.kepe > :not(.har)').forEach(x => { x.style.opacity = ''; }); };
   const fel3d = () => { if (hang || mondat || !window.Szaj3D || m3) return; const d = h('<div class="har"></div>'); $(el, '.kepe').append(d); $$(el, '.kepe > :not(.har)').forEach(x => { x.style.opacity = 0; }); m3 = window.Szaj3D.mount(d, hangjai(item.t)[0], {autoplay: false, view: 'oldal'}); };
   const visszaSeg = () => { if (!dont) return; dont = false; seg.innerHTML = `<button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button>${masik}`; };
+  // nincs mikrofonengedély: legyen kiút
+  const kikapcsolt = () => { dont = true; seg.innerHTML = `${window.Nativ?.beallitasok ? '<button class="pir" data-a="bekapcs">Bekapcsolom</button>' : ''}<button class="pir" data-a="tovabb">Tovább${ik('jobbra')}</button>`; };
   const UZ = {var: 'Figyelj!', figyel: 'Hallgatlak', beszel: 'Hallgatlak', pihen: 'Nyomd meg, ha kész vagy!', ki: 'Nyomd meg, és mondd!', tiltva: 'A mikrofon ki van kapcsolva.', nincs: 'Vedd fel, és hallgasd vissza!', net: 'Nincs net. Vedd fel, és hallgasd vissza!', felvesz: 'Mondd most!', halk: 'Nem hallottam. Mondd hangosabban!', visszajatszas: 'Ezt te mondtad.'};
   const on = (e, d) => {
-    if (e === 'mik') { if (vege) return; mod = d; gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'tiltva' ? 'nincs' : szol || d === 'visszajatszas' ? 'szol' : 'var'); if (!(hiba && ['figyel', 'var'].includes(d))) ir(d === 'var' && !szol ? 'Mindjárt mondd!' : UZ[d] || ''); if (['beszel', 'felvesz', 'ki'].includes(d)) { hiba = ''; } if (d === 'nincs' || d === 'net') gomb.allapot('var'); }
+    if (e === 'mik') { if (vege) return; mod = d; gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'tiltva' ? 'nincs' : szol || d === 'visszajatszas' || d === 'var' ? 'szol' : 'var'); if (d === 'tiltva') kikapcsolt(); if (!(hiba && ['figyel', 'var'].includes(d))) ir(d === 'var' && !szol ? 'Várj egy kicsit!' : UZ[d] || ''); if (['beszel', 'felvesz', 'ki'].includes(d)) { hiba = ''; } if (d === 'nincs' || d === 'net') gomb.allapot('var'); }
     else if (e === 'minta') {
       szol = !!d; if (vege) return; if (d) { gomb.allapot('szol'); if (!hiba) ir('Figyelj!'); } rajzSzo(d && (d.slow || d.syl >= 0) && d.syl >= 0 ? d.syl : undefined); sor(d?.slow, d ? d.syl : null);
       if (d && m3 && d.syl <= 0) window.Szaj3D.playWord(item.t, {el: $(el, '.har'), slow: true});
@@ -84,7 +89,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
       hiba = [, 'Így kezdődik:', 'Lassan, részekben:', 'Nézd a szájat, mondjuk együtt!', 'Hallgasd meg kétszer!', 'Ezt most ki is hagyhatod.'][d]; ir(hiba);
       $(el, '.igy')?.classList.add('ajanl'); if (d === 3) fel3d(); if (d >= 3) harmadik();
     }
-    else if (e === 'dontes') { dont = true; seg.innerHTML = `<button class="pir" data-a="meg">${ik('mic')}Még egyszer</button><button class="pir" data-a="tovabb">Tovább${ik('jobbra')}</button>`; ir('Hasonlított?'); }
+    else if (e === 'dontes') { dont = true; seg.innerHTML = `<button class="pir" data-a="meg">${ik('mic')}Még egyszer</button><button class="pir" data-a="tovabb">Tovább${ik('jobbra')}</button>`; ir('Jól sikerült?'); }
     else if (e === 'kesz') {
       vege = true; clearInterval(sorT); szol = false; rejt = false; hiba = ''; rajzSzo(); sor(false, null); le3d();
       if (d.skipped) { gomb.allapot('var'); ir(''); return kesz?.(d); }
@@ -98,7 +103,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
     hallgasd: () => { if (vege) return; hiba = ''; visszaSeg(); if (rejt) { p.pause(); szol = true; gomb.allapot('szol'); H.speak(item.elo).then(k => { szol = false; if (k && !vege) p.listen(); }); return; } p.sample(); },
     lassan: () => { if (vege) return; hiba = ''; visszaSeg(); if (rejt) { rejt = false; rajzSzo(); } p.sample(true); },
     igy: () => { if (vege) return; p.pause(); nyit('hang', hang ? {kulcs: item.t} : {szo: item}); },
-    meg: () => { visszaSeg(); p.mic(); }, tovabb: () => p.accept(),
+    bekapcs: () => window.Nativ.beallitasok(), meg: () => { visszaSeg(); p.mic(); }, tovabb: () => p.accept(),
   });
   host.replaceChildren(el); rajzSzo(); if (!mondat && !hang) illeszt(szo);
   if (van) idb('readonly', s => s.get(item.id)).then(b => { const v = $(el, 'video'); if (b && v) v.src = URL.createObjectURL(b); }).catch(() => { });

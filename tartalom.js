@@ -784,9 +784,9 @@ a lány|virágot|A lány virágot rajzol.`,
   'A gyerek délelőtt házat rajzol az óvodában.', 'A kanapé virágot rajzol.'),
 ige('énekel', '🎶', 'singing', 3, 'Mit énekel?', `
 a kórus|népdalt|A kórus népdalt énekel.
-a nagymama|altatót|A nagymama altatót énekel.
+a nagymama|népdalt|A nagymama népdalt énekel.
 az énekes|slágert|Az énekes slágert énekel.`,
-  'A nagymama este altatót énekel a babának.', 'A villa altatót énekel.'),
+  'A nagymama este énekel a babának.', 'A villa népdalt énekel.'),
 ];
 
 // Sor: a|emoji|szókapcsolat|b|emoji|szókapcsolat|szint.  A két szó pontosan egy hangban különbözik. hard: a k, t, l hangokat érinti.
@@ -977,7 +977,7 @@ Mennyből az|angyal|karácsonyi|2`).map(([start, end, kind, l]) => ({id: 'd:' + 
 // ---------- Párbeszédek ----------
 const scripts = [
 {id: 'igen-nem', title: 'Igen vagy nem?', level: 1, icon: '✅',
- intro: 'Kérdezek, te pedig igennel vagy nemmel felelsz. Ráérünk.',
+ intro: 'Kérdezek. Mondd: igen vagy nem. Ráérünk.',
  turns: [
   {id: 'k1', say: 'A cukor édes?', quiz: true, expect: ['igen', 'édes'], hint: 'I…', model: 'Igen.', reply: 'Igen, a cukor édes.', choices: ['Igen.', 'Nem.']},
   {id: 'k2', say: 'A hal a fán lakik?', quiz: true, expect: ['nem', 'vízben'], hint: 'Ne…', model: 'Nem.', reply: 'Nem bizony, a hal a vízben él.', choices: ['Igen.', 'Nem.']},
