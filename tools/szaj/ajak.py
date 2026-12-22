@@ -16,17 +16,18 @@ class Mero:
         k = np.nonzero(h < .05)[0]; fw = (k[0] if len(k) else W) / RF
         a, b = s.ict.lanc['arc'][0][:20], s.ict.lanc['arc'][1][-25:]; yu = X[a, 1].min(); yl = X[b, 1].max(); pr = max(X[a, 2].max(), X[b, 2].max())
         return np.array([yu - yl, fw, yu, yl, pr])
-NEVEK = ['mouthClose', 'mouthPucker', 'mouthFunnel', 'mouthSmile', 'mouthStretch', 'mouthLowerDown', 'mouthUpperUp', 'mouthRollLower', 'mouthRollUpper', 'mouthPress', 'mouthShrugUpper', 'mouthDimple']
+NEVEK = ['mouthClose', 'mouthPucker', 'mouthFunnel', 'mouthSmile', 'mouthStretch', 'mouthLowerDown', 'mouthUpperUp', 'mouthRollLower', 'mouthRollUpper', 'mouthPress', 'mouthShrugUpper', 'mouthDimple', 'kerek']
 def illeszt(M, v):
     jaw, g, w, p, s, ld = v[:6]; lift = v[34]; E = anat.E; cel_g = g * E; cel_w = (w * E * .86 if g > 0 else None); cel_p = p * E * .9; r = np.clip(p / 7, 0, 1); s = min(1.1, s)
     # kiinduló súlyok (prior) a hang jellege szerint; az illesztő csak kis eltérést enged
-    pr = dict(mouthClose=0, mouthPucker=.95 * r, mouthFunnel=.42 * r, mouthSmile=.42 * s, mouthStretch=.12 * s, mouthLowerDown=.10 * s, mouthUpperUp=.10 * s + .05 * lift, mouthRollLower=.75 * ld, mouthRollUpper=0, mouthPress=0, mouthShrugUpper=0, mouthDimple=0)
-    su = dict(mouthClose=.03, mouthPucker=.12, mouthFunnel=.18, mouthSmile=.08, mouthStretch=.10, mouthLowerDown=.22, mouthUpperUp=.12, mouthRollLower=.05, mouthRollUpper=.03, mouthPress=.03, mouthShrugUpper=.03, mouthDimple=.02)
+    pr = dict(mouthClose=0, mouthPucker=.95 * r, mouthFunnel=.42 * r, mouthSmile=.42 * s, mouthStretch=.12 * s, mouthLowerDown=.38 * s, mouthUpperUp=.10 * s + .05 * lift, mouthRollLower=.75 * ld, mouthRollUpper=0, mouthPress=0, mouthShrugUpper=0, mouthDimple=0, kerek=1.0 * r)
+    su = dict(mouthClose=.03, mouthPucker=.12, mouthFunnel=.18, mouthSmile=.08, mouthStretch=.10, mouthLowerDown=.22, mouthUpperUp=.12, mouthRollLower=.05, mouthRollUpper=.03, mouthPress=.03, mouthShrugUpper=.03, mouthDimple=.02, kerek=.12)
+    if r > .45: su['mouthPucker'] = su['kerek'] = .04; su['mouthSmile'] = su['mouthStretch'] = .02
     if g == 0: su['mouthClose'] = .3; pr['mouthClose'] = jaw / anat.JAWDEG
-    x0 = np.array([pr[n] for n in NEVEK]); sg = np.array([su[n] for n in NEVEK]); lo = np.zeros(len(NEVEK)); hi = np.array([.6, 1.1, .9, .9, .6, .9, .8, 1, .4, .5, .4, .4])
+    x0 = np.array([pr[n] for n in NEVEK]); sg = np.array([su[n] for n in NEVEK]); lo = np.zeros(len(NEVEK)); hi = np.array([.6, 1.1, .9, .9, .6, .9, .8, 1, .4, .5, .4, .4, 1.15])
     def f(x):
-        m = M.mer(dict(zip(NEVEK, x)), jaw); c = ((m[0] - max(cel_g, -.02)) / .02) ** 2 + ((m[4] - M.r0[4] - cel_p) / .14) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
-        if cel_w is not None: c += ((m[1] - cel_w) / .05) ** 2
+        m = M.mer(dict(zip(NEVEK, x)), jaw); c = ((m[0] - max(cel_g, -.02)) / .02) ** 2 + ((m[4] - M.r0[4] - cel_p) / (.14 if r < .45 else .5)) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
+        if cel_w is not None: c += ((m[1] - cel_w) / (.05 if r < .45 else .12)) ** 2
         if g == 0: c = ((m[0] + .015) / .012) ** 2 + ((m[4] - M.r0[4] - cel_p) / .05) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
         if ld: c = (((x - x0) / sg) ** 2).sum() + ((m[3] + 3.50) / .03) ** 2 + ((m[2] + 3.05) / .05) ** 2          # f, v: az alsó ajak a felső fog éléhez ér
         return c
@@ -34,7 +35,7 @@ def illeszt(M, v):
     for _ in range(2): x = minimize(f, x, method='Powell', bounds=list(zip(lo, hi)), options=dict(maxiter=6, xtol=3e-3, ftol=1e-3)).x
     return {n: round(float(q), 3) for n, q in zip(NEVEK, x) if q > .004}, M.mer(dict(zip(NEVEK, x)), jaw)
 if __name__ == '__main__':
-    ict = anat.Ict(sys.argv[1]); M = Mero(ict); Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); csak = sys.argv[2:]; ki = {}; f = IDE + '/ajak.json'
+    ict = anat.Ict(sys.argv[1]); M = Mero(ict); Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); csak = sys.argv[2:]; ki = {}; f = os.environ.get('AJAK_KI', IDE + '/ajak.json')
     if csak and os.path.exists(f): ki = json.load(open(f, encoding='utf8'))
     kesz = {}
     for k, s in Z.items():

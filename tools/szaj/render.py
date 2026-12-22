@@ -76,15 +76,16 @@ def bor():
     a = Anyag('bor'); q = a.attr('rest', 'Vector'); lap = a.n('VectorMath', {0: a.n('VectorMath', {0: q, 1: (3., 5., 0.)}, operation='ADD').outputs[0], 1: (1 / 6, 1 / 3, 0.)}, operation='MULTIPLY').outputs[0]; ak = a.n('TexImage', {'Vector': lap}, image=ajakkep(), interpolation='Linear', extension='CLIP').outputs[0]
     aj = a.m2('MAXIMUM', ak, a.m2('MULTIPLY', a.attr('ajak'), ak)); orl = a.attr('orl'); pir = a.attr('pir'); au = a.attr('aju', 'Vector')
     n1 = a.zaj(q, .9, 4); n2 = a.zaj(q, 7, 4); c = a.mix(a.szur(n1, .3, .72), lin('#e0b094'), lin('#dba688')); c = a.mix(a.m2('MULTIPLY', pir, a.m2('ADD', .45, a.m2('MULTIPLY', a.szur(n2, .2, .75), .35))), c, lin('#d1907a')); c = a.mix(a.m2('MULTIPLY', a.szur(a.zaj(q, 22, 3), .54, .78), .16), c, lin('#b57d62'))
-    l = a.mix(a.szur(a.zaj(au, 3.2, 3), .3, .7), lin('#c9807a'), lin('#bd6d69')); vonal = a.zaj(a.n('VectorMath', {0: au, 1: (26., 2.2, 1.)}, operation='MULTIPLY').outputs[0], 1., 2, .5); l = a.mix(a.m2('MULTIPLY', a.szur(vonal, .50, .28), .12), l, lin('#9c5150')); szin = a.mix(a.attr('belso'), a.mix(aj, c, l), lin('#b9655f')); szin = a.mix(orl, szin, lin('#7a4236'))
+    l = a.mix(a.szur(a.zaj(au, 3.2, 3), .3, .7), lin('#c98a80'), lin('#bd766e')); vonal = a.zaj(a.n('VectorMath', {0: au, 1: (26., 2.2, 1.)}, operation='MULTIPLY').outputs[0], 1., 2, .5); l = a.mix(a.m2('MULTIPLY', a.szur(vonal, .50, .28), .12), l, lin('#9c5150')); szin = a.mix(a.attr('belso'), a.mix(aj, c, l), lin('#b9655f')); szin = a.mix(orl, szin, lin('#7a4236'))
     v = a.n('TexVoronoi', {'Vector': q, 'Scale': 15.}, feature='DISTANCE_TO_EDGE').outputs[0]; por = a.m2('ADD', a.szur(v, 0., .22), a.m2('MULTIPLY', a.zaj(q, 34, 2), .6)); nb = a.m2('SUBTRACT', 1., aj)
     n = a.bump(por, a.m2('MULTIPLY', nb, .34), .016); n = a.bump(a.zaj(q, 4.5, 3), .10, .05, n); n = a.bump(vonal, a.m2('MULTIPLY', aj, .34), .035, n)
     er = a.m2('ADD', a.m2('MULTIPLY', nb, .17), a.m2('ADD', .33, a.m2('MULTIPLY', a.zaj(q, 11, 2), .10)))
-    return a.set(szin=szin, erdes=er, sss=1., sssr=(1., .32, .18), ssss=a.m2('SUBTRACT', .12, a.m2('MULTIPLY', a.m2('MAXIMUM', a.attr('belso'), orl), .09)), normal=n, spec=.42, lakk=a.m2('MULTIPLY', aj, .35), lakke=.22)
+    return a.set(szin=szin, erdes=er, sss=1., sssr=(1., .32, .18), ssss=a.m2('SUBTRACT', .12, a.m2('MULTIPLY', a.m2('MAXIMUM', a.attr('belso'), orl), .09)), normal=n, spec=.42, lakk=a.m2('MULTIPLY', aj, .30), lakke=.26)
 def nyelvanyag():
     a = Anyag('nyelv'); uv = a.n('UVMap', uv_map='uv').outputs[0]; hat = a.attr('hat'); per = a.attr('perem')
     f1 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 17.}, voronoi_dimensions='2D', feature='SMOOTH_F1'); a.be(f1, 'Smoothness', .35); fili = a.m2('SUBTRACT', 1., f1.outputs[0]); f2 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 2.6}, voronoi_dimensions='2D', feature='F1'); fung = a.szur(f2.outputs[0], .20, .09)
     c = a.mix(a.szur(a.zaj(uv, 1.1, 4), .3, .72), lin('#dc8c89'), lin('#d17a7a')); c = a.mix(a.m2('MULTIPLY', hat, a.m2('MULTIPLY', a.szur(fili, .35, .95), .26)), c, lin('#e6a9a2')); c = a.mix(a.m2('MULTIPLY', fung, a.m2('MULTIPLY', hat, .22)), c, lin('#b8404a'))
+    alul = a.attr('alul'); c = a.mix(alul, c, lin('#cf7473')); er_ = a.m2('ABSOLUTE', a.m2('ADD', a.m2('ABSOLUTE', a.attr('xk')), a.m2('ADD', -.62, a.m2('MULTIPLY', a.zaj(uv, .9, 2), .30)))); c = a.mix(a.m2('MULTIPLY', alul, a.m2('MULTIPLY', a.szur(er_, .13, .02), .34)), c, lin('#8d5872'))
     c = a.mix(a.m2('MULTIPLY', per, .55), c, lin('#c2585d')); h = a.m2('ADD', a.m2('MULTIPLY', fili, .55), a.m2('MULTIPLY', fung, .8))
     n = a.bump(h, a.m2('MULTIPLY', hat, .50), .018); n = a.bump(a.zaj(uv, 1.6, 4), .28, .07, n); nl = a.bump(a.zaj(uv, 5, 3), .25, .03)
     return a.set(szin=c, erdes=a.m2('ADD', .38, a.m2('MULTIPLY', hat, .14)), sss=1., sssr=(1., .28, .20), ssss=.11, normal=n, lakk=.55, lakke=a.m2('ADD', .12, a.m2('MULTIPLY', a.zaj(uv, 3, 2), .16)), lakkn=nl)
@@ -103,10 +104,10 @@ def tex_tol(C, al, h):                                               # kockánk�
     for k, q in (('szin', np.dstack([C, np.ones_like(al)])), ('mag', np.dstack([h, h, h, al]))): i = uj_kep(k); i.pixels.foreach_set(q[::-1].astype(np.float32).reshape(-1)); i.update(); regi = SIK_N[k].image; SIK_N[k].image = i; bpy.data.images.remove(regi)
 
 # ---------- hálók ----------
-ZF = anat.smooth(np.array([[0, -2.40], [.38, -2.27], [.9, -2.42], [1.5, -2.76], [2.05, -3.10], [2.5, -3.36], [2.7, -3.44]]), 30); ZA = anat.smooth(np.array([[0, -4.41], [.5, -4.38], [1.0, -4.22], [1.5, -3.96], [2.0, -3.66], [2.4, -3.45], [2.7, -3.40]]), 30)
+ZF = anat.smooth(np.array([[0, -2.40], [.38, -2.27], [.9, -2.42], [1.5, -2.76], [2.05, -3.12], [2.35, -3.33], [2.7, -3.50]]), 30); ZA = anat.smooth(np.array([[0, -4.41], [.5, -4.38], [1.0, -4.22], [1.5, -3.96], [2.0, -3.68], [2.35, -3.47], [2.7, -3.34]]), 30)
 def ajakkep():
     """Az ajakpír maszkja képként a nyugalmi arc elölnézetére (x -3..3, y -5..-2), hogy a széle ne a háló felbontásán múljon."""
-    y, x = np.mgrid[0:768, 0:1536]; x = np.abs(x / 1535 * 6 - 3); y = y / 767 * 3 - 5; d = np.minimum(np.interp(x, ZF[:, 0], ZF[:, 1]) - y, y - np.interp(x, ZA[:, 0], ZA[:, 1])); m = anat.sst(-.045, .055, d) * anat.sst(2.66, 2.4, x)
+    y, x = np.mgrid[0:768, 0:1536]; x = np.abs(x / 1535 * 6 - 3); y = y / 767 * 3 - 5; d = np.minimum(np.interp(x, ZF[:, 0], ZF[:, 1]) - y, y - np.interp(x, ZA[:, 0], ZA[:, 1])); m = anat.sst(-.07 - .02 * x, .07 + .03 * x, d) * anat.sst(2.62, 2.0, x)
     i = bpy.data.images.new('ajak', 1536, 768, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; i.pixels.foreach_set(np.dstack([m, m, m, np.ones_like(m)]).astype(np.float32).reshape(-1)); i.update(); return i
 def gyuruk():
     """Az ajakpír maszkja és az ajak menti koordináta az ICT hálójának gyűrűiből."""
@@ -133,13 +134,15 @@ Fte = [ict.F[i] for i in ict.R['fog']]; Fzs = [ict.F[i] for i in ict.R['zsak'] i
 tri = lambda F: np.array([(f[0], f[k], f[k + 1]) for f in F for k in range(1, len(f) - 1)]); Tgu, Tgl = tri(Fgu), tri(Fgl); Tfel = np.vstack([Tgu, te[ict.jw[te[:, 0]] < .5]]); Told = np.vstack([Tgu, Tgl, te])
 Tzs = tri(Fzs); Tfal = np.vstack([t[IV[t][:, :, 0].max(1) <= 1e-6] for t in (Tgu, Tgl, Tzs)]); c = IV[te]; KOZEPFOG = te[(c[:, :, 0].min(1) > -.9) & (c[:, :, 0].max(1) <= 1e-3) & (c[:, :, 2].mean(1) > 9)]
 Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju, belso = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
-if OLD: Fa = [f for f in Fa if not (V0[f, 1].mean() > -1.55 - .35 * max(0, V0[f, 2].mean() - 11.3) and V0[f, 2].mean() > 9.5 and V0[f, 0].min() > -2.6)]   # az orrnak csak a metszete látszik
+if OLD:                                                             # a túlsó félből csak az látszik, amit a nyitott száj mutat: az ajak, a szájüreg és a fogkoronák
+    Fa = [f for f in Fa if aj[[q for q in f if q < 9409]].any() or ((-4.75 < V0[f, 1].mean() < -2.2) and V0[f, 2].mean() > 8 and np.abs(V0[f, 0]).max() < 3.2)]
+    Fgu = [f for f in Fgu if V0[f, 1].mean() < -1.12]; Fte = [f for f in Fte if -5.6 < V0[f, 1].mean() < -1.75]
 _o = np.full((240, 240), 99.); anat._low(np.stack([(V0[:, 0] + 3) * 40, (V0[:, 1] + 3) * 40, -V0[:, 2]], 1), tri(Fa), 240, 240, _o); _d = -_o[np.clip(((V0[:9409, 1] + 3) * 40).astype(int), 0, 239), np.clip(((V0[:9409, 0] + 3) * 40).astype(int), 0, 239)] - V0[:9409, 2]
 orl = anat.sst(.25, .6, _d) * (np.abs(V0[:9409, 0]) < 1.7) * (V0[:9409, 1] > -1.7) * (V0[:9409, 1] < 1.5) * (V0[:9409, 2] > 8.5)       # az orrlyukak belseje
 OB = {}
 def egy(nev, F, anyag, sub, **kw): idx, F2 = resz(None, fel(F)); OB[nev] = (halo(nev, IV[idx], F2, anyag, sub, {'rest': V0[idx], **{k: v[idx] for k, v in kw.items()}}), idx)
 teli = lambda a: np.concatenate([a, np.zeros((len(IV) - len(a),) + a.shape[1:])])
-egy('arc', Fa, bor(), 2, ajak=teli(aj), belso=teli(belso), orl=teli(orl), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#a8605e', '#8f4b4c', .06), 1)
+egy('arc', Fa, bor(), 2, ajak=teli(aj), belso=teli(belso), orl=teli(orl), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#b5645f', '#9c5350', .06), 1)
 fy = V0[:, 1]; nyak = np.where(ict.jw < .5, anat.sst(-2.7, -1.9, fy), anat.sst(-4.2, -5.0, fy)); egy('fog', Fte, foganyag(), 1, nyak=nyak)
 NYF = anat.racs_lapok(anat.NA, anat.NK); ph = np.arange(anat.NK) / anat.NK * 2 * np.pi; dors = np.tile(anat.sst(-.15, .45, np.cos(ph)), anat.NA); perem = np.tile(np.exp(-((np.cos(ph) - .05) / .33) ** 2), anat.NA)
 KW = dict(kozel=1. if not OLD else (.02 if arg.nyelv == 'vagott' else .55))
@@ -154,7 +157,7 @@ def kocka(v, w):
     H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); ZL = anat.eleje_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, ZL, **KW); P = P.reshape(-1, 3)
     if OLD and arg.nyelv == 'vagott': P[:, 0] = np.minimum(P[:, 0], -.002)
     if nyel_o is None:
-        U = UV.reshape(-1, 2); uv = np.stack([U[:, 1], U[:, 0]], 1); hegy = anat.sst(.1, .8, U[:, 0]); nyel_o = halo('nyelv', P, NYF, nyelvanyag(), 1, {'hat': dors * (.35 + .65 * hegy), 'perem': perem}, uv=uv)
+        U = UV.reshape(-1, 2); uv = np.stack([U[:, 1], U[:, 0]], 1); hegy = anat.sst(.1, .8, U[:, 0]); nyel_o = halo('nyelv', P, NYF, nyelvanyag(), 1, {'hat': dors * (.35 + .65 * hegy), 'perem': perem, 'alul': np.tile(anat.sst(-.25, -.75, np.cos(ph)), anat.NA) * anat.sst(3.9, 2.6, U[:, 0]), 'xk': (np.sin(ph)[None] * np.interp(U.reshape(anat.NA, anat.NK, 2)[:, 0, 0], [0, 1.2, 4], [.5, 1.5, 1.8])[:, None]).reshape(-1)}, uv=uv)
     else: tol(nyel_o, P)
     m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)

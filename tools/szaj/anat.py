@@ -37,6 +37,8 @@ class Ict:
         for n in SHAPES:
             D = sum(_obj(f'{mappa}/{m}.obj') - s.V for m in ([n + '_L', n + '_R'] if n in PAROS else [n])); s.D[n] = D
         s.V[np.abs(s.V[:, 0]) < 1e-3, 0] = 0
+        # saját alakváltozás: az ajakzugok behúzása és előretolása az erősen kerekített magánhangzókhoz (az ICT csücsörítése ehhez kevés)
+        x, y, z = s.V.T; n = np.arange(len(x)); k = ((n < 9409) | ((n >= RESZ['zsak'][0]) & (n < RESZ['zsak'][1]))) * sst(7.5, 9., z); D = np.zeros_like(s.V); D[:, 0] = -.36 * x * np.exp(-(x / 3.1) ** 2 - ((y + 3.4) / 1.5) ** 2) * k; D[:, 2] = .22 * np.exp(-(x / 1.7) ** 2 - ((y + 3.4) / 1.1) ** 2) * k; s.D['kerek'] = D
         s.R = {k: [i for i, f in enumerate(s.F) if a <= f[0] < b] for k, (a, b) in RESZ.items()}
         # az állkapocs merev forgásának súlya pontonként (a lineáris alakváltozás helyett, hogy a fogív ne torzuljon)
         zy = s.V[:, [2, 1]]; full = rotzy(zy, JAWDEG) - zy; d = s.D['jawOpen'][:, [2, 1]]
@@ -124,7 +126,8 @@ def oldal_terkep(X, T):                                           # Xmax(y, z): 
     return ndimage.minimum_filter(o, 3)
 def eleje_terkep(X, T):                                          # Zmax(x, y): a fogak és az íny nyelv felőli oldala elöl
     c = X[T].mean(1); T = T[(c[:, 2] > 8.3)]; W, H = int(2.6 * RS), int(7 * RS); o = np.full((H, W), 99.); P = np.stack([np.abs(X[:, 0]) * RS, (X[:, 1] + 7) * RS, X[:, 2]], 1); _low(P, T, W, H, o)
-    o[:, :int(.3 * RS)] = o[:, :int(.3 * RS)].min(1, keepdims=True); return ndimage.minimum_filter(o, 3)
+    o[:, :int(.3 * RS)] = o[:, :int(.3 * RS)].min(1, keepdims=True); o = ndimage.minimum_filter(o, 3)
+    y = np.arange(H) / RS - 7; k = (sst(-3.36, -3.26, y) * sst(-1.35, -1.55, y))[:, None] * sst(.75, .35, np.arange(W) / RS)[None]; q = np.argsort(_R[-9:, 1]); return np.where(k > 0, np.minimum(o, 12) * (1 - k) + (np.interp(y, _R[-9:, 1][q], _R[-9:, 0][q])[:, None] + .02) * k, o)      # középen a ROOF görbe a mérce: ott pontosan odaér a nyelv
 def elore(P, ZL, r=.10):                                          # a nyelv pontjai nem mehetnek a fogakba: lágy korlát
     y, x, z = P[..., 1], np.abs(P[..., 0]), P[..., 2]; lim = _minta(ZL, x * RS, (y + 7) * RS); lim = np.where(lim > 20, 99., lim) - .03; d = lim - z; P = P.copy(); P[..., 2] = np.where(d < r, lim - r * np.exp(np.clip(d / r - 1, -30, 0)), z); return P
 def _minta(M, u, v): return ndimage.map_coordinates(M, [np.clip(v, 0, M.shape[0] - 1), np.clip(u, 0, M.shape[1] - 1)], order=1)
@@ -145,12 +148,13 @@ def nyelv_kozep(v, ZL=None):
     at = lambda q: np.stack([np.interp(q, uu, C[:, k]) for k in (0, 1)], -1); a, b = at(u), at(13 - 6 * s ** 1.12)
     # felemelt hegynél a szabad nyelvpenge valódi vastagságú (kb. 7-9 mm), nem lemez
     if v[12] < 1:
-        l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .30; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), .6 + .28 * (l - r)); t = np.gradient(a, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+        l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .33; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), .66 + .24 * (l - r)); t = np.gradient(a, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
         no = np.stack([-t[:, 1], t[:, 0]], -1); no *= np.where((no * (b - a)).sum(1) < 0, -1, 1)[:, None]; k = (1 - sst(1.0, 2.0, l))[:, None]; dk = (no * (b - a)).sum(1)[:, None]; b = b + no * np.maximum(m[:, None] - dk, 0) * k * (1 - v[12])
         b[1:-1] = (b[:-2] + 2 * b[1:-1] + b[2:]) / 4
     if ZL is not None:
-        for _ in range(3):
-            Q = elore(np.vstack([b[::-1], a[1:]])[:, ::-1] * 1. @ np.array([[0, 1, 0], [0, 0, 1.]]), ZL)[:, [2, 1]]; Q[1:-1] = (Q[:-2] + 4 * Q[1:-1] + Q[2:]) / 6; b, a = Q[:NA][::-1], Q[NA - 1:]
+        Q = np.vstack([b[::-1], a[1:]]); M3 = lambda q: np.stack([np.zeros(len(q)), q[:, 1], q[:, 0]], -1)
+        for _ in range(3): d = elore(M3(Q), ZL)[:, 2] - Q[:, 0]; Q[:, 0] += np.minimum(d, ndimage.gaussian_filter1d(d, 2.5))       # csak az eltolást simítjuk, a hegy vastagsága megmarad
+        b, a = Q[:NA][::-1], Q[NA - 1:]
     return u, a, b
 
 def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
@@ -173,7 +177,7 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     P[..., 1] += .035 * body * tw * (1 - mid) * np.exp(-(ax / .7) ** 2)
     if H is not None:
         z = P[..., 2]; hm = _minta(H, ax * RS, (z - 4) * RS); hr = roof_y(z) - np.clip(ax / 1.9, 0, 1.2) ** 2.6 * .95
-        k = 1 - sst(4.7, 5.3, z); hm = np.where(hm > 5, hr, hm); roof = hm * (1 - k) + hr * k          # hátul a lágy szájpad
+        k = 1 - sst(4.7, 5.3, z); hm = np.where(hm > 5, hr, hm); q = sst(9.4, 9.6, z) * sst(.8, .4, ax); hm = hm * (1 - q) + np.maximum(hm, roof_y(z)) * q; roof = hm * (1 - k) + hr * k          # hátul a lágy szájpad
         zone = np.interp(u, [0, .15, .6, 4.4, 5.6] if tip > .99 else [0, .9, 2.0, 4.4, 5.6], [0, .6, 1, 1, 0])[:, None]
         g0, gw = (.55 * (1 - gr) + .14 * gr, .30) if gr > 0 else (.75, .75)                        # vályú: a perem már a közép mellett felér
         if side > 0:
@@ -188,10 +192,10 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
         fek = .17 * (1 - v[12]) * np.interp(u, [.35, .9, 2.2, 3.2], [0, 1, 1, 0])[:, None] * np.exp(-(X / .20) ** 2) * (cs < -.5); P[..., 1] -= n[:, None, 1] * fek; P[..., 2] -= n[:, None, 0] * fek
     if ZL is not None: P = elore(P, ZL)
     # simítás a rácson (a középvonal felső pontjai rögzítve: ez a fonetikai mérce)
-    fix = P[:, 0].copy()
+    fix = P[:, 0].copy(); hf = P[:, NK // 2].copy(); hk = (1 - v[12]) * np.interp(u, [0, 1.4, 2.4], [1, 1, 0])[:, None] if v[12] < 1 else 0.
     for _ in range(6):
         Q = P.copy(); Q[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4; Q = (np.roll(Q, 1, 1) + 2 * Q + np.roll(Q, -1, 1)) / 4; Q[0] = P[0]; P = Q
-        P[:, 0, 1] = fix[:, 1]; P[:, 0, 2] = fix[:, 2]; P[:, 0, 0] = 0
+        P[:, 0, 1] = fix[:, 1]; P[:, 0, 2] = fix[:, 2]; P[:, 0, 0] = 0; P[:, NK // 2] = P[:, NK // 2] * (1 - hk) + hf * hk
         if felv: P[:, NK // 2 - 1, 0] = -.02
         if H is not None: P[:, 0, 1] = np.minimum(P[:, 0, 1], roof_y(P[:, 0, 2]) - .012)
     # UV: ívhossz a középvonalon és oldalra, cm (a nyelvvel együtt mozgó mintázathoz)
@@ -333,6 +337,7 @@ def fal(ict, m, v, X=None, T=None):
         H0, W0 = M.shape; o = np.full((H0, W0), 99.); q = X[T].mean(1); Q = T[(q[:, 2] > 5.0) & (q[:, 2] < 7.2)]; _low(np.stack([(KZ - X[:, 2]) / d, (KY - X[:, 1]) / d, -X[:, 0]], 1), Q, W0, H0, o)
         c0, c1 = int((KZ - 5.75) / d), int((KZ - 5.35) / d); s5 = np.where(o[:, c0:c1] < 50, o[:, c0:c1], np.nan); van = (~np.isnan(s5)).any(1); s5 = np.array([np.nanmean(r_) if t_ else 0 for r_, t_ in zip(s5, van)]); g = lambda q_: ndimage.gaussian_filter1d(q_.astype(float), 3); wv = g(van); s5 = g(s5 * van) / np.maximum(wv, 1e-3)
         cel = np.where((zz > 5.55) & (o < 50), o, s5[:, None]) + .03; k = sst(4.0, 5.5, zz) * sst(.5, 1., wv)[:, None] * (zz < 7.2); D = np.where(k > 0, D * (1 - k) + cel * k, D)
+    D *= 1 - .38 * sst(-1.3, -.8, yy) * sst(3.6, 5.2, zz)               # az orrüreg fele kb. 1,3 cm mély
     def redo(P, r0, h0): Q = smooth(np.array(P, float), 60); dd = np.full(M.shape, 9.); [np.minimum(dd, np.hypot(zz - a, yy - b), out=dd) for a, b in Q]; return h0 * np.exp(-(dd / r0) ** 2)
     kagylo = redo([[10.5, -.36], [9.4, -.24], [7.6, -.20], [6.1, -.28]], .24, .62) + redo([[9.7, .28], [8.4, .42], [6.9, .38], [6.0, .22]], .22, .6) + redo([[7.8, .98], [6.9, .94], [6.1, .74]], .16, .4); kagylo *= sst(5.5, 7.4, zz) * sst(11.2, 10.2, zz)
     vel = v[6]; ivek = redo([[5.1, -1.7 - .3 * vel], [4.75, -2.7 - .3 * vel], [4.8, -3.8], [5.2, -4.9]], .20, .50) + redo([[4.6, -1.9 - .4 * vel], [4.0, -3.0 - .2 * vel], [3.75, -4.4], [3.7, -6.0]], .18, .42) + redo([[4.45, -3.2], [4.4, -3.9]], .34, .28)
