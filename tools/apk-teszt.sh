@@ -21,9 +21,9 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 3
 inditas || R=1; adb exec-out screencap -p > teszt/3-net-nelkul.png
 node tools/apk-teszt.mjs offline || R=1
 A=$(pid); adb shell run-as $P kill -9 "$A"; sleep 8; csatlakozas || R=1; B=$(pid); echo "leállítva: $A, újraindult: $B"
-adb exec-out screencap -p > teszt/4-ujraindult.png
 { [ -n "$B" ] && [ "$A" != "$B" ] && adb shell dumpsys activity activities | grep -E "ResumedActivity.*$P"; } || { echo 'HIBA: nem jött vissza magától'; R=1; }
 node tools/apk-teszt.mjs offline || R=1
+sleep 6; adb exec-out screencap -p > teszt/4-ujraindult.png
 adb shell input keyevent 4; sleep 2; adb exec-out screencap -p > teszt/5-vissza.png
 adb logcat -d > teszt/logcat.txt; grep -E "FATAL EXCEPTION|chromium.*(Uncaught|ERROR:CONSOLE)" teszt/logcat.txt && R=1
 exit $R
