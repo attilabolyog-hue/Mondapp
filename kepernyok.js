@@ -15,7 +15,7 @@ const BETUI = BETUK.map(b => b.t), NEHEZ = () => hardSounds(S);
 const nagySzaj = (cim, al, hiv) => {
   const be = szajGorbe(174, 74, 150, 50, 188, .05, .35), mb = hiv.length > 8 ? 28 : 34;
   return `<svg viewBox="0 0 348 288" aria-hidden="true"><path class="ajak" d="${szajGorbe(174, 74, 168, 72, 210, .09, .35)}"/><path class="nyilas" d="${be}"/><clipPath id="nszaj"><path d="${be}"/></clipPath><g clip-path="url(#nszaj)"><path class="fog" d="M24 20H324V${74 - 50 + 14}Q174 ${74 - 50 + 39} 24 ${74 - 50 + 14}z"/><ellipse class="nyelv" cx="174" cy="268" rx="150" ry="116"/></g>
-  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><use href="#play" x="${174 - hiv.length * mb * .27 - 26}" y="${203 - mb * .82}" width="${mb * .94}" height="${mb * .94}" style="color:var(--tinta)"/><text x="190" y="207" font-size="${mb}" letter-spacing="-.6" fill="var(--tinta)">${hiv}</text></g></svg>`;
+  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><use href="#play" x="${174 - hiv.length * mb * .27 - 26}" y="${206.5 - mb * .81}" width="${mb * .94}" height="${mb * .94}" style="color:var(--tinta)"/><text x="190" y="207" font-size="${mb}" letter-spacing="-.6" fill="var(--tinta)">${hiv}</text></g></svg>`;
 };
 kepernyok.ma = () => {
   const d = new Date(), n = mai(), g = goal(), marad = g - n, ma = dayNo(), het = (d.getDay() + 6) % 7;
@@ -200,7 +200,7 @@ kepernyok.csalad = () => {
     ['elnezo', 'Elnézőbb felismerés', [[false, 'Ki'], [true, 'Be']], false, 'Ha a telefon gyakran nem fogadja el a jól kimondott szót: két próba után a majdnem jót is elfogadja.']];
   const el = h(`<div class="kep-er"><div class="sor"><button class="pir b" data-a="vissza">${ik('balra')}Ma</button></div><h1>Család</h1><div class="gorget rug"></div></div>`), hely = $(el, '.gorget');
   const rajz = () => {
-    hely.innerHTML = `<button class="beal" data-a="felvesz">Családi hangok és videók<p>Mondjátok fel ti a szavakat: utána a ti hangotok szól a gép helyett. Eddig ${felvett.size} felvétel van.</p></button>
+    hely.innerHTML = `<button class="beal" data-a="felvesz">Családi hangok és videók<p>Mondjátok fel ti a szavakat: utána a ti hangotok szól a gép helyett. ${felvett.size ? `Eddig ${felvett.size} felvétel van.` : 'Még nincs felvétel.'}</p></button>
     ${BE.map(([k, c, v, d, m]) => `<div class="beal">${c}${m ? `<p>${m}</p>` : ''}<div class="val">${v.map(([x, n], i) => `<button class="pir${opt(k, d) === x ? ' be' : ''}" data-a="val" data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div></div>`).join('')}
     <div class="beal">Mikrofon<p>Ha az app nem hall semmit, a mikrofon engedélye hiányzik. A beszéd felismeréséhez internet kell; nélküle felveszi és visszajátssza a hangot.</p>${window.Nativ?.beallitasok ? '<div class="val"><button class="pir" data-a="mikrofon">Engedélyek megnyitása</button></div>' : ''}</div>
     <div class="beal">Jó tudni<p>A Monddapp gyakorolni segít, nem helyettesíti az orvost és a logopédust. Hirtelen rosszullétnél, zsibbadásnál, romló beszédnél azonnal hívjátok a 112-t!</p><p>A haladás csak ezen a telefonon van meg. A kimondott szót a telefon beszédfelismerője dolgozza fel (általában a Google-é), más adat nem megy sehová.</p><p>A beépített hang géppel készült (Supertonic 3).</p></div>

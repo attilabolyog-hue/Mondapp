@@ -17,7 +17,7 @@ kepernyok.beszel = () => {
   const elo = t => t === fut && !vege;
   // Kiírja és kimondja; utána figyel (ha kell).
   async function mond(txt, {v, te, hallgat = true, kiir = txt} = {}) {
-    const t = ++fut; H.stopListening(); mit = txt; sz.innerHTML = `${te ? `<p class="te">Te: ${esc(te)}</p>` : ''}<p>${esc(kiir.replace(/\{(\w+)\}/g, (_, k) => v?.[k] ?? ''))}</p>`; gomb.allapot('szol'); uz.textContent = 'Figyelj!';
+    const t = ++fut; H.stopListening(); mit = txt; sz.innerHTML = `${te ? `<p class="te">Te: ${esc(te[0].toUpperCase() + te.slice(1))}</p>` : ''}<p>${esc(kiir.replace(/\{(\w+)\}/g, (_, k) => v?.[k] ?? ''))}</p>`; gomb.allapot('szol'); uz.textContent = 'Figyelj!';
     const ok = await mondja(txt, v); if (!elo(t)) return false; if (hallgat) hallg(); else gomb.allapot('var'); return ok;
   }
   function hallg() {

@@ -1,6 +1,7 @@
 # Az app összes rögzített szövegét felolvastatja, minden felvételt visszafelismertet, és a legpontosabb próbát tartja meg.
 # python general.py <szovegek.json> <kimenet> <hang> <hányadik szelet> <szeletek száma>
-# szovegek.json: [{"t": "amit az app kér", "m": "ahogy a gépnek le kell írni, ha más"}]
+# szovegek.json: [{"t": "amit az app kér", "m": "ahogy a gépnek le kell írni, ha más", "r": "a régi felvétel hibája, ha újra kell próbálni"}]
+# Újrapróbálásnál több változatot készít, és csak akkor ad ki felvételt, ha jobb a réginél.
 import hashlib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -22,7 +23,8 @@ else:
     from supertonic import TTS
     s = TTS(auto_download=True); st = s.get_voice_style(voice_name=name)
     def tts(t, k):
-        w, _ = s.synthesize(t, voice_style=st, lang='hu', total_steps=12, speed=.9); return np.asarray(w, np.float32).reshape(-1), s.sample_rate
+        if k > 4: t = t.rstrip('.') + '.!,'[k % 3]
+        w, _ = s.synthesize(t, voice_style=st, lang='hu', total_steps=12, speed=(.9, .8, 1)[k // 5 % 3]); return np.asarray(w, np.float32).reshape(-1), s.sample_rate
 
 import librosa
 from faster_whisper import WhisperModel
@@ -44,14 +46,15 @@ lista, rep = {}, []
 for it in items:
     t, say = it['t'], it.get('m') or it['t']
     say = say if say[-1] in '.!?,' else say + '.'
-    best = None
-    for k in range(TRIES):
+    best, old = None, it.get('r')
+    for k in range(TRIES if old is None else 15):
         w, sr = tts(say, k); w = trim(w, sr)
-        seg, _ = asr.transcribe(librosa.resample(w, orig_sr=sr, target_sr=16000), language='hu', beam_size=5, condition_on_previous_text=False)
+        seg, _ = asr.transcribe(librosa.resample(w, orig_sr=sr, target_sr=16000), language='hu', beam_size=5, condition_on_previous_text=False, initial_prompt=None if old is None else 'Egy magyar szó következik.')
         h = ' '.join(q.text for q in seg).strip(); c = cer(norm(say), norm(h))
         if best is None or c < best[0]: best = (c, h, w, sr)
         if c == 0: break
-    f = hashlib.sha1(t.encode()).hexdigest()[:10]; sf.write(f'{f}.wav', best[2], best[3])
+    if old is not None and best[0] >= old: continue
+    f = hashlib.sha1((t if old is None else t + '#2').encode()).hexdigest()[:10]; sf.write(f'{f}.wav', best[2], best[3])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{f}.wav', '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', '-application', 'voip', str(out / f'{f}.ogg')], check=True); Path(f'{f}.wav').unlink()
     lista[t] = f + '.ogg'; rep.append(dict(t=t, heard=best[1], cer=round(best[0], 2), tries=k + 1, sec=round(len(best[2]) / best[3], 2)))
 (out / f'lista-{part}.json').write_text(json.dumps(lista, ensure_ascii=False), encoding='utf-8')

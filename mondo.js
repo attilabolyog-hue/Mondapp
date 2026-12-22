@@ -89,7 +89,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
       hiba = [, 'Így kezdődik:', 'Lassan, részekben:', 'Nézd a szájat, mondjuk együtt!', 'Hallgasd meg kétszer!', 'Ezt most ki is hagyhatod.'][d]; ir(hiba);
       $(el, '.igy')?.classList.add('ajanl'); if (d === 3) fel3d(); if (d >= 3) harmadik();
     }
-    else if (e === 'dontes') { dont = true; seg.innerHTML = `<button class="pir" data-a="meg">${ik('mic')}Még egyszer</button><button class="pir" data-a="tovabb">Tovább${ik('jobbra')}</button>`; ir('Jól sikerült?'); }
+    else if (e === 'dontes') { dont = true; seg.innerHTML = `<button class="pir" data-a="tovabb">${ik('pipa')}Igen</button><button class="pir" data-a="meg">${ik('mic')}Még egyszer</button>`; $(gomb.el, '.mik').classList.add('szol'); ir('Jól sikerült?'); }   // most nem figyel: a gomb is halkabb
     else if (e === 'kesz') {
       vege = true; clearInterval(sorT); szol = false; rejt = false; hiba = ''; rajzSzo(); sor(false, null); le3d();
       if (d.skipped) { gomb.allapot('var'); ir(''); return kesz?.(d); }
