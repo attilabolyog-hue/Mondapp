@@ -1,0 +1,123 @@
+# Fontos szavak
+igen|t|one bold green tick mark (a check mark), painted with two confident brush strokes, thick and clean
+nem|t|one bold red X cross, painted with two confident crossing brush strokes, thick and clean
+kérek,kérem|e|{N}, waist up, pressing both palms together in front of her chest in a polite asking gesture, hopeful friendly face
+köszönöm|e|{NM}, waist up, holding a small bunch of flowers she has just been given, one hand laid on her heart, touched grateful smile
+szia|e|{F}, waist up, smiling broadly and raising one open hand beside his head to say hello, looking at the viewer
+viszlát|e|{A} in a coat with a bag on her shoulder, walking away to the right, turning her head back and waving goodbye with a raised hand, full body
+bocsánat|e|{P}, waist up, head slightly bowed, one hand flat on his chest, apologetic face with raised inner eyebrows
+tessék|e|{N}, waist up, smiling and holding out a plate with a slice of cake towards the viewer with both hands, offering it
+fáj|e|{P} sitting on a chair, bending forward and holding his aching knee with both hands, eyes squeezed shut in pain, a soft red glow on the knee
+segíts,segítség|j|close view of two hands: one hand reaching down from the upper right and firmly grasping the wrist of another hand reaching up from the lower left, helping someone up, plain warm ochre background
+még|e|{B} at a table, waist up, holding out his empty soup bowl with both hands to ask for more, hopeful face
+elég|e|{P}, waist up, holding one open palm out flat over a full plate of food in front of him, politely refusing more
+most|t|a left wrist wearing a round wristwatch, the right index finger tapping the watch face
+itt|e|{N}, full body, standing and pointing straight down with her index finger at the ground right at her own feet, looking at the viewer
+ott|j|{P} seen from behind in the foreground, his arm stretched out, pointing to a small house far away on a hill
+én|e|{N}, waist up, looking at the viewer and pointing at her own chest with her index finger, friendly
+te|e|{P}, waist up, looking at the viewer, smiling and pointing his index finger straight at the viewer
+mi|e|a group of four friends of about sixty standing close with their arms round each other's shoulders, two women and two men, smiling at the viewer, waist up
+ki|t|the plain dark wine-brown silhouette of a person's head and shoulders with one large cream question mark painted on it
+mit|t|a closed brown cardboard box with one large red question mark painted on its front
+hol|t|a big red map pin standing upright with one large cream question mark painted on its round head
+mikor|t|a round alarm clock with a plain white face, and one large red question mark painted in place of the hands
+miért|e|{A}, waist up, puzzled, both palms turned up and shoulders raised, one large red question mark floating above her head
+jól|e|{N}, waist up, healthy and cheerful, smiling and giving a thumbs up with one hand
+rosszul|e|{P}, waist up, pale and unwell, one hand on his stomach and the other on his forehead, weary face
+# Család
+anya|e|{A}, waist up, holding a baby wrapped in a white blanket in her arms, looking at the viewer with a gentle smile
+apa|e|{F}, waist up, carrying {Bk} on his shoulders, both smiling
+mama,nagymama|e|{NM}, head and shoulders, kind lined face, gentle closed-mouth smile, looking at the viewer
+papa,nagypapa|e|{NP}, head and shoulders, kind lined face, gentle smile, looking at the viewer
+fiú|e|{B}, full body, standing with his hands in his pockets, looking at the viewer
+lány|e|{L}, full body, standing, looking at the viewer
+baba|e|a baby about eight months old sitting on the floor in a white romper, round cheeks, looking at the viewer
+gyerek|e|{B} and {L} standing side by side, full body, smiling
+testvér|e|{B} and {L} with similar faces, sitting close together, the girl's arm around the boy's shoulders, waist up
+férj|e|{F} in a dark suit standing in front, looking at the viewer, his wife with shoulder-length dark hair standing half behind him with her hand on his shoulder, both wearing gold wedding rings, waist up
+feleség|e|{A} standing in front, looking at the viewer, showing the gold wedding ring on her hand, her husband in a dark suit standing half behind her with his arm around her, waist up
+unoka|e|{NM} sitting on a chair with {Lk} sitting on her lap, hugging, both happy
+néni|e|an elderly Central European lady about eighty, white short curly hair, headscarf tied loosely round her neck, dark blue cardigan and long skirt, handbag on her arm, standing, full body
+bácsi|e|an elderly Central European man about eighty, flat cap, grey moustache, brown jacket, leaning on a wooden walking stick, standing, full body
+barát|e|two men of about sixty standing side by side with an arm around each other's shoulders, laughing, waist up
+család|e|{CS}
+ember|e|{F}, full body, standing upright facing the viewer, arms relaxed
+nő|e|{A}, full body, standing upright facing the viewer, arms relaxed
+férfi|e|a broad-shouldered Central European man about fifty with a short dark beard, white shirt and dark trousers, full body, standing upright facing the viewer
+szomszéd|j|two neighbours, {N} and {P}, chatting across a low wooden garden fence between two houses
+vendég|j|an open front door of a house, seen from inside: a smiling woman in a coat stands on the doorstep holding a bunch of flowers and a cake box, arriving as a guest
+orvos|e|a Central European female doctor about fifty, white coat, stethoscope around her neck, holding a clipboard, waist up, looking at the viewer
+nővér|e|a Central European nurse about forty, light blue uniform tunic, hair tied back, holding a small tray with a glass of water and a medicine cup, waist up, friendly
+tanár|j|a teacher, a woman about fifty with glasses, standing in front of a dark green blackboard, a piece of chalk in her raised hand, white chalk shapes of a triangle and a circle on the board
+rendőr|e|a Central European police officer, man about forty, dark blue uniform and peaked cap with a badge, waist up, calm face
+pap|e|a Catholic priest about sixty in a long black cassock with a white collar, a silver cross on his chest, hands folded, standing, three-quarter length
+szakács|e|a cook, man about fifty in a white chef's jacket and tall white hat, stirring a steaming pot with a wooden spoon, waist up
+postás|e|a postman about fifty in a dark blue jacket and cap, a brown leather bag full of letters across his shoulder, handing over a white envelope, three-quarter length
+sofőr|j|a driver, man about fifty, seen through the open side window of a yellow taxi, both hands on the steering wheel, looking at the viewer
+fodrász|e|a hairdresser, woman about forty, standing behind {N} who sits in a salon chair with a cape on, cutting her hair with scissors and a comb
+katona|e|a soldier, young man in a green camouflage uniform and helmet, standing at attention, full body
+tűzoltó|e|a firefighter in a dark uniform with yellow stripes and a red helmet, holding a water hose, three-quarter length
+pincér|e|a waiter in a white shirt, black waistcoat and bow tie, carrying a round tray with two glasses on one raised hand, three-quarter length
+kertész|e|a gardener, man about sixty in green dungarees and a straw hat, planting a small seedling in a clay pot, three-quarter length
+szülő|e|{A} and {F} standing together, each holding a hand of {Lk} who stands between them, full body
+húgom|e|a tall boy of thirteen standing with his hand on the shoulder of his little sister of five, the little girl in a bright red dress stands in front, full body
+öcsém|e|a tall girl of thirteen with a brown ponytail standing with her hand on the shoulder of her little brother of five, the little boy in a bright red t-shirt stands in front, full body
+bátyám|e|a tall smiling young man of eighteen in a bright red sweater standing with his arm around his small brother of seven, full body
+rokon|j|a big family gathering at a long table outdoors: grandparents, parents, uncles and children sitting together over lunch under a tree
+ikrek|e|two identical twin girls of seven with the same brown bobbed hair, the same green dress and the same white shoes, holding hands, full body
+kisfiú|e|{Bk}, full body, standing, looking up and smiling
+kislány|e|{Lk}, full body, standing, looking up and smiling
+ismerős|j|two people of about sixty meeting on a street and shaking hands in greeting, a man lifting his hat to a woman with a shopping bag
+kolléga|j|two colleagues, a man and a woman about forty, sitting side by side at one office desk and looking at a laptop together
+főnök|e|a boss, woman about fifty-five in a dark suit, sitting behind a large desk, hands folded on the desk, confident calm face
+szerelő|e|a mechanic, man about forty in blue overalls, holding a large spanner, a smear of oil on his cheek, waist up
+villanyszerelő|e|an electrician, man about forty in grey overalls and a yellow hard hat, holding pliers and a coil of electric cable, waist up
+asztalos|j|a carpenter, man about fifty-five in a leather apron, planing a long wooden board on a workbench, curled wood shavings
+pék|e|a baker, man about fifty in a white apron and white cap, holding a long wooden peel with a freshly baked round loaf on it, three-quarter length
+festő|e|an artist painter, woman about sixty, holding a brush and a palette of colours, standing at an easel with a landscape painting, full body
+énekes|e|a singer, woman about forty in a long dark red dress, singing with an open mouth into a microphone on a stand, one arm outstretched, full body
+színész|j|an actor in a historical costume with a ruff, one hand stretched out dramatically, on a theatre stage between red velvet curtains
+zenész|e|a musician, man about sixty in a black waistcoat, playing the violin, eyes half closed, waist up
+író|j|a writer, man about sixty with glasses, sitting at a wooden desk by a window, writing by hand in a notebook, stacks of books beside him
+pilóta|e|an airline pilot, man about forty-five, dark uniform with gold stripes on the sleeves and a peaked cap, waist up, saluting
+gyógyszerész,patika|j|a pharmacist, woman about fifty in a white coat, standing behind a wooden pharmacy counter and handing over a small box of medicine, shelves of bottles and jars behind her
+ápoló|e|a carer, man about thirty-five in a light green tunic, holding the arm of {NM} and helping her to walk, full body
+gondozó|e|a caregiver, woman about forty in a white tunic, tucking a blanket around {NP} who sits in an armchair, both smiling
+# Test
+fej|e|the head of {F}, front view, only the head and neck, neutral calm face, large in the frame
+haj|e|{A} seen from behind, head and shoulders, long shining dark brown wavy hair falling down her back
+arc|e|close view of the face of {N}, front view, calm friendly face with rosy cheeks, large in the frame
+szem|t|one single human eye with light skin around it, with a blue iris, eyelashes and eyebrow, very large, seen from the front
+fül|t|one single human ear with light skin seen from the side, very large, natural skin
+orr|e|the face of a man in profile, very close, only the nose, upper lip and part of the cheek, the nose large in the centre
+száj|t|a human mouth with full red lips, slightly open showing white teeth, very large, seen from the front
+fog|t|one single white human molar tooth with its two roots, large
+nyelv|t|an open human mouth with red lips sticking out a pink tongue, very large, seen from the front
+nyak|e|{A} with her hair pinned up, seen from the side, head and shoulders, long bare neck in the centre of the picture, her fingertips touching her neck
+váll|e|{N} in a sleeveless top seen from behind at three-quarter view, touching her own bare shoulder with one hand
+kar|e|one bare light-skinned human arm stretched out sideways from shoulder to fingertips, short white sleeve at the shoulder
+kéz|t|one open light-skinned human hand, palm towards the viewer, five fingers spread, cut off at the wrist
+ujj|t|a light-skinned human hand with only the index finger pointing straight up, the other fingers closed
+köröm|t|close view of a woman's fingertips with red painted nails, four fingers side by side
+has|e|the bare belly of a man, from chest to hips, one hand resting on the round belly beside the navel
+hát|e|a man with a bare back seen from behind, from head to waist, spine and shoulder blades visible
+láb|e|two bare light-skinned human legs from the thighs down to the feet, standing, seen from the front
+térd|e|a bare bent light-skinned human knee, sitting leg from mid-thigh to mid-shin, both hands around the knee
+talp|t|the bare light-skinned sole of one human foot, seen from directly below, five toes at the top
+bőr|t|close view of a bare light-skinned forearm and the fingertips of the other hand gently pinching up a small fold of the skin
+szív|t|one red heart shape, painted with rich confident strokes, softly rounded
+csont|t|one single white bone with two knobbed ends, lying diagonally
+könyök|e|a bare bent light-skinned human arm, the elbow large in the centre pointing at the viewer
+homlok|e|the face of {P}, close, laying his palm on his own high forehead
+torok|e|{A}, head and shoulders, chin raised, holding the front of her throat with one hand
+derék|e|{A} seen from the front from chest to hips, both hands placed on her slim waist, wearing a belt
+comb|e|a person in shorts sitting, seen from the side, hand resting on the bare thigh, only hips to knees visible
+sarok|t|a bare light-skinned human foot seen from the side, the rounded heel turned towards the viewer, a fingertip pointing at the heel
+szakáll|e|a man about fifty with a long full brown beard, head and shoulders, front view
+bajusz|e|a man about fifty with a big thick curled moustache, clean chin, head only, front view
+ajak|t|closed full red human lips, very large, seen from the front
+tüdő|t|a pair of pink human lungs with the windpipe, clear anatomical picture
+agy|t|one pink human brain seen from the side, clear folds
+vér|t|a light-skinned fingertip with one large bright red drop of blood on it
+izom|e|a light-skinned man's bent bare arm showing a strong bulging biceps muscle, fist closed
+könny|e|close view of one human eye with a single clear teardrop running down the cheek

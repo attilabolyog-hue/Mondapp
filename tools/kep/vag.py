@@ -16,11 +16,24 @@ def folt(size, id):
     z = Image.fromarray((r.random((H // 2, W // 20)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC); z = (np.asarray(z, float) / 255 - .5)
     m = np.clip((.965 + hullam + z * .035 * (np.abs(x) > .55) - R) * 60, 0, 1)
     return Image.fromarray((m * 255).astype('uint8'))
-def kivag(im, kind, id):
+def javit(a, rgb, bg):
+    # a BiRefNet két hibája: a fehér tál belsejét kilyukasztja, a szemüveg üvegén foltot hagy. Összefüggő foltonként döntünk a háttér színe alapján.
+    from scipy import ndimage as nd
+    hatter = np.abs(rgb - bg).max(2) < 9; n = a.size
+    f, k = nd.label(a < .5); kint = set(np.unique(np.concatenate([f[0], f[-1], f[:, 0], f[:, -1]])))   # lyukak, amik nem érnek ki a szélre
+    for i, v in enumerate(nd.find_objects(f), 1):
+        t = f[v] == i
+        if i not in kint and t.sum() > n * .0004 and hatter[v][t].mean() < .4: a[v][t] = 1
+    f, k = nd.label(nd.binary_opening(hatter, iterations=2))
+    for i, v in enumerate(nd.find_objects(f), 1):
+        t = f[v] == i
+        if t.sum() > n * .003 and a[v][t].mean() < .8: a[v][t & (a[v] > 0)] = 0
+    return a
+def kivag(im, kind, id, m=None):
     if kind == 'j': im = im.convert('RGBA'); im.putalpha(folt(im.size, id))
     else:
-        a = np.asarray(maszk(im), float) / 255; a = np.clip((a - .08) / .84, 0, 1); rgb = np.asarray(im, float)
-        szel = np.concatenate([rgb[:6].reshape(-1, 3), rgb[-6:].reshape(-1, 3), rgb[:, :6].reshape(-1, 3), rgb[:, -6:].reshape(-1, 3)]); bg = np.median(szel, 0)
+        a = np.asarray(m or maszk(im), float) / 255; a = np.clip((a - .08) / .84, 0, 1); rgb = np.asarray(im.convert('RGB'), float)
+        szel = np.concatenate([rgb[:6].reshape(-1, 3), rgb[-6:].reshape(-1, 3), rgb[:, :6].reshape(-1, 3), rgb[:, -6:].reshape(-1, 3)]); bg = np.median(szel, 0); a = javit(a.copy(), rgb, bg)
         q = np.clip(a, .25, 1)[..., None]; tiszta = np.clip((rgb - (1 - q) * bg) / q, 0, 255)
         rgb = np.where((a > .02)[..., None] & (a < .98)[..., None], tiszta, rgb)
         im = Image.fromarray(np.dstack([rgb, a * 255]).astype('uint8'), 'RGBA')

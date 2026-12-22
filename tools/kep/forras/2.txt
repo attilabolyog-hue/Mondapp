@@ -1,0 +1,128 @@
+# Étel
+kenyér|t|a round rustic loaf of white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb
+kifli|t|one golden crescent-shaped bread roll, plain and smooth with a spiral fold, simple Hungarian kifli
+zsemle|t|one round golden bread roll with a single deep crease across the top
+vaj|t|a block of yellow butter on a small white plate, one thin slice cut and curled by a butter knife
+sajt|t|a wedge of yellow cheese with round holes
+tojás|t|one brown hen's egg standing in a white egg cup
+hús|t|one thick raw red beef steak with a white rim of fat
+csirke|t|a whole golden roast chicken on an oval white plate
+sonka|t|a smoked ham with a few pink slices cut and fanned out in front of it
+kolbász|t|a horseshoe-shaped ring of dark red smoked paprika sausage with three cut slices beside it
+szalonna|t|a slab of smoked white bacon fat with a brown rind and thin pink streaks, two slices cut off
+leves|t|a deep white plate of clear golden soup with carrot pieces and noodles, a spoon lying beside it, steam rising
+gulyás|t|a black iron kettle full of red goulash soup with chunks of beef, potato and carrot
+pörkölt|t|a plate of dark red beef stew in thick paprika sauce with small white dumplings beside it
+rizs|t|a white bowl heaped with cooked white rice
+tészta|t|a plate of spaghetti with red tomato sauce and a basil leaf
+krumpli|t|three brown potatoes, one cut in half showing the pale yellow inside
+főzelék|t|a deep plate of thick creamy green pea pottage with a fried egg on top
+só|t|a glass salt shaker with a metal top, tipped over, a small heap of white salt in front of it
+cukor|t|a small white bowl of white sugar cubes, two cubes lying beside it
+méz|t|a glass jar of golden honey with a wooden honey dipper dripping honey
+lekvár|t|an open glass jar of red strawberry jam with a spoonful of jam beside it
+liszt|t|a paper bag of white flour, open at the top, with a small heap of flour and a wooden scoop in front
+olaj|t|a clear glass bottle of golden yellow cooking oil with a cork
+bors|t|a wooden pepper mill with a small heap of black peppercorns beside it
+ecet|t|a slim clear glass bottle of pale vinegar with a glass stopper, a small dish of sliced cucumber in vinegar beside it
+torta|t|a round chocolate layer cake with cream on top and one slice cut out showing the layers
+süti,sütemény|t|a square of layered cake with cream and jam on a small plate with a dessert fork
+keksz|t|three round golden biscuits stacked, one leaning against them
+csoki,csokoládé|t|a bar of milk chocolate half unwrapped from silver foil, one corner broken off
+fagyi,fagylalt|t|an ice cream cone with three scoops, pink, cream and chocolate brown
+palacsinta|t|three thin crepes rolled up on a plate, filled with apricot jam and dusted with sugar
+pizza|t|a whole round pizza with tomato, melted cheese and basil, one slice pulled out
+szendvics|t|a sandwich of two slices of bread with ham, cheese, lettuce and tomato
+pogácsa|t|a small heap of round golden savoury scones with a scored criss-cross pattern on top
+túró|t|a white bowl of crumbly white curd cheese with a wooden spoon in it
+tejföl|t|a small earthenware pot of thick white sour cream with a spoon lifting a dollop
+joghurt|t|a glass cup of white yoghurt with a few raspberries on top and a small spoon
+rántotta|t|scrambled eggs, soft and yellow, in a black frying pan with chopped chives
+tükörtojás|t|one fried egg with a round orange yolk and white edges in a small black frying pan
+virsli|t|two long thin boiled frankfurter sausages on a plate with a spoon of yellow mustard
+fánk|t|a round golden Hungarian carnival doughnut with a pale ring around its middle, dusted with sugar, a spoon of apricot jam on top
+lángos|t|a large round golden fried flatbread covered with white sour cream and grated cheese
+kalács|t|a braided shiny golden brown sweet loaf
+rétes|t|two pieces of strudel with thin flaky golden pastry and apple filling, dusted with sugar
+puding|t|a chocolate pudding turned out of its mould on a small plate with a spoonful of cream
+reggeli|j|a breakfast table seen from above: a cup of coffee, a boiled egg in an egg cup, bread, butter and jam in morning sunlight
+ebéd|j|a set lunch table: a white soup tureen with steaming soup, plates, spoons and a basket of bread, bright midday light
+vacsora|j|a dinner table in the evening under a warm hanging lamp, dark blue window behind, two plates with bread, cheese and cold cuts
+húsleves|t|a large white bowl of golden clear chicken soup with a chicken leg, whole carrots, parsley root and thin noodles
+pirítós|t|two slices of toasted bread, golden brown, standing in a metal toast rack
+fasírt|t|three flat round brown fried meat patties on a plate with a sprig of parsley
+lecsó|t|a frying pan of stewed peppers and tomatoes, yellow pepper strips and red tomato pieces, with onion
+galuska|t|a white bowl of small irregular homemade egg dumplings with a piece of melting butter
+cukorka|t|three wrapped sweets with twisted paper ends, red, yellow and green
+müzli|t|a bowl of muesli with oat flakes, raisins and nuts, milk being poured in from a small jug
+mustár|t|an open glass jar of yellow mustard with a small spoon standing in it
+majonéz|t|a small white bowl of pale creamy mayonnaise with a spoon, half an egg beside it
+tejszín|t|a small glass jug of thick white cream pouring in a smooth stream
+fahéj|t|four brown rolled cinnamon sticks tied together with string, a little ground cinnamon beside them
+mazsola|t|a small heap of dark brown wrinkled raisins in a wooden bowl
+mandula|t|a handful of brown almonds, two of them still in their pale shells
+perec|t|one large brown pretzel with coarse salt
+szósz|t|a white sauce boat full of brown sauce, a ladle in it
+zsír|t|an enamel mug full of white lard and a slice of bread spread thickly with lard and red onion rings
+zöldség|t|a wooden crate full of mixed vegetables: carrots, cabbage, peppers, tomatoes and onions
+gyümölcs|t|a bowl full of mixed fruit: apples, grapes, a banana, a pear and an orange
+# Ital
+víz|t|a clear drinking glass full of still water
+tej|t|a glass of white milk beside a clear glass bottle full of white milk
+tea|t|a glass cup of amber tea on a saucer with a slice of lemon, a tea bag string hanging over the rim
+kávé|t|a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above
+kakaó|t|a big blue mug of hot cocoa with milk foam on top, light brown
+üdítő|t|a tall glass of orange fizzy soft drink with ice cubes, bubbles and a striped straw
+szörp|t|a tall glass of bright red raspberry syrup drink beside a bottle of dark red syrup, a few raspberries in front
+limonádé|t|a glass jug of pale lemonade with lemon slices, ice and mint leaves
+bor|t|a glass of red wine beside a dark wine bottle
+sör|t|a tall glass mug of golden beer with thick white foam
+pálinka|t|a small tulip-shaped glass of clear fruit brandy with two purple plums beside it
+pezsgő|t|a dark green champagne bottle with gold foil and two slim glasses of sparkling champagne
+narancslé|t|a glass of orange juice with half an orange beside it
+tejeskávé|t|a large cup of milky light brown coffee with white foam, a small milk jug beside it
+szóda|t|an old blue glass soda siphon with a metal head, squirting water into a glass
+ásványvíz|t|a clear plastic bottle of mineral water with a blue cap and small bubbles
+jégkocka|t|three clear ice cubes, slightly melting
+# Gyümölcs
+alma|t|one shiny red apple with a short stalk and one green leaf
+körte|t|one yellow-green pear with a stalk and one leaf
+szilva|t|two dark blue-purple plums, one cut in half showing the yellow flesh and the stone
+barack|t|one round velvety orange-pink peach with a leaf, one half beside it showing the stone
+cseresznye|t|two dark red shiny cherries joined by their long green stalks with one leaf
+meggy|t|a small white bowl full of bright red sour cherries with stalks
+szőlő|t|one bunch of dark blue grapes with a green vine leaf
+eper|t|two ripe red strawberries with green leaves
+málna|t|three pink-red raspberries with a green leaf
+dinnye|t|a big triangular slice of red watermelon with black seeds and green rind in front of a half watermelon
+banán|t|two yellow bananas joined at the stem
+narancs|t|one whole orange and one orange half showing the juicy segments
+citrom|t|one whole yellow lemon and one lemon half
+dió|t|two walnuts, one whole in its shell and one half opened showing the kernel
+mogyoró|t|a few round brown hazelnuts, one with its green leafy husk
+mák|t|two dry brown poppy seed heads on stems and a small heap of blue-black poppy seeds
+ananász|t|one whole pineapple with its spiky green crown
+kivi|t|one brown furry kiwi fruit and one half showing the bright green flesh with black seeds
+füge|t|one purple fig and one half fig showing the red inside
+gesztenye|t|two shiny brown chestnuts beside an open spiky green husk
+# Zöldség
+répa|t|one orange carrot with its green feathery leaves
+hagyma|t|one whole brown-skinned onion and one half showing the white rings
+fokhagyma|t|one white garlic bulb with two loose cloves
+paprika|t|one pale yellow pointed Hungarian pepper and one red bell pepper lying side by side
+paradicsom|t|one ripe red tomato with its green stalk
+uborka|t|one green cucumber with a few round slices cut off
+káposzta|t|one round pale green cabbage head with outer leaves
+saláta|t|one head of fresh green curly lettuce
+bab|t|a small bowl of dried red-brown and white speckled beans
+borsó|t|an open green pea pod with round green peas inside, a few loose peas
+kukorica|t|one yellow corn cob with its green husk pulled back
+tök|t|one big round orange pumpkin with a stalk
+retek|t|a bunch of small round red radishes with green leaves
+gomba|t|one brown-capped edible mushroom with a thick white stem and one small one beside it
+spenót|t|a small bunch of dark green spinach leaves
+karfiol|t|one white cauliflower head surrounded by green leaves
+zeller|t|one round knobbly celery root with green leafy stalks
+cékla|t|one dark red beetroot with red-veined leaves, one half cut showing the purple rings
+lencse|t|a wooden spoon heaped with small flat greenish-brown lentils
+petrezselyem|t|a bunch of flat green parsley leaves tied together

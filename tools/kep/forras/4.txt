@@ -1,0 +1,180 @@
+# Tárgyak
+telefon|t|a modern black smartphone standing upright with a plain light blue screen
+tévé|t|a flat television on a low stand, a green landscape on the screen
+rádió|t|an old brown wooden radio with a round dial and two knobs
+újság|t|a folded newspaper with grey columns and one small picture
+könyv|t|a thick book with a red cover standing half open
+füzet|t|a school exercise book with a blue cover, open at a blank lined page
+toll|t|one blue ballpoint pen lying diagonally
+ceruza|t|one sharpened yellow wooden pencil lying diagonally
+papír|t|a few blank white sheets of paper lying on each other
+levél|t|a white envelope with a stamp, a folded letter sticking out of it
+olló|t|a pair of scissors with red handles, slightly open
+ragasztó|t|a glue stick with its cap off and a small tube of glue beside it
+pénz|t|several banknotes fanned out with a few coins in front
+tárca|t|a brown leather wallet, open, banknotes sticking out
+kártya|t|one plain blue bank card with a golden chip
+gyógyszer|t|a small brown medicine bottle, a blister pack and three pills in front of it
+bot|t|one wooden walking stick with a curved handle
+zsebkendő|t|a box of paper tissues with one white tissue pulled up
+fésű|t|one brown comb with fine teeth
+kefe|t|one wooden scrubbing brush with stiff bristles
+fogkefe|t|one blue toothbrush with white toothpaste on its bristles
+fogkrém|t|a white and red tube of toothpaste with paste squeezed out at the tip
+szappan|t|a bar of pale green soap with white foam and bubbles
+sampon|t|a tall plastic bottle of green shampoo with a flip cap, a little foam beside it
+törölköző|t|a folded stack of two thick blue towels
+borotva|t|a safety razor beside a shaving brush with white foam
+krém|t|an open round jar of white skin cream with a swirl on top
+gyertya|t|one lit white candle in a brass holder
+gyufa|t|an open box of matches with one burning match beside it
+elem|t|two small cylinder batteries standing side by side, copper and black
+tű|t|one silver sewing needle with red thread through its eye, large, diagonal
+cérna|t|one spool of red sewing thread, thread end loose
+vasaló|t|an electric clothes iron standing, blue handle, steam coming out
+porszívó|t|a red vacuum cleaner with its hose and floor nozzle
+seprű|t|a straw broom with a long wooden handle
+mosógép|t|a white front-loading washing machine with clothes behind the round glass door
+naptár|t|a wall calendar page with a grid of small empty squares, one square circled in red
+bélyeg|t|one postage stamp with perforated edges and a picture of a flower
+ajándék|t|a gift box wrapped in red paper with a big cream ribbon bow
+labda|t|one round red and white ball
+játék|t|a few wooden toys together: a small train, building blocks and a spinning top
+kalapács|t|one hammer with a wooden handle lying diagonally
+szög|t|three iron nails, one standing, two lying
+csavar|t|one metal screw with a cross slot, large, diagonal
+létra|t|a wooden stepladder standing open
+zseblámpa|t|a black hand torch shining a yellow cone of light
+fénykép|t|an old printed photograph with a white border showing a wedding couple, slightly curled
+# Színek
+piros|t|SWATCH bright red
+kék|t|SWATCH strong blue
+zöld|t|SWATCH fresh green
+sárga|t|SWATCH bright yellow
+fehér|t|SWATCHW pure white
+fekete|t|SWATCH deep black
+barna|t|SWATCH chocolate brown
+szürke|t|SWATCH neutral middle grey
+lila|t|SWATCH violet purple
+rózsaszín|t|SWATCH clear pink
+narancssárga|t|SWATCH strong orange
+arany|t|three shining solid gold bars stacked
+ezüst|t|a shining silver tray and a silver candlestick
+# Természet
+nap|t|a radiant golden yellow sun with a round disc and painted rays
+hold|j|a bright full moon with grey craters in a deep dark blue night sky with a few small stars
+csillag|t|one five-pointed golden yellow star
+ég|j|a wide blue sky with a few small white clouds above a very low flat green horizon
+felhő|t|one big white fluffy cumulus cloud with blue-grey shadows
+eső|j|rain falling in long streaks from a dark grey cloud over a street with puddles, one person with an umbrella far away
+hó|j|a snow-covered village landscape, big snowflakes falling, white roofs and fir trees
+szél|j|a strong wind bending a tree sideways, leaves flying through the air, laundry flapping on a line
+vihar|j|a dark storm over a field: black clouds, a flash of lightning, heavy rain and bent trees
+villám|j|one bright forked lightning bolt striking down from a dark purple-grey sky
+köd|j|thick grey-blue fog over a country road at dawn, dark bare trees along the road fading one behind the other into the mist
+jég|j|a frozen lake with clear blue cracked ice and icicles hanging from a branch above
+szivárvány|j|a big rainbow arching over green hills after rain, grey-blue sky
+fa|t|one big green leafy tree with a thick brown trunk
+virág|t|one red flower in bloom with a yellow centre, green stem and leaves
+fű|t|a tuft of fresh green grass blades growing from a strip of soil
+bokor|t|one round dense green bush
+erdő|j|a green forest of tall trees with sunlight falling between the trunks and a path
+mező|j|a wide open meadow full of poppies, daisies and long grass under a blue sky
+hegy|j|one high rocky mountain with a snowy peak, green slopes below
+domb|j|one gentle rounded green hill with a single tree on top
+folyó|j|a wide blue river winding through a green valley
+tó|j|a calm blue lake surrounded by reeds and trees, a small wooden pier
+tenger|j|the open blue sea with waves, a sandy shore in front and a wide horizon
+patak|j|a narrow clear stream running over stones between mossy banks
+kő|t|one big grey stone
+homok|t|a heap of yellow sand with a small red bucket and spade
+föld|j|freshly ploughed dark brown soil in a field, close to the ground, long furrows
+sár|t|a pair of rubber boots standing in thick wet brown mud with a puddle
+tűz|t|a burning campfire with orange and yellow flames over crossed logs
+rózsa|t|one red rose in bloom with a stem, thorns and leaves
+tulipán|t|one red tulip with a long stem and two leaves
+napraforgó|t|one tall yellow sunflower with a dark round centre and big leaves
+gyökér|t|the lower part of a tree trunk with long branching brown roots spreading in the soil
+ág|t|one tree branch with green leaves
+kaktusz|t|one round green cactus with spines in a clay pot
+napsütés|j|bright sunshine pouring over a golden wheat field, a large glowing sun in a clear blue sky
+hőség|e|{P} in a short-sleeved shirt, sweating strongly, red face, wiping his forehead with a handkerchief and holding a glass of water, waist up
+zápor|j|a sudden summer rain shower, thick raindrops bouncing on the pavement, two people running with a jacket held over their heads
+jégeső|j|big white round hailstones falling and bouncing on a green lawn beside a garden table, dark sky
+hullám|j|one big curling blue-green sea wave with white foam
+part|j|the shore of a lake: sand and pebbles, water on the left side, a small rowing boat pulled up on the land
+sziget|j|one small green island with palm trees and a beach in the middle of a blue sea
+barlang|j|the dark mouth of a rocky cave seen from outside, light falling on stalactites at the entrance
+völgy|j|a deep green valley between two steep mountains with a small village and stream at the bottom
+ösvény|j|a narrow footpath winding through a green forest
+mag|t|a small heap of striped sunflower seeds and pumpkin seeds in an open palm
+ásó|t|one garden spade with a wooden handle stuck in a small heap of soil
+gereblye|t|one garden rake with metal teeth and a wooden handle, a few autumn leaves
+locsolókanna|t|a green metal watering can with a long spout, water drops falling
+muskátli|t|a red geranium plant with round leaves in a clay pot
+ibolya|t|a small bunch of purple violets with heart-shaped leaves
+levendula|t|a bunch of purple lavender stems tied with string
+margaréta|t|two white daisies with yellow centres on long stems
+pipacs|t|one bright red poppy flower with a dark centre on a thin hairy stem
+fenyő|t|one tall dark green pine tree
+tölgy|t|one mighty old oak tree with a wide crown, two acorns with oak leaves lying in front
+# Város
+utca|j|a quiet town street with old houses on both sides, parked cars and street lamps
+út|j|an empty straight asphalt road with a white middle line running to the horizon between fields
+híd|j|the Budapest Chain Bridge, a stone suspension bridge with two arched towers over a wide river
+bolt|j|a small grocery shop front with a striped awning, a shop window and crates of fruit outside
+piac|j|an open-air market with stalls of vegetables and fruit under coloured awnings and people buying
+kórház|j|a hospital ward: two white beds, a drip stand, a nurse in light blue standing by an elderly patient
+iskola|j|a classroom with a dark green blackboard, wooden desks and children sitting with raised hands
+templom|t|a white village church with a tall pointed tower and a cross on top
+posta|j|a post office counter: a clerk weighs a parcel while a woman hands over letters
+bank|j|a bank clerk behind a glass counter counting out banknotes to a customer
+étterem|j|a restaurant with tables with white tablecloths, guests eating and a waiter carrying plates
+park|j|a city park with a path, benches, tall trees and people strolling
+állomás|j|a railway station platform with a waiting train, a station clock and people with suitcases
+megálló|j|a bus stop with a glass shelter and a bench, two people waiting, a blue bus arriving
+autó|t|a small red car, three-quarter view
+busz|t|a blue city bus, three-quarter view
+vonat|t|a red and cream train locomotive with two carriages on rails, three-quarter view
+villamos|t|a yellow Budapest tram, three-quarter view
+bicikli,kerékpár|t|a green bicycle, side view
+motor|t|a red and black motorcycle, side view
+repülő|t|a white passenger aeroplane flying, side view from slightly below
+hajó|t|a white and blue passenger ship on water, side view
+csónak|t|a small brown wooden rowing boat with two oars
+taxi|t|a yellow taxi car with a small sign on the roof, three-quarter view
+mentő|t|a white ambulance van with a red stripe and blue flashing lights, three-quarter view
+kamion|t|a big long lorry with a red cab and a white trailer, three-quarter view
+traktor|t|a green tractor with big rear wheels, three-quarter view
+kerék|t|one car wheel with a black tyre and a metal rim
+benzin|j|a petrol station: a man filling a red car with the fuel nozzle at the pump
+jegy|t|two blank orange paper tickets with perforated edges
+térkép|t|a partly unfolded paper map with roads, a river and green areas
+falu|j|a small village of red-roofed houses around a church, fields and hills behind
+város|j|a big city with many tall buildings, a river and a bridge, seen from above
+metró|j|an underground station platform with a silver train arriving from the tunnel, people waiting
+repülőtér|j|an airport: a large window with a passenger plane outside, travellers with suitcases waiting inside
+szálloda|j|a hotel reception desk: a receptionist hands a key to a guest with a suitcase
+bőrönd|t|a brown travel suitcase with a handle and metal corners
+hátizsák|t|a green hiking backpack with straps
+útlevél|t|a dark red passport booklet with a plain golden emblem on the cover
+jogosítvány|e|{F} sitting at the steering wheel of a car, holding up a small pink plastic card with his photo on it, waist up
+robogó|t|a light blue motor scooter, side view
+roller|t|a red kick scooter with two small wheels, side view
+kormány|t|the black steering wheel of a car, front view
+járda|j|a city pavement of grey stone slabs along a street, a woman walking on it, kerb and road at the side
+tér|j|a wide open town square with paving stones, a fountain in the middle and old houses all around
+szökőkút|t|a round stone fountain with water jets and two basins
+szobor|t|a bronze statue of a man on a horse on a stone pedestal
+torony|t|a tall round medieval stone tower with a pointed roof
+kastély|j|a grand yellow baroque palace with a formal garden in front
+gyár|j|a factory with brick halls and tall smoking chimneys
+hivatal|j|a public office: a clerk behind a desk stamps a sheet of paper for a waiting citizen
+könyvtár|j|a library with tall bookshelves full of books and a person taking a book from a shelf
+óvoda|j|a kindergarten room: small children building with coloured blocks on the floor with their teacher
+uszoda|j|an indoor swimming pool with blue water, lane ropes and two swimmers
+temető|j|a quiet cemetery with grey gravestones, flowers and lit candles under trees
+fodrászat|j|a hairdresser's salon with mirrors, two chairs and a hairdresser cutting a client's hair
+jelzőlámpa|t|a traffic light on a pole with red, yellow and green lamps, the red one lit
+kanyar|j|a road making one sharp bend to the right along a green hillside, seen from the driver's height
+múzeum|j|a museum gallery with large framed paintings on the wall and two visitors looking at them

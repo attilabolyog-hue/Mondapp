@@ -1,0 +1,224 @@
+# Állatok
+kutya|t|a friendly medium-sized brown and white dog sitting, whole body, three-quarter view, looking at the viewer
+macska|t|a grey tabby cat sitting upright, whole body, tail curled around its paws, looking at the viewer
+cica|t|a small ginger kitten sitting, whole body, big eyes, looking at the viewer
+ló|t|a chestnut brown horse standing, whole body, side view, black mane and tail
+tehén|t|a white cow with large brown patches standing, whole body, side view, pink udder visible, horns
+disznó|t|a big pink pig standing, whole body, side view
+malac|t|one small pink piglet standing, whole body, curly tail
+birka|t|a white woolly sheep standing, whole body, side view, dark face
+bárány|t|a small white lamb standing on thin legs, whole body, soft curly wool
+kecske|t|a white goat with curved horns and a beard standing, whole body, side view
+tyúk|t|a red-brown hen standing, whole body, side view, small red comb
+kakas|t|a proud rooster with a big red comb and long dark green tail feathers, whole body, side view
+csibe|t|one fluffy yellow baby chick standing
+kacsa|t|a mallard duck with a shiny green head and yellow bill, whole body, side view
+liba|t|a white goose with a long neck and orange bill and feet standing, whole body, side view
+pulyka|t|a turkey with a fanned tail and a red wattle, whole body
+nyúl|t|a grey-brown rabbit sitting, whole body, long upright ears
+egér|t|a small grey mouse, whole body, big round ears and a long thin tail
+madár|t|a small blue and yellow songbird perched on a twig, whole body, side view
+galamb|t|a grey city pigeon with a shiny green and purple neck standing, whole body, side view
+veréb|t|a small brown and grey house sparrow standing, whole body, side view
+fecske|t|a barn swallow flying, dark blue back, red throat, long forked tail, wings spread
+gólya|t|a white stork with black wing tips, long red bill and long red legs, standing on one leg
+bagoly|t|a brown owl with big yellow eyes perched on a branch, front view
+sas|t|a brown eagle with spread wings, hooked yellow beak, flying, seen from the front
+hal|t|one silver-blue fish with red fins, whole body, side view
+béka|t|a green frog sitting, whole body, big round eyes
+kígyó|t|a green snake with a patterned back, coiled, head raised, tongue out
+gyík|t|a green lizard with a long tail, whole body, seen from above and the side
+teknős|t|a brown-green tortoise walking, whole body, side view, patterned shell
+róka|t|a red fox standing, whole body, side view, white chest and bushy tail with a white tip
+farkas|t|a grey wolf standing, whole body, side view, bushy tail, yellow eyes
+medve|t|a big brown bear standing on four legs, whole body, side view
+szarvas|t|a red deer stag with large branching antlers standing, whole body, side view
+őz|t|a slender roe deer doe without antlers standing, whole body, side view, big dark eyes
+sün|t|a small brown hedgehog with spines, whole body, pointed snout
+mókus|t|a red squirrel sitting upright holding a nut, big bushy tail
+oroszlán|t|a male lion with a large golden-brown mane standing, whole body, side view, head turned to the viewer
+tigris|t|an orange tiger with black stripes standing, whole body, side view
+elefánt|t|a big grey elephant with tusks and large ears standing, whole body, side view, trunk hanging down
+majom|t|a brown monkey sitting, whole body, long tail, light face
+zsiráf|t|a giraffe standing, whole body with its very long neck, brown patches
+zebra|t|a black and white striped zebra standing, whole body, side view
+teve|t|a light brown camel with two humps standing, whole body, side view
+pók|t|one black spider with eight long legs, seen from above
+légy|t|one housefly with big red eyes and clear wings, seen from above, large
+szúnyog|t|one mosquito with long thin legs and a long thin needle-like mouth, side view, large
+méh|t|one honey bee with yellow and brown stripes and clear wings, side view, large
+darázs|t|one wasp with bright yellow and black stripes and a narrow waist, side view, large
+lepke|t|one butterfly with open orange and black wings, seen from above
+hangya|t|one black ant with six legs and a body of three parts, side view, large
+csiga|t|one snail with a brown spiral shell, side view, feelers out
+kukac|t|one pink earthworm, curved, lying on a little brown soil
+katica|t|one red ladybird with black spots, seen from above and the side, large
+szamár|t|a grey donkey with long ears standing, whole body, side view
+bika|t|a strong black bull with horns standing, whole body, side view, head lowered
+hattyú|t|a white swan swimming, curved long neck, orange bill
+papagáj|t|a red, blue and yellow parrot perched on a branch, whole body
+delfin|t|a grey-blue dolphin leaping, whole body, side view
+cápa|t|a grey shark with a pointed fin and open mouth showing teeth, whole body, side view
+rák|t|one red crab with two big claws, seen from above
+rigó|t|a black blackbird with a bright yellow beak standing, whole body, side view
+cinke|t|a great tit bird with a black head, white cheeks and yellow belly perched on a twig
+harkály|t|a black and white woodpecker with a red patch clinging to an upright tree trunk, pecking the bark
+tücsök|t|one dark brown field cricket with long feelers and strong hind legs, side view, large
+csikó|t|a young brown foal with long thin legs standing, whole body, side view
+hörcsög|t|a golden and white hamster sitting up, full cheeks
+borz|t|a badger with a black and white striped face standing, whole body, side view
+hód|t|a brown beaver with a flat scaly tail and orange front teeth gnawing a branch
+vidra|t|a sleek brown otter standing on its hind legs, whole body, long tail
+denevér|t|a brown bat with wide open wings, front view
+bálna|t|a big blue whale, whole body, side view, tail raised
+fóka|t|a grey spotted seal lying on its belly, whole body, big dark eyes
+pingvin|t|a black and white penguin standing upright, whole body, orange patch at the neck
+flamingó|t|a pink flamingo standing on one long leg, whole body
+kenguru|t|a brown kangaroo standing upright, whole body, with a joey looking out of its pouch
+panda|t|a black and white panda bear sitting and eating a bamboo stem
+koala|t|a grey koala with round fluffy ears hugging a tree branch
+polip|t|an orange-red octopus with eight arms, whole body
+# Otthon
+ház|t|a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view
+lakás|t|a cutaway view into a small flat, like a doll's house: a living room, a kitchen, a bedroom and a bathroom, each with simple furniture
+szoba,nappali|j|a cosy living room with a green sofa, a small table, a floor lamp, a carpet and a window
+konyha|j|a homely kitchen with a stove, a pot on it, a sink under a window, wooden cupboards and a small table
+fürdő,fürdőszoba|j|a bright bathroom with a white bathtub, a washbasin with a mirror and blue tiles
+vécé,WC|t|a white toilet with its seat and lid open, three-quarter view
+ajtó|t|a brown wooden front door in its frame, slightly open, brass handle
+ablak|t|a white wooden window with two panes and a sill, blue sky seen through the glass, a red geranium on the sill
+fal|t|a piece of an old brick wall, red bricks and pale mortar
+padló|j|a wooden plank floor of an empty room, shining brown boards running away from the viewer, low viewpoint
+lépcső|t|a wooden staircase with a handrail leading upwards, side view
+tető|t|the roof of a house only, red clay tiles and a brick chimney, seen from slightly above
+kert|j|a flowering cottage garden with vegetable beds, a path, roses and a fruit tree
+kapu|t|a double wrought iron garden gate between two stone posts, closed
+kulcs|t|one old brass key lying diagonally
+ágy|t|a wooden bed with a white pillow and a red blanket, three-quarter view
+párna|t|one soft white pillow
+takaró|t|a folded thick checked wool blanket, red and cream
+szék|t|a plain wooden chair, three-quarter view
+asztal|t|a plain wooden table with four legs, empty, three-quarter view
+szekrény|t|a tall wooden wardrobe with two doors, one door open showing hanging clothes
+polc|t|a wooden wall shelf with a few books, a small plant and a jug on it
+fiók|t|a small wooden chest of drawers with the top drawer pulled wide open
+kanapé|t|a green three-seat sofa with two cushions, three-quarter view
+fotel|t|a comfortable dark red armchair, three-quarter view
+szőnyeg|t|a rectangular red patterned oriental carpet with fringes, lying flat, seen from above at an angle
+függöny|t|two long yellow curtains hanging from a wooden rod at both sides of a window
+lámpa|t|a table lamp with a cream fabric shade, switched on, warm light
+tükör|t|an oval mirror in a golden frame, plain silvery reflection
+kép|t|a framed painting of a landscape in a wide golden frame
+óra|t|a round wall clock with a white face, black hands showing ten past ten
+kályha|t|a tall green glazed tile stove with a small iron door, fire glowing inside
+kémény|t|a tall red brick chimney on a piece of tiled roof, grey smoke rising from it
+erkély|t|a balcony with an iron railing on the wall of an apartment house, red flowers in boxes, a balcony door behind it
+pince|j|an old vaulted brick wine cellar with wooden barrels and stone steps leading down
+garázs|t|a small garage with its door rolled up and a blue car parked inside
+kerítés|t|a piece of a white wooden picket fence with grass at its foot
+csengő|t|a brass doorbell button on a round plate beside a door, a fingertip pressing it
+kád|t|a white bathtub full of water and foam, brass tap
+zuhany|t|a shower head on the wall with water streaming down
+előszoba|j|the entrance hall of a flat: a coat rack with coats, a small bench with shoes under it, a mirror, the front door
+kamra|j|a small pantry with wooden shelves full of jars of preserves, bottles, onions and potatoes
+padlás|j|an attic under a sloping roof with wooden beams, an old chest, boxes and light from a small window
+udvar|j|the yard of a village house with a well, hens on the ground and a bench by the wall
+terasz|j|a house terrace with a table and two chairs under a sunshade, potted plants, garden behind
+hálószoba|j|a bedroom with a double bed, two bedside tables with small lamps and a window with curtains
+lift|t|a lift with open metal doors, an empty lit cabin, a button panel beside it
+postaláda|t|a green metal letterbox on a post with a white envelope sticking out
+kilincs|t|a brass door handle on a wooden door, a hand pressing it down
+villany|t|one glowing electric light bulb hanging on a cable
+fűtés|e|{N} in a thick sweater, warming her hands over a white radiator, side view, three-quarter length
+radiátor|t|a white ribbed radiator with a round valve
+kandalló|t|a stone fireplace with a burning wood fire and logs beside it
+redőny|t|a window with a wooden roller shutter pulled halfway down
+fogas|t|a wooden wall coat rack with hooks, a hat and a coat hanging on it
+matrac|t|a thick bare white mattress with quilted stitching, three-quarter view
+lepedő|t|a white bed sheet folded neatly, one corner hanging open
+pléd|t|a soft blue and cream checked throw blanket with fringes draped over the arm of a chair
+ágynemű|t|a stack of folded striped bed linen, a duvet and a pillow
+váza|t|a blue ceramic vase with three red tulips
+virágcserép|t|an empty terracotta flower pot with a saucer
+bútor|t|a group of furniture: a wardrobe, a table, a chair and an armchair standing together
+lakat|t|a closed brass padlock
+kulcstartó|t|a ring with three keys and a red leather tag
+rongy|t|a crumpled blue and white checked cleaning cloth
+lapát|t|a red dustpan with a small hand brush
+felmosó|t|a mop with white strings standing in a blue bucket of water
+szemét|t|a small heap of rubbish: a crumpled paper, a banana peel, an apple core and an empty tin
+kuka|t|a big green wheeled waste bin with its lid closed
+# Konyha
+tányér|t|one empty white plate with a thin blue rim, seen from slightly above
+pohár|t|one empty clear drinking glass
+bögre|t|one thick red mug with a handle, empty
+csésze|t|one fine white porcelain teacup with a small flower pattern on its saucer, empty
+kanál|t|one silver spoon lying diagonally
+villa|t|one silver fork lying diagonally
+kés|t|one kitchen knife with a wooden handle lying diagonally
+lábas|t|a wide low blue enamel cooking pot with two handles and no lid
+fazék|t|a tall red enamel cooking pot with two handles and a lid
+serpenyő|t|one empty black iron frying pan with a long handle
+fedő|t|one round metal pot lid with a black knob
+tál|t|one large empty brown and cream earthenware bowl
+kancsó|t|one white and blue ceramic water jug with a handle
+üveg|t|one empty green glass bottle
+hűtő|t|a white refrigerator with its door open showing milk, eggs, cheese and vegetables on the shelves
+sütő|t|a built-in oven with its glass door, light inside, a cake baking on the rack
+tűzhely|t|a white kitchen stove with four gas burners, one blue flame burning
+mosogató|t|a metal kitchen sink with a tap and a stack of plates in soapy water
+csap|t|a chrome water tap with water running from it
+szemetes|t|a metal pedal bin with its lid open
+szalvéta|t|a folded red and white napkin, triangle shape, on a plate
+terítő|t|a table covered with a white tablecloth with red embroidered flowers hanging down at the sides
+tálca|t|an oval wooden tray with two handles, empty
+dugó|t|one wine cork
+konzerv|t|an opened tin can with its lid bent up, beans inside
+doboz|t|an open brown cardboard box, empty
+zacskó|t|a small brown paper bag, folded at the top
+kosár|t|a woven wicker basket with a handle, empty
+vödör|t|a blue metal bucket with a handle, full of water
+szivacs|t|one yellow kitchen sponge with white foam
+fakanál|t|one long wooden cooking spoon lying diagonally
+tepsi|t|a rectangular black baking tray with rows of baked biscuits on it
+reszelő|t|a metal box grater with a heap of grated cheese beside it
+kötény|t|a red and white checked kitchen apron with strings, hanging flat
+mérleg|t|old kitchen scales with a brass pan and a round dial, flour on the pan
+kávéfőző|t|a silver stovetop moka coffee pot with a black handle, steam rising
+teáskanna|t|a round white porcelain teapot with a lid, steam rising from the spout
+mikró|t|a white microwave oven with its door slightly open
+szűrő|t|a metal kitchen sieve with a handle, seen from the side
+termosz|t|a steel thermos flask with its cup lid beside it, steam rising from the cup
+dugóhúzó|t|a metal corkscrew with a wooden handle, a cork on its spiral
+# Ruha
+ruha|t|a red summer dress with short sleeves hanging on a wooden hanger
+ing|t|a light blue men's shirt with collar and buttons, laid flat
+póló|t|a plain yellow t-shirt, laid flat
+pulóver|t|a thick knitted dark green sweater, laid flat
+kabát|t|a long brown wool winter coat with buttons, hanging on a hanger
+nadrág|t|a pair of dark blue trousers, laid flat
+szoknya|t|a pleated green skirt, laid flat
+zokni|t|a pair of red and white striped socks
+cipő|t|a pair of brown leather lace-up shoes
+csizma|t|a pair of tall black leather boots
+papucs|t|a pair of soft checked house slippers
+sapka|t|a knitted red winter hat with a pompom
+kalap|t|a brown felt hat with a brim and a dark band
+sál|t|a long knitted blue and white scarf, loosely looped
+kesztyű|t|a pair of knitted red gloves with fingers
+öv|t|a brown leather belt with a metal buckle, rolled
+zseb|t|close view of the back pocket of blue jeans with a handkerchief sticking out
+gomb|t|one large round brown clothing button with four holes
+cipzár|t|a metal zipper on red fabric, half open
+pizsama|t|a set of blue and white striped pyjamas, shirt and trousers laid flat together
+köntös|t|a white towelling bathrobe with a belt, hanging on a hook
+harisnya|t|a pair of thin dark brown women's tights laid flat, two long legs and a waistband
+táska|t|a brown leather handbag with a handle and a clasp
+esernyő|t|an open red umbrella with a curved wooden handle
+szemüveg|t|a pair of eyeglasses with a dark brown frame, front view
+gyűrű|t|one gold ring with a small sparkling stone
+lánc|t|a gold necklace chain with a small round pendant
+kendő|e|{NM}, head and shoulders, wearing a red headscarf with white dots tied under her chin
+mellény|t|a dark grey waistcoat with buttons, laid flat
+zakó|t|a dark blue men's suit jacket on a hanger
+nyakkendő|t|one red necktie with thin stripes, knotted, hanging down

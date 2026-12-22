@@ -1,0 +1,225 @@
+# Idő (p = összerakott kép)
+reggel|j|early morning: a low golden sun rising behind a village, long shadows, pink and yellow sky, a rooster on a fence
+délelőtt|j|a bright mid-morning garden with fresh sunlight from the left, a table with a coffee cup and a newspaper, blue sky with the sun half way up on the left side
+dél|p|ora 12 nappal
+délután|j|a sunny afternoon: {NP} dozing in a garden chair under a tree, warm slanting light, the sun lower on the right side
+este|j|evening in a village street: orange and violet sky after sunset, lit yellow windows and one glowing street lamp
+éjjel,éjszaka|j|deep night over a sleeping village: dark blue starry sky, a thin crescent moon, dark windows
+nappal|j|bright daytime over a green village landscape: high sun in a clear blue sky, everything well lit
+hajnal|j|dawn: a dark landscape with the first narrow orange-pink band of light at the horizon under a deep blue sky with one star
+éjfél|p|ora 12 ejjel
+később|p|ora 12 kesobb
+ma|p|nap 0
+holnap|p|nap 1
+tegnap|p|nap -1
+holnapután|p|nap 2
+tegnapelőtt|p|nap -2
+hétfő|p|het 1
+kedd|p|het 2
+szerda|p|het 3
+csütörtök|p|het 4
+péntek|p|het 5
+szombat|p|het 6
+vasárnap|p|het 7
+hétvége|p|het 67
+tavasz|j|spring: a blossoming pink fruit tree in fresh green grass with yellow daffodils, light blue sky
+nyár|j|summer: a sunny lake beach with a striped sunshade, a towel, a beach ball and swimmers in the water
+ősz|j|autumn: a tree with orange, red and yellow leaves, fallen leaves on the ground, grey sky, a person raking leaves
+tél|j|winter: a deep snow-covered landscape with bare trees, a snowman with a carrot nose and children sledging
+perc|t|a silver stopwatch with a white dial
+év|p|ev 0
+tavaly|p|ev -1
+jövőre|p|ev 1
+hónap|t|a wall calendar sheet with a full grid of small empty squares, all squares of the month coloured pale yellow, a small picture of a landscape above
+születésnap|j|{L} blowing out the burning candles on a round birthday cake, family clapping behind her, coloured balloons
+karácsony|j|a warm living room with a decorated Christmas tree with candles and red balls, wrapped presents underneath, snow behind the window
+húsvét|t|a basket with painted red, blue and yellow Easter eggs and a small white rabbit beside it, willow catkins
+ünnep|j|people at a festive table raising their glasses for a toast, candles, flowers and paper garlands
+január|j|January: a snowy village street on a dark cold day, a person in a thick coat shovelling deep snow
+február|j|February carnival: children in fancy dress masks, a clown, a pirate and a princess, dancing with paper streamers
+március|t|the Hungarian cockade, a round pleated ribbon rosette with red outside, white ring and green centre, with two hanging ribbon ends, beside a small bunch of snowdrops
+április|j|April: a spring rain shower with sunshine at the same time, tulips in a garden, an open umbrella
+május|j|May: a big blossoming lilac bush with purple flowers and a girl giving a bunch of lilac to her mother
+június|j|June: a girl on a ladder picking ripe red cherries from a tree into a basket
+július|j|July: a hot sunny beach at a lake, a family eating slices of watermelon under a sunshade
+augusztus|j|August: a combine harvester in a golden wheat field under a hot sun, round straw bales
+szeptember|j|September: two children with school bags walking to school, the first yellow leaves on the trees
+október|j|October: grape harvest, people cutting blue grapes into baskets in a vineyard with golden and red leaves
+november|j|November: a misty grey cemetery at dusk with many small burning candles and white chrysanthemums
+december|j|December: Saint Nicholas in a red coat and tall bishop's hat with a white beard, holding a sack of gifts, snow falling at night
+# Mit csinál?
+eszik|e|{P} sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him
+iszik|e|{N}, waist up, drinking water from a clear glass held to her lips, side view
+alszik|e|{N} lying asleep in bed on her side, head on a white pillow, eyes closed, covered with a blue blanket
+ül|e|{P} sitting upright on a wooden chair, hands on his knees, full body, side view
+áll|e|{P} standing upright on both feet, full body, side view, arms at his sides
+megy|e|{F} walking with long steps, full body, side view, moving to the right
+jön|e|{A} walking straight towards the viewer, smiling, one foot forward, full body, front view
+fut|e|a man about thirty in shorts and a t-shirt running fast, full body, side view, both feet nearly off the ground
+sétál,séta|j|an older couple, {N} and {P}, strolling arm in arm on a park path under trees
+néz|e|{B}, head and shoulders, looking closely with wide open eyes through a magnifying glass held in front of one eye
+hall|e|{P}, head and shoulders, listening carefully with his hand cupped behind his ear
+beszél|e|{N} and {P} facing each other in profile, waist up, she is speaking with an open mouth and a gesturing hand, he is listening
+olvas|e|{N} with glasses sitting in an armchair and reading an open book
+ír|t|a hand holding a pen and writing curly blue lines on a sheet of paper
+főz|e|{N} in an apron standing at a stove, stirring a steaming pot with a wooden spoon, side view, three-quarter length
+mos|t|two hands washing each other with soap and white foam under running water from a tap
+fürdik|e|a man about forty sitting in a white bathtub full of foam, washing his arm with a sponge, shoulders and knees above the foam
+öltözik|e|{P} getting dressed, putting one arm into the sleeve of a blue shirt, white undershirt, three-quarter length
+nevet,nevetés|e|{N}, head and shoulders, laughing heartily with a wide open mouth and closed eyes
+sír|e|{L}, head and shoulders, crying with tears on her cheeks, mouth turned down
+ad|e|{NM} giving a red apple into the hand of {B}, side view, three-quarter length
+kér|e|{B}, waist up, stretching out his open palm and looking up, asking for something
+vesz|e|{N} at a market stall taking a red apple from a crate with one hand and holding a coin in the other, three-quarter length
+hoz|e|{F} walking towards the viewer carrying a full shopping basket in his arms, front view, full body
+visz|e|{F} seen from behind walking away, carrying a large cardboard box, full body
+nyit|e|{A} opening a brown door, pulling it wide by the handle, light coming through the gap, full body
+zár|t|a hand turning a brass key in the lock of a wooden door
+fekszik|e|{P} lying on his back on a green sofa, awake with open eyes, head on a cushion, full body, side view
+dolgozik|e|a workman, man about forty-five in blue overalls and a yellow helmet, digging with a shovel, full body
+pihen,pihenés|e|{P} resting in a big armchair, leaning back, feet on a footstool, eyes half closed, a cup of tea beside him
+játszik|e|{Bk} sitting on the floor and playing with wooden blocks and a toy car
+énekel|e|{N}, waist up, singing with a wide open mouth, one hand on her chest, holding a sheet of music in the other hand
+táncol,tánc|e|an older couple dancing together, man in a white shirt and woman in a swinging red skirt, full body
+vár|e|{P} sitting on a bench, looking at his wristwatch, waiting, full body, a suitcase beside him
+segít|e|a young man of twenty-five helping {NM} up a few stairs, holding her arm and carrying her shopping bag, full body
+szeret,szeretet|e|{NM} and {Lk} cheek to cheek, hugging, a small red heart above them, waist up
+ölel,ölelés|e|{A} and {N} hugging each other tightly with closed eyes, waist up
+telefonál|e|{N}, waist up, talking on a phone held to her ear, smiling
+vásárol|e|{F} pushing a shopping trolley full of food, side view, full body
+takarít|e|{A} mopping the floor with a mop and a blue bucket, full body
+vezet|j|{F} driving a car, seen from the passenger side, both hands on the steering wheel, road visible through the windscreen
+úszik|j|a woman in a red bathing cap swimming front crawl in blue water, one arm lifted, splashes
+repül|t|a white dove flying with wide spread wings, side view
+ugrik|e|{B} jumping high in the air with bent knees and raised arms, full body
+mosolyog,mosoly|e|{A}, head and shoulders, a clear warm smile, looking at the viewer
+süt|e|{NM} in an apron with oven gloves taking a tray of golden buns out of an open oven, full body
+vág|t|two hands cutting a carrot into slices with a knife on a wooden board
+kever|t|a hand stirring cake batter in a bowl with a wooden spoon
+tölt|t|a hand pouring water from a glass jug into a drinking glass
+hámoz|t|two hands peeling a potato with a small knife, a long curl of peel hanging down
+terít|e|{L} setting a table, putting down a plate beside a fork and a knife, waist up
+mosogat|e|{F} washing a plate in a sink full of foam, waist up, side view
+vasal|e|{N} ironing a white shirt on an ironing board, three-quarter length
+locsol|e|{NM} watering red flowers with a green watering can, three-quarter length
+ültet|t|two hands planting a small green seedling into dark soil
+rajzol|e|{L} sitting at a table drawing a house with a coloured pencil on a sheet of paper, waist up
+fest|t|a hand holding a wide brush and painting a wall blue, half of the wall still white, a paint tin below
+varr|t|two hands sewing a button on a piece of blue cloth with needle and thread
+javít|t|two hands repairing a bicycle wheel with a spanner
+épít|e|a bricklayer, man about forty in a cap, laying a brick on a half-built wall with a trowel, three-quarter length
+keres|e|{P} bending down and looking for something under a table with a torch in his hand, full body
+talál|e|{B} kneeling on grass, joyfully holding up a gold coin he has just found, three-quarter length
+hív,hívás|t|a hand holding a smartphone with a green round call button on the screen, a fingertip pressing it
+kérdez|e|{B}, waist up, raising his hand high and asking, curious face, one large red question mark beside his head
+válaszol|e|{A} asking on the left with a raised open hand, {P} answering on the right with an open mouth and a raised index finger, facing each other, waist up
+köszön|e|{P}, waist up, lifting his hat in greeting and smiling at the viewer
+tanul|e|{L} sitting at a desk, studying from an open book with a pencil in her hand, a desk lamp beside her
+számol|e|{B}, waist up, counting on his fingers, touching the raised fingers of one hand with the index finger of the other
+gyakorol|e|{N} sitting in front of a small mirror and practising speaking, mouth wide open, looking at herself, waist up
+emlékszik|e|{NM}, waist up, holding an old photograph and looking up thoughtfully with a gentle smile, remembering
+fizet|t|a hand giving a banknote to another open hand over a shop counter
+utazik|j|{A} sitting at the window of a moving train with a suitcase beside her, looking at the landscape
+indul|j|a train leaving a station, seen from behind, a woman on the platform waving after it
+érkezik|j|{F} with a suitcase arriving at the open front door of a house, his daughter running towards him with open arms
+siet|e|{F} in a suit hurrying with very long steps, looking at his wristwatch, tie flying, full body, side view
+felkel|e|{P} in striped pyjamas sitting up on the edge of his bed in the morning, stretching both arms
+lefekszik|e|{N} in a nightdress getting into bed, lifting the blanket, a bedside lamp on
+biciklizik|e|{N} riding a green bicycle, side view, full body
+horgászik|j|{NP} sitting on a small stool at a lake shore, fishing with a long rod
+kirándul,kirándulás|j|two hikers, {N} and {P}, with backpacks and walking sticks on a mountain path
+tapsol|e|{A}, waist up, clapping her hands, happy face
+integet|e|{B}, waist up, waving with one arm raised high above his head
+bólint|e|{P}, head and shoulders, nodding his head down, a small curved red arrow beside his head pointing down and up
+köhög,köhögés|e|{P}, waist up, coughing into his bent elbow, shoulders raised
+tüsszent|e|{A}, waist up, sneezing into a white tissue, eyes squeezed shut
+húz|e|{B} pulling a loaded sledge behind him with a rope, leaning forward, side view, full body
+tol|e|{F} pushing a big wooden crate with both hands, leaning into it, side view, full body
+emel|e|{F} lifting a heavy cardboard box from the ground with both hands, knees bent, side view, full body
+örül,öröm|e|{L}, waist up, jumping for joy with both fists raised and a wide laughing mouth
+esik|e|a man about fifty slipping on a banana peel and falling backwards, arms in the air, full body, side view
+lép|e|the legs of a man in brown shoes taking one very long step over a puddle, side view
+kap|e|{L}, waist up, receiving a red gift box with both hands, happily surprised
+lop|j|a thief in a dark cap secretly pulling a wallet out of a man's back pocket, close view
+nyal|e|{Lk}, head and shoulders, licking a pink ice cream cone with her tongue
+rág|t|a brown dog lying down and chewing a big white bone
+szór|t|a hand sprinkling salt from above onto a bowl of soup
+szűr|t|tea being poured through a small metal sieve into a cup
+tép|t|two hands tearing a sheet of white paper in half
+tör,töröm|t|a hand cracking walnuts with a metal nutcracker, broken shells beside it
+üt|t|two hands with drumsticks hitting a red drum
+lő|t|an archery target with red and white rings and an arrow stuck in the centre
+szúr|t|a fingertip pricked by the sharp spine of a cactus, a tiny drop of blood
+ráz|e|{B} shaking an apple tree trunk with both hands, red apples falling down
+költ|e|{A}, waist up, taking banknotes out of an open wallet, shopping bags hanging from her arm
+túr|t|a pink pig digging in brown soil with its snout
+# Milyen?
+nagy|p|par nagy elefánt egér
+kicsi|p|par kicsi egér elefánt
+jó|t|a hand giving a thumbs up
+rossz|t|a hand giving a thumbs down
+szép|t|a magnificent bouquet of pink roses and white lilies in a glass vase
+csúnya|t|a wilted, brown, drooping bunch of dead flowers in a dirty cracked vase
+meleg|t|a steaming mug wrapped in a thick red knitted scarf beside a glowing small fire
+hideg|e|{F} shivering with cold, arms wrapped around himself, blue lips, snow on his hair and shoulders, waist up
+forró|t|a red-hot steaming black pot on a flame, lid jumping, thick steam
+új|t|a pair of brand new shining white sneakers in an open shoe box
+régi|t|a pair of old worn-out dusty brown boots with a hole in the toe
+öreg|e|{NP} sitting on a bench, both hands resting on his walking stick, full body
+fiatal|e|a young woman of twenty with long loose brown hair, jeans and a yellow t-shirt, standing, fresh smiling face, full body
+gyors|t|a brown hare running at full speed, stretched out in the air, side view, a few speed lines
+lassú|t|one snail with a brown spiral shell crawling slowly on a long leaf, side view
+erős|e|a strong muscular man lifting a heavy barbell above his head, full body
+gyenge|e|a thin tired old man trying in vain to lift a small dumbbell from the floor with both hands, full body
+nehéz|e|a man bending under the weight of a huge grey stone on his back, sweating, full body
+könnyű|e|{L} holding a huge light blue balloon up on one fingertip, full body
+tele|t|a drinking glass filled with red juice up to the very brim
+üres|t|one completely empty clear drinking glass
+tiszta|t|a sparkling clean white shirt on a hanger with small shining stars around it
+piszkos|t|a white shirt on a hanger covered with brown mud stains
+édes|t|a big round red and white swirled lollipop and sugar cubes
+sós|t|a pretzel with coarse white salt crystals and a salt shaker beside it
+savanyú|e|{B}, head and shoulders, biting into a lemon slice, face screwed up, one eye closed
+keserű|e|{A}, head and shoulders, sticking out her tongue in disgust after tasting medicine from a spoon
+finom|e|{P}, waist up, tasting food from a spoon, eyes closed with delight, fingers kissed in a gesture of deliciousness
+hosszú|t|a very long yellow pencil next to a tiny short red pencil, both lying parallel, the long one bright and large
+rövid|t|a very short stub of a red pencil lying in front, a long grey pencil behind it
+magas|e|a very tall thin man in a red sweater standing next to a much shorter man in grey, full body
+alacsony|e|a very short man in a red sweater standing next to a much taller man in grey, full body
+boldog|e|{N}, head and shoulders, happy radiant smile, bright eyes
+szomorú,bánat|e|{P}, head and shoulders, sad downcast eyes, corners of the mouth down
+fáradt|e|{F} sitting at a table, exhausted, head propped heavily on one hand, dark rings under his half closed eyes, waist up
+beteg|e|{A} lying in bed with a thermometer in her mouth and a cold compress on her forehead, red cheeks, waist up
+éhes|e|{B} sitting at a table in front of an empty plate, holding a fork and a knife upright, one look of hunger, waist up
+szomjas|e|{F}, waist up, sweating, tongue slightly out, reaching for a glass of water
+vidám,jókedvű|e|{NP}, head and shoulders, cheerful laughing face
+mérges,harag|e|{F}, head and shoulders, angry, eyebrows drawn together, lips pressed, red cheeks
+csendes|e|{A}, head and shoulders, holding one index finger in front of her closed lips
+hangos|e|{B}, waist up, shouting through a red megaphone
+puha|t|a hand sinking deep into a big soft fluffy white pillow
+kemény|t|a hammer bouncing off a big grey rock with small sparks
+száraz|j|cracked dry brown earth with one withered plant under a hot sun
+vizes|e|{B} soaking wet, hair and t-shirt dripping with water, a puddle at his feet, full body
+friss|t|a steaming loaf of bread just out of the oven on a wooden board with a cloth
+világos|j|a bright room flooded with white sunlight through a large open window
+sötét|j|a dark room at night, only one small candle glowing in the blackness
+drága|t|a diamond necklace in an open velvet jewellery box
+olcsó|t|one small copper coin lying beside one single carrot
+széles|j|a very wide river stretching from edge to edge with a tiny boat
+keskeny|j|a very narrow alley between two high old house walls, a person squeezing through sideways
+vastag|t|a very thick book standing next to a very thin one, the thick book bright red, the thin one grey
+vékony|t|a very thin red book standing next to a very thick grey one
+mély|j|a deep round stone well seen from above, dark water far down, a bucket on a rope
+kerek|t|a round wooden table top seen from above, a perfect circle
+éles|t|a large sharp kitchen knife cutting cleanly through a tomato
+színes|t|a fan of coloured pencils in all rainbow colours
+csípős|t|one shiny pointed red chilli pepper
+langyos|e|{A} testing the temperature of a baby's bath water with her elbow, a small baby bathtub, waist up
+hűvös|e|{N}, waist up, pulling a light cardigan closer around her, wind moving her hair, yellow leaves in the air
+kényelmes|e|{N} curled up comfortably in a big soft armchair with a cushion and a blanket, content face
+érdekes|e|{B} looking with fascinated wide eyes into an open big book, chin in his hands, waist up
+fontos|t|one large bold red exclamation mark, painted with thick brush strokes
+egyszerű|t|one simple red wooden ball and one simple blue wooden cube
+egészséges|t|a plate with fresh salad, an apple, a carrot and a glass of water
+veszélyes|t|a yellow triangular warning sign with a black border and a black lightning bolt on it
+törött|t|a broken white porcelain plate in several pieces

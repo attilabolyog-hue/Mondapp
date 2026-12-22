@@ -1,0 +1,239 @@
+# Orvos
+láz|t|a glass thermometer showing a high red column beside a hot water bottle and a glass of water
+seb|t|a scraped knee with a small bleeding red wound
+recept|t|a white sheet of paper with a few blue scribbled lines and a round stamp, a pen and a small medicine box beside it
+injekció|t|a medical syringe with a thin needle filled with clear liquid, lying diagonally
+tabletta|t|a silver blister pack with round white tablets, two loose tablets in front
+kenőcs|t|a white metal tube of ointment with a swirl of cream squeezed out
+sebtapasz|t|two beige sticking plasters crossed over each other
+kötés|t|a hand and forearm wrapped in a white gauze bandage
+gipsz|e|{B}, waist up, with his forearm in a thick white plaster cast held in a sling
+mankó|t|a pair of metal underarm crutches leaning together
+járókeret|e|{NM} walking with a metal walking frame held with both hands, full body
+kerekesszék|t|an empty wheelchair with large wheels, three-quarter view
+gyógytorna|e|a physiotherapist, young woman in a white t-shirt, helping {P} on a chair to lift his straight leg, full body
+logopédus|e|a speech therapist, woman about forty, sitting face to face with {P} at a small table, pointing to her own rounded lips while he copies her, waist up
+rendelő|j|a doctor's surgery: an examination couch, a desk with a computer, a doctor in a white coat sitting opposite a patient
+váróterem|j|a waiting room with a row of chairs, three people sitting and waiting, one reading a magazine
+beutaló|e|a doctor in a white coat handing a folded sheet of paper to {N} across a desk, waist up
+lelet|t|a sheet of paper with a heartbeat line graph and small blocks of grey lines on a clipboard
+műtét|j|an operating theatre: surgeons in green gowns and masks bending over a patient under a large round lamp
+röntgen|t|an x-ray picture of a human hand, white bones on a dark blue-black film
+nátha|e|{F}, head and shoulders, with a red runny nose, holding a tissue, watery eyes, scarf around his neck
+fejfájás|e|{N}, head and shoulders, pressing her fingertips to both temples in pain, eyes closed, a soft red glow at the temples
+hasfájás|e|{B}, waist up, bending forward and holding his aching stomach with both arms, painful face
+szédülés|e|{P}, waist up, dizzy, holding on to a wall, a small spiral painted above his head, unfocused eyes
+allergia|e|{A}, head and shoulders, red itchy eyes, sneezing, flying yellow pollen and a birch twig beside her
+vérnyomás|t|a blood pressure cuff around an upper arm connected to a small monitor device with a round dial
+vérvétel|t|a nurse's gloved hands taking blood with a syringe from the inside of a bent arm, a tourniquet above the elbow
+lázmérő|t|one glass clinical thermometer with a silver tip lying diagonally
+szemcsepp|e|a drop falling from a small dropper bottle into a wide open eye of a woman, head tilted back, close view
+vitamin|t|an open orange jar with yellow capsules spilling out beside half an orange
+pulzus|t|two fingers of one hand feeling the pulse on the inside of another wrist
+fogorvos|j|a dentist with a face mask and a small mirror examining the open mouth of a patient lying in a dental chair
+masszázs|e|a masseur massaging the bare shoulders of a woman lying on her stomach on a massage table, side view
+időpont|t|a calendar sheet with small empty squares, one square circled in red, a small round clock in front
+kontroll|e|a doctor in a white coat listening to the chest of {P} with a stethoscope, waist up
+# Fürdőszoba
+mosdó|t|a white washbasin on a pedestal with a tap
+vécépapír|t|one roll of white toilet paper with a loose end
+tusfürdő|t|a blue plastic bottle of shower gel with a pump beside a round bath sponge with foam
+hajszárító|t|a red electric hair dryer
+hajkefe|t|a wooden oval hairbrush with bristles
+körömolló|t|a small pair of curved metal nail scissors
+csipesz|t|one pair of metal tweezers
+parfüm|t|a small cut-glass perfume bottle with a golden cap
+dezodor|t|a white roll-on deodorant stick with its cap off
+rúzs|t|one open golden lipstick, bright red
+vatta|t|a few soft round white cotton wool balls
+lavór|t|a round white enamel washbowl with a blue rim, full of water
+mosószer|t|a cardboard box of washing powder with a measuring scoop full of white powder and blue grains
+csat|t|a brown tortoiseshell hair clip
+# Telefon, gépek
+üzenet|t|a smartphone with two rounded speech bubbles, one yellow and one white, on its screen
+telefonszám|t|a telephone keypad with round grey buttons, a finger pressing one of them
+név|e|{F}, waist up, with a blank white name badge pinned to his chest, pointing at the badge with his finger
+töltő|t|a white phone charger plug with a coiled cable
+képernyő|t|a computer monitor on a stand with a plain light blue lit screen
+kamera|t|a black video camera with a lens and a handle strap
+fülhallgató|t|a pair of white wired earphones, cable loosely coiled
+távirányító|t|one black television remote control with coloured buttons
+számítógép|t|a desktop computer: monitor, keyboard and mouse
+nyomtató|t|a grey office printer with a sheet of paper coming out
+internet|t|a laptop with a blue globe of the earth on its screen
+konnektor|t|a white wall socket with two round holes and a plug being pushed in
+kapcsoló|t|a white light switch on a wall, a fingertip pressing it
+hangerő|t|a black loudspeaker with three curved sound waves coming out of it
+jelszó|t|a laptop with a closed golden padlock on its screen
+videó|t|a smartphone lying sideways with a large white play triangle over a landscape on its screen
+zene|t|a gramophone with a large brass horn playing a black record
+hírek|j|a newsreader, a woman in a dark blue jacket, sitting at a news desk on a television screen
+film|t|a reel of cinema film with a loose strip of black film
+gép|t|an old sewing machine with a hand wheel, black and gold
+ébresztőóra|t|a red alarm clock with two bells on top, ringing
+# Bolt
+pénztár|t|a cash register with an open drawer full of money
+pénztáros|j|a cashier, woman about forty in a green waistcoat, sitting at a supermarket checkout, passing food over the scanner
+eladó|e|a shop assistant, woman about thirty-five in a green apron, standing behind a counter and holding out a full paper bag, waist up, friendly
+vásárló|e|{N} with a shopping basket on her arm, choosing a jar from a shop shelf, three-quarter length
+lista|t|a small sheet of paper with five short scribbled lines, each with a small tick, and a pencil
+számla|t|a long curled white paper receipt with rows of tiny grey lines
+ár|t|a blank orange paper price tag with a string, a coin beside it
+akció|t|a shop shelf with red blank discount tags hanging in front of the jars
+szatyor|t|a full cloth shopping bag with leeks, bread and apples sticking out
+bevásárlókocsi|t|an empty metal supermarket shopping trolley, three-quarter view
+forint|t|a small stack of silver and golden coins with a few lying in front
+aprópénz|t|a small heap of mixed coins on an open palm
+bankjegy|t|two plain green and blue paper banknotes with a portrait, fanned out
+visszajáró|t|a cashier's hand dropping coins and a banknote into a customer's open palm
+csomag|t|a brown paper parcel tied with string, with a stamp
+pékség|j|a bakery shop with shelves full of loaves, rolls and pastries, the baker woman behind the counter
+hentes|e|a butcher, man about fifty in a white coat and striped apron, holding a big piece of red meat on a wooden board, waist up
+zöldséges|j|a greengrocer, man about fifty in a green apron, behind his stall full of cabbages, carrots, peppers and tomatoes
+cukrászda|j|a pastry shop with a glass counter full of cakes and tarts, a woman choosing a slice
+sor|j|a queue of six people standing one behind another at a shop counter, side view
+# Érzések
+nyugodt|e|{N}, waist up, calm and peaceful, eyes closed, hands folded, soft smile
+ideges|e|{F}, head and shoulders, nervous, biting his fingernails, drops of sweat on his forehead
+büszke|e|{NP}, waist up, proud, chest out, a gold medal on a ribbon around his neck, smiling
+kíváncsi|e|{L} peeking curiously around the edge of a half open door, big eyes, one hand on the door
+hálás|e|{P}, waist up, holding the hand of another person with both his hands, warm thankful look
+álmos|e|{L} in pyjamas, waist up, yawning widely with a hand in front of her mouth, rubbing one eye, a teddy bear in her arm
+bátor|e|a young firefighter in uniform carrying a small child out of smoke in his arms, full body
+türelmes|e|{NM} sitting beside {Bk} at a table and calmly showing him how to tie a shoe, gentle face
+magányos|j|one old man sitting alone on a bench in a large empty park under a bare tree, seen from a distance
+csalódott|e|{B}, waist up, disappointed, drooping shoulders, looking down at his dropped ice cream on the ground
+meglepett|e|{A}, head and shoulders, surprised, eyebrows high, round open mouth, hands on her cheeks
+izgatott|e|{L}, waist up, excited, clenched fists held at her chest, sparkling eyes, big open smile, looking at a wrapped gift
+kedves|e|{A} kindly giving a cup of tea to {NM} sitting in an armchair, both smiling
+okos|e|{B} with round glasses, waist up, one index finger raised, a stack of thick books beside him, clever smile
+vicces|e|a circus clown with a red nose, colourful wig and big bow tie, making a funny face, head and shoulders
+félelem|e|{B}, waist up, frightened, wide open eyes, hiding half behind a blanket pulled up to his chin
+remény|j|a single small green seedling growing out of cracked dry earth in a ray of sunlight
+barátság|t|two hands of two people shaking firmly
+puszi|e|{NM} kissing {Lk} on the cheek, side view, head and shoulders
+béke|t|a white dove flying with a green olive branch in its beak
+álom|e|{Bk} sleeping in bed, a soft white cloud above his head with a small sailing ship and stars inside it
+# Hasznos szavak
+rendben|t|a hand making the OK gesture, thumb and index finger forming a ring, the other three fingers up
+persze|e|{F}, waist up, smiling and nodding with both open palms turned forward, saying of course
+talán|e|{F}, waist up, shrugging, both palms turned up, head tilted, unsure face
+biztos|e|{N}, waist up, confident, arms crossed, firm nod and a sure smile
+kész|t|a finished jigsaw puzzle of a sunflower, the last piece being put in by a hand
+várj|e|{A}, waist up, holding up one open palm towards the viewer, asking to wait, friendly
+gyere|e|{N}, waist up, beckoning the viewer to come closer with a curled index finger, smiling
+állj|t|a hand held up flat, palm towards the viewer, in front of a red octagonal sign
+vigyázz|t|a yellow triangular warning sign with a black border and one black exclamation mark
+együtt|e|{A} and {F} walking hand in hand, seen from the front, full body
+egyedül|e|{P} standing alone, small in a large empty space, hands in his pockets, full body
+lassabban|t|a brown-green tortoise walking slowly, side view, a small curved arrow below it
+halkabban|e|{P}, waist up, lowering his flat hand with the palm down, the other index finger at his lips
+hangosabban|e|{N}, waist up, one hand cupped behind her ear, leaning forward, the other hand raised with the palm up
+mindjárt|e|{P}, waist up, raising one index finger to ask for a moment while holding a phone at his ear
+sok|t|a very big heap of red apples
+kevés|t|two small red apples alone on a big empty plate
+minden|t|a completely full wooden shelf crate with twelve compartments, a different fruit in each one
+semmi|t|an open empty pair of hands, palms up, side by side
+mindig|j|a sun and a moon together over the same small house, half the sky day and half the sky night
+soha|e|{A}, waist up, arms crossed in front of her chest in a big X, shaking her head no
+fent|j|a grey tabby cat sitting high up on top of a tall wardrobe, seen from below
+lent|j|a grey tabby cat sitting on the floor at the bottom of a tall staircase, seen from above
+kint|j|{B} outside in the rain looking in through a closed window into a warm lit room, seen from outside
+bent|j|{NP} sitting inside a warm room beside a lamp while snow falls outside the window
+jobbra|p|nyil 0
+balra|p|nyil 180
+előre|p|nyil 90
+hátra|p|nyil 270
+közel|j|a big house very near in the foreground with a person standing right at its door
+messze|j|a tiny house very far away on the horizon at the end of a long winding road
+nyitva|t|a wide open wooden shop door with light inside
+zárva|t|a closed wooden shop door with a chain and a padlock across it
+foglalt|t|two theatre seats of red velvet, a man sitting in one of them reading, the seat clearly taken
+szabad|t|one empty red velvet theatre seat between two seats with people sitting in them
+# Szabadidő
+nyaralás|j|a summer holiday: two people in deck chairs under a sunshade on a sandy beach, blue sea in front
+úszás|j|a swimmer with goggles doing breaststroke in a blue pool lane, front view
+foci|e|a football player in a green shirt kicking a black and white ball, full body
+sakk|t|a chess board with a few black and white pieces, a white king and a black knight in front
+kocka|t|two white dice with black dots
+keresztrejtvény|t|an empty crossword puzzle grid of white and black squares on paper with a pencil lying on it
+mese|e|{NM} sitting in an armchair reading a big picture book to {Lk} on her lap
+vers|j|a poet reading aloud from a small book, one hand raised, in front of a small listening audience
+vicc|e|{NP} telling a joke to {P}, both laughing with open mouths, waist up
+regény|t|a thick old book with a leather cover lying closed with a red ribbon bookmark, reading glasses on it
+dal|t|an open sheet of music with five lines and black notes
+zongora|t|a black grand piano with its lid open, three-quarter view
+gitár|t|one acoustic guitar of light brown wood
+hegedű|t|one brown violin with its bow
+dob|t|one red snare drum with two drumsticks
+színház|j|a theatre stage with red velvet curtains open, two actors in costumes, heads of the audience in front
+mozi|j|a dark cinema hall, people in seats seen from behind, a large bright screen with a picture of a sailing ship
+koncert|j|a concert: an orchestra of violinists with a conductor on a lit stage
+strand|j|a crowded sunny lake beach with sunshades, towels and people bathing
+sátor|t|one orange camping tent with its entrance open
+fonal|t|one big ball of red wool yarn with two knitting needles
+lufi|t|three balloons on strings, red, yellow and blue
+csokor|t|a colourful bouquet of flowers wrapped in paper and tied with a ribbon
+meghívó|t|an open cream envelope with a pink card sticking out decorated with small flowers and a ribbon
+névnap|e|{F} giving a bunch of flowers and a small gift to {NM}, both smiling, waist up
+karácsonyfa|t|a decorated Christmas tree with red balls, candles and a star on top
+szilveszter|j|New Year's Eve: people clinking champagne glasses at midnight, paper hats and streamers, fireworks behind the window
+tűzijáték|j|big colourful fireworks bursting in the dark night sky over a river
+# Egyéb kulcsok (párok, játékok, betűk)
+hóember|t|a snowman with a carrot nose, coal eyes, a black hat and a red scarf
+fészek|t|a bird's nest of twigs with three small blue eggs
+kutyaól|t|a wooden dog kennel with a red roof, a dog looking out
+kaptár|t|a wooden beehive box painted yellow with bees flying around the entrance
+istálló|j|a horse looking out over the half door of a wooden stable, straw in front
+pókháló|t|a big round spider's web between two twigs with dew drops, a small spider in the middle
+ecset|t|one paint brush with a wooden handle and blue paint on its bristles
+hűtőszekrény|t|a tall closed white refrigerator with a freezer door
+edző|e|a sports coach, man about forty-five in a blue tracksuit with a whistle around his neck and a stopwatch in his hand, three-quarter length
+dzsem|t|an open glass jar of dark red cherry jam with a slice of bread spread with jam in front
+íj|t|one curved wooden bow with a string and an arrow
+lyuk|t|a wooden board with one big round hole through its middle
+űrhajó|t|a white and red space rocket flying upwards with flames at its tail
+xilofon|t|a small toy xylophone with coloured bars and two mallets
+torna|e|a group of three people of about sixty doing morning exercises, arms raised sideways, full body
+kör|p|kor
+pont|p|pont
+vonal|p|vonal
+báb|t|a string puppet of a king with a crown, wooden arms and legs
+bál|j|a ball: couples in long dresses and suits dancing in a hall with chandeliers
+banda|e|a cheerful folk band of three men playing violin, double bass and clarinet, full body
+bár|j|a bar counter at night with bottles on lit shelves, a bartender and a cocktail glass
+bont|t|two hands opening a brown cardboard parcel with the tape cut
+bók|e|{P} giving a rose to {N} with a small bow, she smiles flattered, waist up
+csal|e|a man at a card table secretly pulling an ace playing card out of his sleeve, waist up
+dér|j|white frost crystals on red rose hips and leaves on a cold morning, close view
+fék|t|a hand squeezing the brake lever on a bicycle handlebar
+fok|t|a round wall thermometer with a dial and a red pointer
+fonat|e|{L} seen from behind, one long thick brown plait down her back, tied with a red ribbon
+hő|t|a red glowing electric heater with waves of warm air rising
+kopott|t|an old worn brown shoe with a torn seam and holes
+kor|t|a birthday cake covered with very many burning candles
+kár|j|a small car crash: a car with a dented bumper against a lamp post, a man scratching his head
+lap|t|one blank white sheet of paper with a slightly curled corner
+lopott|e|a masked burglar in a striped shirt carrying a full sack over his shoulder, full body, side view
+pár|t|a pair of blue socks clipped together with one wooden clothes peg
+por|t|a finger drawing a clean line through grey dust on a dark wooden table top
+rakás|t|a big pile of stacked round grey stones
+rámpa|t|a sloping concrete ramp with a handrail beside a few steps, a wheelchair going up
+rész|t|a round pie cut into slices, one slice pulled apart from the rest
+rés|t|a narrow gap between two wooden boards with bright light shining through
+szár|t|one long green flower stem with leaves, roots at the bottom and a small bud on top, the stem in the middle emphasised
+szál|t|one single long red thread lying in a loose curve
+szán|j|a horse pulling a wooden sleigh with two people through deep snow
+sín|j|two straight railway tracks with wooden sleepers running to the horizon
+szám|t|three wooden toy blocks with the painted digits 1, 2 and 3
+szét|t|a wooden toy car taken apart into its pieces: wheels, axles, body lying apart
+szín|t|an artist's palette with bright patches of colour and one brush
+szól|t|a brass hand bell ringing, with small sound lines
+szó|t|one cream speech bubble with a pair of full red lips inside it
+tesz|t|a hand putting a red cup down on a wooden table
+tok|t|an open hard brown glasses case with a pair of eyeglasses inside
+tő|t|one grapevine plant with a thick twisted trunk, leaves and grapes
+két|t|two red apples side by side
+fel|e|{B} climbing up a staircase, side view, one foot on a higher step, looking up, full body
+lök|e|{B} pushing {F} on a playground swing from behind, full body, side view
+fél|t|one red apple cut exactly in half, one half showing the white inside, standing alone

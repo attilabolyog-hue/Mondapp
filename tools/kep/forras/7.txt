@@ -1,0 +1,17 @@
+# Csak emoji-kulcshoz (témák, játékok, mondatok); a név elé # kerül, hogy ne legyen szó
+#abc|t|three big wooden toy blocks with the painted letters A, B and C
+#kerdojel|t|one single large bold red question mark, painted with thick brush strokes
+#szemek|t|a pair of two human eyes with blue irises and eyebrows, seen from the front, large
+#teritek|t|a white plate with a fork on its left and a knife on its right, laid for a meal, seen from above
+#test|e|a middle-aged woman standing upright facing the viewer, full body from head to feet, arms slightly away from her sides, short brown hair, plain white t-shirt, blue trousers, bare feet
+#allatok|t|a brown and white dog and a grey tabby cat sitting close side by side, whole bodies
+#joido|t|a golden sun half hidden behind one small white cloud
+#sztetoszkop|t|a doctor's stethoscope, black tube loosely coiled
+#vonalas|t|a classic red table telephone with a receiver on a coiled cord and a dial
+#gondol|e|{A}, waist up, thinking, one finger on her chin, looking up, one empty white thought cloud above her head
+#homokora|t|a wooden hourglass with yellow sand running down
+#kartyak|t|three playing cards fanned out, seen from the back, red patterned backs
+#karora|t|one wristwatch with a brown leather strap and a white dial
+#ujra|p|korbe
+#hat|p|sok alma 6
+#tiz|p|sok alma 10
