@@ -60,7 +60,7 @@ kepernyok.hang = ({kulcs, szo}) => {
   <button class="cta" data-a="mondd">${ik('mic')}Most te mondd</button></div></div>`);
   const ter = $(el, '.ter'), k = () => lista[i], kerdo = () => S3.steps(k()), hangja = () => sample(BETUI.includes(k()) ? k() : soundOf(k()));
   const jel = n => { lep = Math.max(0, n); $$(el, '.szamok button').forEach((b, j) => b.classList.toggle('be', j === lep)); $(el, '.lepes').textContent = kerdo()[lep] || ''; };
-  const nez = () => { $(el, '[data-a=nezet]').innerHTML = `${ik('szajik')}${{oldal: 'Szemből', szemben: 'Felülről', fel: 'Oldalról'}[nezet]}`; };
+  const nez = () => { $(el, '[data-a=nezet]').innerHTML = `${ik({oldal: 'szajik', szemben: 'felul', fel: 'igy'}[nezet])}${{oldal: 'Szemből', szemben: 'Felülről', fel: 'Oldalról'}[nezet]}`; };
   const fej = () => {
     const a = $(el, '[data-a=elozo]'), b = $(el, '[data-a=kovetkezo]'); a.style.visibility = i ? '' : 'hidden'; b.style.visibility = i < lista.length - 1 ? '' : 'hidden';
     a.innerHTML = ik('balra') + (lista[i - 1] || ''); b.innerHTML = (lista[i + 1] || '') + ik('jobbra'); const n = $(el, '[data-a=szol]'); n.innerHTML = `${szajSvg(k(), 60)}<span${k().length < 2 ? ' class="par"' : ''}>${k().length < 2 ? cap(k()) + ' ' : ''}${k()}</span>`; n.setAttribute('aria-label', `${k()} hang meghallgatása`);
@@ -125,7 +125,7 @@ kepernyok.jatek = () => {
 };
 
 // ---------- gyakorlás: sorban az elemek; ami nem ment, még egyszer visszajön; fáradásnál szünetet ajánl ----------
-export const keret = (szin, kihagy = true) => h(`<div class="kep-er gyak"><div class="sor"><button class="pir" data-a="vege">${ik('x')}Vége</button>${kihagy ? `<button class="pir csendes j" data-a="kihagy">Kihagyom${ik('jobbra')}</button>` : ''}</div><div class="halad"></div><div class="rug" style="display:flex;flex-direction:column;min-height:0"></div></div>`);
+export const keret = (szin, kihagy = true) => h(`<div class="kep-er gyak"><div class="sor"><button class="pir" data-a="vege">${ik('x')}Vége</button>${kihagy ? `<button class="pir csendes j" data-a="kihagy">Kihagyom${ik('kihagy')}</button>` : ''}</div><div class="halad"></div><div class="rug" style="display:flex;flex-direction:column;min-height:0"></div></div>`);
 let dn = 0;
 // Dicséret: hol szól, hol csak a pipa jelzi, hogy ne legyen szajkó. Nehéz siker után mindig.
 export function dicser(item) {

@@ -107,8 +107,8 @@ h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.022em;paddin
 .alj{position:relative;height:calc(var(--szaj) + var(--also));margin:0 -16px}.alj svg:not(.ik){display:block;width:100%;height:var(--szaj)}
 .mik{position:absolute;left:50%;translate:-50% 0;top:calc(var(--szaj)*.88 - var(--gomb));width:var(--gomb);height:var(--gomb);border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-content:center;box-shadow:0 6px 0 var(--nyelv-el);transition:background-color .12s,color .12s,scale .25s var(--sima),box-shadow .1s,translate .1s}
 .mik:active{box-shadow:0 0 0 var(--nyelv-el);translate:-50% 5px}
-.mik .ik{width:50px;height:50px;stroke-width:2.2}.mik .athuz{display:none}
-.mik.szol{background:none;color:#fff;box-shadow:none}.mik.hall{background:oklch(88% .17 92)}.valaszt .seg{order:1;margin-top:4px}.valaszt .alj{order:2}.valaszt .mik{visibility:hidden}.mik.jo{background:var(--jo);color:#fff}.mik.jo .ik{stroke-width:3.2}.mik.nincs .athuz{display:block}
+.mik .ik{width:50px;height:50px;stroke-width:2.2}
+.mik.szol{background:none;color:#fff;box-shadow:none}.mik.hall{background:oklch(88% .17 92)}.valaszt .seg{order:1;margin-top:4px}.valaszt .alj{order:2}.valaszt .mik{visibility:hidden}.mik.jo{background:var(--jo);color:#fff}.mik.jo .ik{stroke-width:3.2}
 .ivek{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round}
 /* Szavak */
 .valto{display:grid;grid-template-columns:1fr 1fr;height:56px;border-radius:28px;background:var(--lap);padding:4px;font-weight:700;position:relative}
@@ -198,3 +198,59 @@ h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.022em;paddin
 @media (min-height:830px){.racs .sz{width:104px;height:85px}.racs button{grid-template-rows:80px 46px;font-size:44px}.mondo{--szaj:232px;--gomb:112px}.temak .kp{height:92px;width:92px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}button:active{scale:1}}
 @media (prefers-contrast:more){.pir,.kor,#also,.lapka{box-shadow:inset 0 0 0 2px var(--iras)}}
+
+/* Monddapp jelek. Az app.css UTÁN töltendő. Színszerep: test = currentColor; piros = ami szól, él vagy mozog; fehér = fog; korall = nyelv. */
+:root,.sotet{--ik-ajak:var(--ajak);--ik-torok:var(--torok);--ik-fog:#fff;--ik-nyelv:var(--nyelv)}
+.ik{overflow:visible}
+#also .ik,.kor .ik,.besz .ik{width:32px;height:32px}
+#also button{gap:1px}
+/* a piros fényereje a háttérhez igazodik, hogy mindenhol legalább 3:1 maradjon */
+.be,.het .m,.honap .m{--ik-ajak:oklch(67% .19 25)}
+.sotet .be,.sotet #also [aria-current=page],.mik,.lapka{--ik-ajak:oklch(56% .205 25)}
+.cta,.ajanl{--ik-ajak:oklch(45% .18 25)}
+.mik.szol{color:var(--tinta);--ik-ajak:oklch(45% .18 25)}   /* a korall nyelven áll: sötét jel 7,5:1, a fehér csak 2,2:1 volt */
+.mik.szol .ik{width:46px;height:46px;translate:0 11px}   /* alacsony telefonon se lógjon le a nyelvről */
+.ajanlat .ik.elol{margin-left:0}   /* szöveg ELŐTT álló jel a beszélgetés gombjain */
+.jol{--ik-ajak:#fff}
+
+/* ---- mozgás: a jel belsejét öröklődő változó kapcsolja be, mert a <use> árnyékfájába szülőszelektor nem ér be ---- */
+.ikm{transform-box:fill-box;transform-origin:50% 50%}
+.ik-nk{transform-origin:50% 100%;animation:.38s var(--sima) backwards;animation-name:var(--ik-nap,none)}
+.ik-ns{animation:.3s .1s var(--sima) backwards;animation-name:var(--ik-sugar,none);transform-origin:50% 100%}
+.ik-sz{animation:.34s var(--sima) backwards;animation-name:var(--ik-nyit,none)}
+.ik-lb{animation:.36s var(--sima) backwards;animation-name:var(--ik-lap,none);transform-origin:100% 50%}
+.ik-ko{animation:.4s var(--sima) backwards;animation-name:var(--ik-gurul,none)}
+#also [aria-current=page]{--ik-nap:ik-kel;--ik-sugar:ik-sugar;--ik-nyit:ik-nyit;--ik-lap:ik-lap;--ik-gurul:ik-gurul}
+@keyframes ik-kel{from{transform:translateY(6px) scale(.8)}}
+@keyframes ik-sugar{from{opacity:0;transform:scale(.7)}}
+@keyframes ik-nyit{from{transform:scale(1,.45)}}
+@keyframes ik-lap{from{transform:scaleX(.35)}}
+@keyframes ik-gurul{from{transform:rotate(-150deg) scale(.86)}}
+
+/* hangszóró: .szol osztály a gombon (vagy bármely szülőn), amíg szól */
+.ik-h1,.ik-h2{transform-origin:0 50%;animation:1.2s ease-in-out infinite;animation-name:var(--ik-szol,none)}
+.ik-h2{animation-delay:.16s}
+.szol{--ik-szol:ik-szol}
+@keyframes ik-szol{0%,70%,100%{opacity:1;transform:none}30%{opacity:.25;transform:translateX(-1.5px) scale(.9)}}
+
+/* mikrofon hallgat: az ajak lassan nyílik-zárul */
+.ik-ma{transform-origin:50% 0;animation:1.5s ease-in-out infinite;animation-name:var(--ik-hallgat,none)}
+.mik.hall{--ik-hallgat:ik-hallgat}
+@keyframes ik-hallgat{50%{transform:translateY(1.2px) scale(1.09,1.14)}}
+
+/* teknős: bekapcsoláskor két lassú lépés, utána nyugalom */
+.ik-tt{animation:.9s ease-in-out 2;animation-name:var(--ik-lassu,none)}
+[aria-pressed=true],.lassit{--ik-lassu:ik-lep}
+@keyframes ik-lep{50%{transform:translateX(1.6px)}}
+
+/* gondolkodik: a három fog sorban emelkedik */
+.ik-g1,.ik-g2,.ik-g3{animation:ik-gond 1.35s ease-in-out infinite}.ik-g2{animation-delay:.18s}.ik-g3{animation-delay:.36s}
+@keyframes ik-gond{0%,60%,100%{opacity:.45;transform:none}25%{opacity:1;transform:translateY(-1.8px)}}
+
+/* felvétel megy / letöltés megy: .megy a gombon */
+.ik-fp{animation:1.2s ease-in-out infinite;animation-name:var(--ik-felvesz,none)}.ik-le{animation:1.2s ease-in-out infinite;animation-name:var(--ik-tolt,none)}
+.megy{--ik-felvesz:ik-pont;--ik-tolt:ik-le}
+@keyframes ik-pont{50%{opacity:.45;transform:scale(.78)}}
+@keyframes ik-le{0%{transform:translateY(-2.5px);opacity:.3}45%,75%{transform:none;opacity:1}100%{opacity:.3}}
+
+@media (prefers-reduced-motion:reduce){.ikm{animation:none!important}}

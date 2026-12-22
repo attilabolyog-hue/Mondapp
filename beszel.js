@@ -100,7 +100,7 @@ kepernyok.beszel = () => {
   }
   // Egy szó kimondása kérésre: nagy betűkkel, szájsorral, és gyakorolható is.
   async function szot(w, te) {
-    const e = szoElem(w); aj.innerHTML = `<button data-a="gyak">Most én mondom${ik('mic')}</button><button data-a="igy">Mutasd a szájat${ik('szajik')}</button>`; valasz = e; const t = fut + 1;
+    const e = szoElem(w); aj.innerHTML = `<button data-a="gyak">Most én mondom${ik('mic')}</button><button data-a="igy">Mutasd a szájat${ik('igy')}</button>`; valasz = e; const t = fut + 1;
     sz.innerHTML = ''; const p = mond(SEG.howTo.answer[0], {v: {szo: e.t}, te, hallgat: false}); sz.append(h(`<div>${szajsor(e.t)}</div>`)); await p; if (fut !== t || vege) return; gomb.allapot('szol'); await H.speak(e.t, {rate: .7}); if (fut !== t || vege) return; hallg();
   }
   // ---- vezetett párbeszéd ----
