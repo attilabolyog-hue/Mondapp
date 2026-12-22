@@ -121,13 +121,18 @@ def fel_terkep(X, T):                                             # H(x, z): a f
 def oldal_terkep(X, T):                                           # Xmax(y, z): a középvonaltól az első fal
     W, H = int(8 * RS), int(7 * RS); o = np.full((H, W), 9.); P = np.stack([(X[:, 2] - 3) * RS, (X[:, 1] + 7) * RS, np.abs(X[:, 0])], 1); _low(P, T, W, H, o)
     return ndimage.minimum_filter(o, 3)
+def eleje_terkep(X, T):                                          # Zmax(x, y): a fogak és az íny nyelv felőli oldala elöl
+    c = X[T].mean(1); T = T[(c[:, 2] > 8.3)]; W, H = int(2.6 * RS), int(7 * RS); o = np.full((H, W), 99.); P = np.stack([np.abs(X[:, 0]) * RS, (X[:, 1] + 7) * RS, X[:, 2]], 1); _low(P, T, W, H, o)
+    o[:, :int(.3 * RS)] = o[:, :int(.3 * RS)].min(1, keepdims=True); return ndimage.minimum_filter(o, 3)
+def elore(P, ZL, r=.10):                                          # a nyelv pontjai nem mehetnek a fogakba: lágy korlát
+    y, x, z = P[..., 1], np.abs(P[..., 0]), P[..., 2]; lim = _minta(ZL, x * RS, (y + 7) * RS); lim = np.where(lim > 20, 99., lim) - .03; d = lim - z; P = P.copy(); P[..., 2] = np.where(d < r, lim - r * np.exp(np.clip(d / r - 1, -30, 0)), z); return P
 def _minta(M, u, v): return ndimage.map_coordinates(M, [np.clip(v, 0, M.shape[0] - 1), np.clip(u, 0, M.shape[1] - 1)], order=1)
 
 # ---------- a nyelv ----------
 NA, NK = 72, 56                                                   # bordák a hegytől a gyökig, pontok körben
 WID = np.array([[0, 0], [.03, 6.5], [.1, 11.5], [.25, 16], [.5, 20], [.9, 24.5], [1.6, 29], [2.4, 32], [3.4, 33.5], [4.6, 33], [6, 29], [7, 24]])
 EDGE = np.array([[0, .5], [.5, .5], [1.2, .42], [2.2, .30], [3.4, .26], [5, .27], [6, .32], [7, .4]])   # a nyelv pereme: a felszíntől mért mélység aránya
-def nyelv_kozep(v):
+def nyelv_kozep(v, ZL=None):
     """A középvonal felső és alsó görbéje bordánként, (z, y) cm."""
     jaw = v[0]; P = [rotzy(A(v[10 + i * 3:12 + i * 3]), jaw * v[12 + i * 3]) for i in range(8)]
     F = [rotzy(A(f[:2]), jaw * f[2]) for f in FLOOR]; loop = np.array(P[:7] + F + [P[7]])
@@ -141,11 +146,14 @@ def nyelv_kozep(v):
         l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .30; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), .6 + .28 * (l - r)); t = np.gradient(a, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
         no = np.stack([-t[:, 1], t[:, 0]], -1); no *= np.where((no * (b - a)).sum(1) < 0, -1, 1)[:, None]; k = (1 - sst(1.0, 2.0, l))[:, None]; dk = (no * (b - a)).sum(1)[:, None]; b = b + no * np.maximum(m[:, None] - dk, 0) * k * (1 - v[12])
         b[1:-1] = (b[:-2] + 2 * b[1:-1] + b[2:]) / 4
+    if ZL is not None:
+        for _ in range(3):
+            Q = elore(np.vstack([b[::-1], a[1:]])[:, ::-1] * 1. @ np.array([[0, 1, 0], [0, 0, 1.]]), ZL)[:, [2, 1]]; Q[1:-1] = (Q[:-2] + 4 * Q[1:-1] + Q[2:]) / 6; b, a = Q[:NA][::-1], Q[NA - 1:]
     return u, a, b
 
-def nyelv(v, H=None, XM=None, kozel=1., vel_y=None, fel=False):
+def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     """A nyelv zárt hálója: (pontok, UV) rács [NA, NK]. kozel: a néző felőli oldal szélessége (oldalnézetben keskenyebb)."""
-    side, gr, tip = v[8], v[7], v[9]; u, a, b = nyelv_kozep(v); L = np.linalg.norm(b - a, axis=1); n = (a - b) / (L[:, None] + 1e-9)
+    side, gr, tip = v[8], v[7], v[9]; u, a, b = nyelv_kozep(v, ZL); L = np.linalg.norm(b - a, axis=1); n = (a - b) / (L[:, None] + 1e-9)
     n[0] = n[1]; W = np.interp(u, WID[:, 0], WID[:, 1]) * E * np.interp(u, [0, 1.2, 2.4], [np.sqrt(tip), np.sqrt(tip) * .5 + .5, 1]); e = np.interp(u, EDGE[:, 0], EDGE[:, 1])
     if side < 0: W = W * (1 + .16 * side * np.exp(-((u - 1.6) / 1.6) ** 2))
     ph = np.arange(NK) / NK * 2 * np.pi                            # 0 fent középen, pi/2 közeli (+x) perem, pi lent, 3pi/2 távoli perem
@@ -170,6 +178,7 @@ def nyelv(v, H=None, XM=None, kozel=1., vel_y=None, fel=False):
     if XM is not None:
         m = _minta(XM, (P[..., 2] - 3) * RS, (P[..., 1] + 7) * RS); m = np.where(m > 5, 2.4, np.maximum(m - .03, .25)); ok = (P[..., 2] > 4.6) & (ax > .3)
         P[..., 0] = np.where(ok & far, np.sign(X) * np.minimum(ax, m), P[..., 0])
+    if ZL is not None: P = elore(P, ZL)
     # simítás a rácson (a középvonal felső pontjai rögzítve: ez a fonetikai mérce)
     fix = P[:, 0].copy()
     for _ in range(3):
@@ -205,7 +214,7 @@ PADLO = np.array([[11.75, -.86], [11.2, -.98], [10.2, -.92], [9.2, -.86], [7.6, 
 def hatar(P): Q = P.copy(); Q[1:-1] = (P[:-2] + 4 * P[1:-1] + P[2:]) / 6; return Q                 # a felosztott háló széle (B-spline), hogy a vágás pontosan illeszkedjen
 def felso_lanc(ict, X):
     a, b = ict.lanc['arc'][0], ict.lanc['arc'][1]; return X[a][:, [2, 1]], X[b][:, [2, 1]]
-def metszet(ict, X, v, NYU=None, vagott=False):
+def metszet(ict, X, v, ZL=None):
     """Szín + magasság + maszk a középsíkra; az áttetsző rész a légút. Visszaad: rgb (0..1), alfa, magasság (cm), légút-maszk."""
     jaw, vel = v[0], v[6]; J = lambda P, w=1.: rotzy(P, jaw * w)
     up, lo = felso_lanc(ict, X); zs = X[ict.lanc['zsak'][0]][:, [2, 1]]; g1, g2 = (X[c][:, [2, 1]] for c in ict.lanc['iny'])
@@ -225,7 +234,7 @@ def metszet(ict, X, v, NYU=None, vagott=False):
     ny = [szaj, orr]
     if vel > .02: ny.append(np.vstack([wall, [V8[4]], vl[::-1][:3], V8[[3]], vu[::-1][:14], [[3.5, -.8]]]))
     fej = polg(fejp); ureg = polg(*ny); velm = polg(np.vstack([vu, vl[::-1]])); ureg[velm > 0] = 0; epm = polg(smooth(EPI, 6, True)); ureg[epm > 0] = 0
-    szov = fej & (1 - ureg); return dict(ny=nyelv_kozep(v), iu=iu, il=il, szaj=szaj, orr=orr, fejp=fejp, fej=fej, ureg=ureg, szov=szov, velm=velm, epm=epm, talp=talp, up=up, lo=lo, V8=V8, pal=pal, g1f=g1f)
+    szov = fej & (1 - ureg); return dict(ny=nyelv_kozep(v, ZL), iu=iu, il=il, szaj=szaj, orr=orr, fejp=fejp, fej=fej, ureg=ureg, szov=szov, velm=velm, epm=epm, talp=talp, up=up, lo=lo, V8=V8, pal=pal, g1f=g1f)
 
 # ---------- a metszeti felület festése (nyugodt, tompa színek) ----------
 SZIN = dict(bor='#e2ab8d', zsir='#f1d2b6', izom='#cd8c80', csont='#f4e8cf', kereg='#dcc59c', nyh='#bf625f', nyelvh='#b64a55', nyelvi='#d98683', porc='#dbe3e4', fog='#fcfbf5', dentin='#f3e7cb', bel='#d99a86', korong='#d9d6c4', ajak='#c4605f', velum='#d58b83')

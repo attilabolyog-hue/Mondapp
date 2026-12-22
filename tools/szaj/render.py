@@ -117,7 +117,7 @@ def gyuruk():
         fr = n
     r = np.array([R.get(i, 40) for i in range(9409)], float); x = np.abs(V[:9409, 0]); fel = V[:9409, 1] > -3.36
     thr = np.where(fel, np.interp(x, [0, .5, 1.3, 1.9, 2.3], [16.4, 15.6, 15., 12.5, 9.5]), np.interp(x, [0, .5, 1.3, 1.9, 2.3], [12.9, 13.2, 13.2, 11.5, 9.0])); m = anat.sst(-1.1, 1.1, thr - r)
-    for _ in range(3): m = np.array([.5 * m[i] + .5 * np.mean([m[j] for j in adj[i]]) if adj[i] else m[i] for i in range(9409)])
+    for _ in range(3): m = np.array([.5 * m[i] + .5 * np.mean([m[j] for j in adj[i] if j < 9409]) if adj[i] else m[i] for i in range(9409)])
     th = np.arctan2(V[:9409, 1] + 3.4, V[:9409, 0]); return m, np.stack([th * 1.6, r * .12, np.zeros(9409)], 1)
 def fel(F): return [f for f in F if max(IV[i, 0] for i in f) <= 1e-6] if OLD else F
 Fa = [f for i in ict.R['arc'] for f in [ict.F[i]] if -13.5 < IV[f, 1].mean() < 4.5 and IV[f, 2].mean() > 1.5]
@@ -145,12 +145,12 @@ nyel_o = None; din = {}
 def kocka(v, w):
     """Egy testtartás: minden háló és textúra frissítése."""
     global nyel_o; X = ict.poz(w, v[0]); [tol(o, X[i]) for o, i in OB.values()]
-    H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, **KW); P = P.reshape(-1, 3)
+    H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); ZL = anat.eleje_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, ZL, **KW); P = P.reshape(-1, 3)
     if OLD and arg.nyelv == 'vagott': P[:, 0] = np.minimum(P[:, 0], -.002)
     if nyel_o is None:
         U = UV.reshape(-1, 2); uv = np.stack([U[:, 1], U[:, 0]], 1); hegy = anat.sst(.1, .8, U[:, 0]); nyel_o = halo('nyelv', P, NYF, nyelvanyag(), 1, {'hat': dors * (.35 + .65 * hegy), 'perem': perem}, uv=uv)
     else: tol(nyel_o, P)
-    m = anat.metszet(ict, X, v)
+    m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)
     if not OLD: q = lp.copy(); q[:, 0] *= -1; lf = np.vstack([lf, lf[:, ::-1] + len(lp)]); lp = np.vstack([lp, q])
     if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#cd8079', '#bb6863'), 1, {'rest': lp})

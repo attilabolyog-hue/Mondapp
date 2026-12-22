@@ -49,7 +49,9 @@ jobs:
           pip install -q ~/forras/bpy/*.whl numpy==2.4.1 scipy==1.17.0 numba==0.65.0 opencv-python-headless==4.13.0.90 || pip install -q ~/forras/bpy/*.whl numpy scipy numba opencv-python-headless
           pip list 2>/dev/null | grep -iE 'bpy|numpy|scipy|numba|opencv'
       - name: Render
-        run: python tools/szaj/render.py --ict ~/forras/ict --ki ki ${{ matrix.f.arg }} 2>&1 | grep -vE '^(Fra:|Saved|Time:|$)'
+        run: |
+          set -o pipefail
+          python tools/szaj/render.py --ict ~/forras/ict --ki ki ${{ matrix.f.arg }} 2>&1 | grep -vE '^(Fra:|Saved|Time:|$)'
       - uses: actions/upload-artifact@v7
         if: always()
         with: {name: 'szaj-${{ matrix.f.nev }}', path: ki, retention-days: 14, if-no-files-found: warn}
