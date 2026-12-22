@@ -109,5 +109,5 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   if (van) idb('readonly', s => s.get(item.id)).then(b => { const v = $(el, 'video'); if (b && v) v.src = URL.createObjectURL(b); }).catch(() => { });
   (async () => { if (item.elo) { szol = true; gomb.allapot('szol'); ir('Figyelj!'); const ok = await H.speak(item.elo); szol = false; if (!ok || vege) return; } p.start(); })();
   return {el, gomb, item, skip: () => p.skip(), stop() { vege = true; clearInterval(sorT); le3d(); p.stop(); const v = $(el, 'video'); if (v?.src) URL.revokeObjectURL(v.src); },
-    pause: () => p.pause(), resume: r => { if (!vege) r === 'mondd' ? p.mic() : p.on('mik', 'ki'); }};
+    pause: () => p.pause(), resume: r => { if (!vege) r === 'mondd' ? p.mic() : p.judge ? p.sample() : p.on('mik', 'ki'); }};
 }
