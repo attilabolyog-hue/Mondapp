@@ -102,8 +102,8 @@ final class Beszelo {
         if (en != kor || "nincs".equals(allapot)) { if (en == kor) vege.mondta(id, true); return; }
         BlockingQueue<float[]> sor = new ArrayBlockingQueue<>(3);
         try {
-            betolt();
-            if (text.isEmpty()) return;
+            betolt(en);
+            if (text.isEmpty() || en != kor) return;
             float seb = Math.max(LASSU, Math.min(1.3f, TEMPO * rate));
             new Thread(() -> jatszik(sor, TEMPO * rate / seb, id, en), "beszelo").start();
             int n = 0;
@@ -133,7 +133,7 @@ final class Beszelo {
         }
     }
 
-    private void betolt() throws IOException, OrtException {
+    private void betolt(int en) throws IOException, OrtException {
         if (hullam != null) return;
         long t = System.nanoTime();
         env = OrtEnvironment.getEnvironment();
@@ -153,6 +153,7 @@ final class Beszelo {
             stilusHossz = tenzor(Arrays.copyOfRange(f, 50 * 256, f.length), 1, 8, 16);
             hossz = modell("duration_predictor", o); szoveg = modell("text_encoder", o); hang = modell("vector_estimator", o); hullam = modell("vocoder", o);
         }
+        mondat("Jó napot!", TEMPO, en);   // az első számolás mindig lassú: legyen túl rajta, mielőtt bárki várna rá
         allapot = "kesz";
         Log.i(TAG, "élő hang betöltve: " + (System.nanoTime() - t) / 1000000 + " ms");
     }

@@ -1,7 +1,7 @@
 # Az élő hang próbája az igazi appban: elkészíti a kicsi modellt, felépíti az APK-t, emulátoron net nélkül beszélteti, és visszahallgatja, amit mondott. Csak a proba-hangelo ágon fut.
 name: Élő hang az appban
 on:
-  push: {branches: [proba-hangelo], paths-ignore: ['tools/hang/elo/meres.py', '.github/workflows/elohang.yml']}
+  push: {branches: [proba-hangelo], paths-ignore: ['.github/workflows/elohang.yml', '**.md']}
 permissions: {contents: write}
 concurrency: {group: elohang-apk, cancel-in-progress: true}
 env: {CIMKE: beszelo-f3-1}

@@ -7,9 +7,9 @@ texts, out = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')), Path(sys
 SR = 44100
 
 class Modell:
-    def __init__(s, d):
+    def __init__(s, d, porog='1'):
         import onnxruntime as ort
-        o = ort.SessionOptions(); o.intra_op_num_threads = 4; t = time.time(); d = Path(d)
+        o = ort.SessionOptions(); o.intra_op_num_threads = 4; o.add_session_config_entry('session.intra_op.allow_spinning', porog); t = time.time(); d = Path(d)
         s.dp, s.te, s.ve, s.vo = (ort.InferenceSession(str(d / f'{f}.onnx'), o, providers=['CPUExecutionProvider']) for f in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder'))
         s.b = (d / 'betuk.txt').read_text(encoding='utf-8'); h = np.fromfile(d / 'hang.bin', '<f4'); s.ttl, s.dps = h[:12800].reshape(1, 50, 256), h[12800:].reshape(1, 8, 16); s.load = time.time() - t
     def __call__(s, text, steps, seed, speed=.9):   # ugyanaz, mint a Beszelo.java
@@ -32,10 +32,13 @@ else:
     for i, t in enumerate(texts):
         for seed in (0, 1):
             w, sec = m(t, steps, 100 * i + seed); r = dict(t=t, w=w, sr=SR, rtf=round(sec * SR / len(w), 3))
-            if ref: v = mel(ref(t, steps, 100 * i + seed)[0]); a = mel(w); k = min(a.shape[1], v.shape[1]); r['mel'] = round(float(np.abs(a[:, :k] - v[:, :k]).mean()), 3)
+            if ref: v, s0 = ref(t, steps, 100 * i + seed); r['rtf0'] = round(s0 * SR / len(v), 3); v = mel(v); a = mel(w); k = min(a.shape[1], v.shape[1]); r['mel'] = round(float(np.abs(a[:, :k] - v[:, :k]).mean()), 3)
             rows.append(r)
             if not seed: sf.write(out / f'{i:02d}.wav', w, SR)
     print('betöltés', round(m.load, 1), 's')
+    for p in '10':   # ugyanezen a gépen: rövid és hosszú mondat ideje, pörgő és alvó szálakkal (a telefonon alvó)
+        g = Modell(sys.argv[3], p); g('Bemelegítés.', 2, 0)
+        for t in (texts[0][:14], texts[0], ' '.join(texts[5:7])): q = [g(t, steps, k) for k in range(5)]; print('idő: szálak', 'pörögnek' if p == '1' else 'alszanak', round(len(q[0][0]) / SR, 1), 'mp hang', round(float(np.median([x[1] for x in q])), 2), 'mp alatt')
 import torch
 from faster_whisper import WhisperModel
 asr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4); mos = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True)

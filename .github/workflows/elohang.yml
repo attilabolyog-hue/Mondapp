@@ -1,7 +1,7 @@
 # Élő beszéd próbája: a hangmodell kicsinyítése és mérése. Csak a proba-hangelo ágon fut.
 name: Élő hang
 on:
-  push: {branches: [proba-hangelo], paths: ['tools/hang/elo/kicsinyit.py', 'tools/hang/elo/mondatok.json']}
+  push: {branches: [proba-hangelo], paths: ['tools/hang/elo/kicsinyit.py', 'tools/hang/elo/mondatok.json', 'tools/hang/elo/meres.py']}
 permissions: {contents: read}
 jobs:
   meres:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: ['32 32 32 12', '32 32 32 8', '32 32 32 5', '8 8 8 8', '8 8 8 12', '4 8 8 8', '4 4 4 8', '4 8 8 12']
+        v: ['4 8 8 5', '4 8 8 8']   # bitek: vector_estimator, vocoder, text_encoder; lépésszám. Korábban mérve: 32 32 32 5/8/12, 8 8 8 8/12, 4 4 4 8, 4 8 8 12
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
