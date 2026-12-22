@@ -170,7 +170,7 @@ kepernyok.gyak = ({cim, elemek, innen, kepe}) => {
 
 // ---------- kész ----------
 kepernyok.kesz = ({jo, cim, mondat}) => {
-  const n = mai(), g = goal(), nap = n >= g, u = jo.filter(i => !i.elo), txt = mondat || (jo.length ? `${jo.length} ${jo.some(i => i.t.includes(' ')) ? 'feladat' : 'szó'} sikerült!` : 'Holnap is lesz nap. Pihenj egyet!');
+  const n = mai(), g = goal(), nap = n >= g, u = jo.filter(i => !i.elo), txt = mondat || (jo.length ? `${jo.length} ${jo.every(i => i.track === 'hang') ? 'hang' : jo.every(i => i.track === 'szo' && !i.t.includes(' ')) ? 'szó' : 'feladat'} sikerült!` : 'Holnap is lesz nap. Pihenj egyet!');
   const el = h(`<div class="kep-er"><div class="nagy kis">${nagySzaj('', '', '').replace(/<g class="felir">.*<\/g>/s, '')}</div><h1>${nap ? 'Mára kész vagy.' : 'Megvan egy kör.'}</h1><p class="monda">${txt}${nap ? '' : ` Mára még ${g - n} maradt.`}</p>
   <div class="keszlista rug">${u.slice(0, innerHeight < 681 ? 6 : 10).map(i => `<span>${i.t.length < 13 ? szajSvg(hangjai(i.t)[0], 34) : ''}${esc(i.t.length > 24 ? '' : i.t)}</span>`).join('')}</div>
   <button class="pir feher" data-a="meg">${nap ? 'Még tíz szó' : 'Folytassuk'}</button><button class="cta" data-a="kesz">Kész</button></div>`);
