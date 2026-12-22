@@ -23,10 +23,10 @@ export class Szajgomb {
     this.p[0].setAttribute('d', szajGorbe(180, cy, 168, u + 18, L + 18, .09, .35)); this.p[1].setAttribute('d', be); this.p[2].setAttribute('d', be);
     this.p[3].setAttribute('d', fog > 1 ? `M28 ${cy - u - 4}H332V${cy - u + fog * .55}Q180 ${cy - u + fog * 1.5} 28 ${cy - u + fog * .55}z` : '');
   }
-  // var, hallgat, jo, nincs, szol (az app beszél)
+  // var, hallgat, jo, nincs, szol (az app beszél), gondol (a segítő a választ keresi)
   allapot(a) {
     if (this.zar) { this.ker = a; return; } if (this.a === a) return; this.a = a; const m = $(this.el, '.mik'), poz = POZ[a] || POZ.var;
-    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); m.classList.toggle('szol', a === 'szol'); m.classList.toggle('hall', a === 'hallgat'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
+    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); m.classList.toggle('szol', a === 'szol' || a === 'gondol'); m.classList.toggle('gondol', a === 'gondol'); m.classList.toggle('hall', a === 'hallgat'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : a === 'gondol' ? '#gondol' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
     const lassu = POZ.var === poz; if (a !== 'hallgat') this.ero(0);
     this.r.forEach((r, i) => r.to(poz[i], lassu ? {response: .38, damping: 1} : {response: .32, damping: .78}));
   }

@@ -202,11 +202,13 @@ kepernyok.csalad = () => {
   const el = h(`<div class="kep-er"><div class="sor"><button class="pir b" data-a="vissza">${ik('balra')}Ma</button></div><h1>Család</h1><div class="gorget rug"></div></div>`), hely = $(el, '.gorget');
   const rajz = () => {
     hely.innerHTML = `<button class="beal" data-a="felvesz">Családi hangok és videók<p>Mondjátok fel ti a szavakat: utána a ti hangotok szól a gép helyett. ${felvett.size ? `Eddig ${felvett.size} felvétel van.` : 'Még nincs felvétel.'}</p></button>
+    <label class="beal">Miről szeret beszélgetni?<p>A segítő ezt figyelembe veszi. Például: „Két unokája van, Anna és Bence. Szeret főzni és kertészkedni.”</p><textarea data-k="rola" rows="3" maxlength="800">${esc(opt('rola', ''))}</textarea></label>
     ${BE.map(([k, c, v, d, m]) => `<div class="beal">${c}${m ? `<p>${m}</p>` : ''}<div class="val">${v.map(([x, n], i) => `<button class="pir${opt(k, d) === x ? ' be' : ''}" data-a="val" data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div></div>`).join('')}
     <div class="beal">Mikrofon<p>Ha az app nem hall semmit, a mikrofon engedélye hiányzik. A beszéd felismeréséhez internet kell; nélküle felveszi és visszajátssza a hangot.</p>${window.Nativ?.beallitasok ? '<div class="val"><button class="pir" data-a="mikrofon">Engedélyek megnyitása</button></div>' : ''}</div>
     <div class="beal">Jó tudni<p>A Monddapp gyakorolni segít, nem helyettesíti az orvost és a logopédust. Hirtelen rosszullétnél, zsibbadásnál, romló beszédnél azonnal hívjátok a 112-t!</p><p>A haladás csak ezen a telefonon van meg. A kimondott szót a telefon beszédfelismerője dolgozza fel (általában a Google-é), más adat nem megy sehová.</p><p>A beépített hang géppel készült (Supertonic 3).</p></div>
     <div class="beal">Források<p>Képek: Microsoft Fluent Emoji (MIT). Piktogramok: Sergio Palao, ARASAAC (arasaac.org), Aragónia kormánya, CC BY-NC-SA. Betűk: Atkinson Hyperlegible Next, Schibsted Grotesk (OFL). 3D: three.js (MIT). A minta hangja géppel készült: Supertonic 3 (OpenRAIL-M).</p><p>${window.Nativ?.verzio ? 'Változat: ' + esc(window.Nativ.verzio()) : 'Webes változat'}</p></div>`;
   };
+  el.addEventListener('input', e => { if (e.target.dataset.k === 'rola') setOpt('rola', e.target.value); });
   rajz(); gombok(el, {vissza: () => vissza(), felvesz: () => nyit('felvesz'), mikrofon: () => window.Nativ.beallitasok(), val: b => { const e = BE.find(x => x[0] === b.dataset.k); setOpt(e[0], e[2][+b.dataset.i][0]); H.buzz('erint'); H.setTempo(opt('tempo', 1)); tema(); const y = hely.scrollTop; rajz(); hely.scrollTop = y; }});
   return {el, szin: 'ma', folytat() { rajz(); }};
 };

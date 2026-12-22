@@ -178,6 +178,7 @@ h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.022em;paddin
 .keszlista{columns:2;column-gap:8px;font-size:22px;font-weight:700;overflow:hidden}.keszlista span{display:flex;align-items:center;gap:8px;height:37px;break-inside:avoid;white-space:nowrap;letter-spacing:-.01em}
 .gorget{overflow-y:auto;margin:0 -16px;padding:0 16px 20px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}.gorget>*{flex:none}
 .beal{border-radius:28px;background:var(--ma2);padding:14px 16px;font-size:22px;font-weight:700;line-height:1.2;display:grid;gap:10px;text-align:left}
+.beal textarea{display:block;width:100%;border:0;border-radius:18px;padding:12px 16px;background:var(--lap);color:var(--iras);font-family:inherit;font-size:20px;font-weight:600;line-height:1.35;resize:none}.beal textarea:focus-visible{outline:3px solid var(--iras)}
 .beal p{font-size:18px;font-weight:500;line-height:1.4}.beal .val{display:flex;gap:6px;flex-wrap:wrap}.beal .val .pir{padding:0 16px;height:56px}
 .felvesz video{position:absolute;height:100%;aspect-ratio:1;max-width:100%;object-fit:cover;border-radius:32px;background:var(--torok)}
 .szunet{display:flex;flex-direction:column;gap:12px;justify-content:center;text-align:center}.szunet p{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.018em;text-wrap:balance;margin-bottom:12px}
