@@ -1,4 +1,4 @@
 {"gepek": 3, "feladat": [
- {"nev": "a", "arg": "--nezet oldal --poz rest,k,l --meret 720 --minta 48"},
- {"nev": "b", "arg": "--nezet oldal --poz sz,á,t --meret 720 --minta 48"},
- {"nev": "c", "arg": "--nezet szembe --poz l,ü --meret 540 --minta 32"}]}
+ {"nev": "a", "arg": "--nezet oldal --poz á,l,k --meret 720 --minta 40"},
+ {"nev": "b", "arg": "--nezet szembe --poz l,rest,i --meret 720 --minta 40"},
+ {"nev": "c", "arg": "--nezet oldal --poz sz --meret 720 --minta 40"}]}

@@ -74,23 +74,23 @@ class Anyag:
 g3 = lambda v: (v, v, v, 1.)
 def bor():
     a = Anyag('bor'); q = a.attr('rest', 'Vector'); aj = a.attr('ajak'); pir = a.attr('pir'); au = a.attr('aju', 'Vector')
-    n1 = a.zaj(q, .9, 4); n2 = a.zaj(q, 7, 4); c = a.mix(a.szur(n1, .35, .68), lin('#d9a283'), lin('#cf9072')); c = a.mix(a.m2('MULTIPLY', pir, a.szur(n2, .2, .75)), c, lin('#c47a63')); c = a.mix(a.m2('MULTIPLY', a.szur(a.zaj(q, 26, 2), .56, .80), .22), c, lin('#a9694f'))
-    l = a.mix(a.szur(a.zaj(au, 3.2, 3), .3, .7), lin('#c4736b'), lin('#b45c58')); vonal = a.zaj(a.n('VectorMath', {0: au, 1: (26., 2.2, 1.)}, operation='MULTIPLY').outputs[0], 1., 3, .6); l = a.mix(a.m2('MULTIPLY', a.szur(vonal, .52, .30), .35), l, lin('#8f4344')); szin = a.mix(aj, c, l)
+    n1 = a.zaj(q, .9, 4); n2 = a.zaj(q, 7, 4); c = a.mix(a.szur(n1, .3, .72), lin('#e0b094'), lin('#dba688')); c = a.mix(a.m2('MULTIPLY', pir, a.m2('ADD', .45, a.m2('MULTIPLY', a.szur(n2, .2, .75), .35))), c, lin('#d1907a')); c = a.mix(a.m2('MULTIPLY', a.szur(a.zaj(q, 22, 3), .54, .78), .16), c, lin('#b57d62'))
+    l = a.mix(a.szur(a.zaj(au, 3.2, 3), .3, .7), lin('#c9807a'), lin('#bd6d69')); vonal = a.zaj(a.n('VectorMath', {0: au, 1: (26., 2.2, 1.)}, operation='MULTIPLY').outputs[0], 1., 2, .5); l = a.mix(a.m2('MULTIPLY', a.szur(vonal, .50, .28), .16), l, lin('#9c5150')); szin = a.mix(a.attr('belso'), a.mix(aj, c, l), lin('#b9655f'))
     v = a.n('TexVoronoi', {'Vector': q, 'Scale': 15.}, feature='DISTANCE_TO_EDGE').outputs[0]; por = a.m2('ADD', a.szur(v, 0., .22), a.m2('MULTIPLY', a.zaj(q, 34, 2), .6)); nb = a.m2('SUBTRACT', 1., aj)
-    n = a.bump(por, a.m2('MULTIPLY', nb, .22), .012); n = a.bump(a.zaj(q, 4.5, 3), .10, .05, n); n = a.bump(vonal, a.m2('MULTIPLY', aj, .55), .035, n)
+    n = a.bump(por, a.m2('MULTIPLY', nb, .34), .016); n = a.bump(a.zaj(q, 4.5, 3), .10, .05, n); n = a.bump(vonal, a.m2('MULTIPLY', aj, .34), .035, n)
     er = a.m2('ADD', a.m2('MULTIPLY', nb, .17), a.m2('ADD', .33, a.m2('MULTIPLY', a.zaj(q, 11, 2), .10)))
-    return a.set(szin=szin, erdes=er, sss=1., sssr=(1., .32, .18), ssss=.13, normal=n, spec=.42, lakk=a.m2('MULTIPLY', aj, .35), lakke=.22)
+    return a.set(szin=szin, erdes=er, sss=1., sssr=(1., .32, .18), ssss=a.m2('SUBTRACT', .12, a.m2('MULTIPLY', a.attr('belso'), .07)), normal=n, spec=.42, lakk=a.m2('MULTIPLY', aj, .35), lakke=.22)
 def nyelvanyag():
     a = Anyag('nyelv'); uv = a.n('UVMap', uv_map='uv').outputs[0]; hat = a.attr('hat'); per = a.attr('perem')
-    f1 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 13.}, voronoi_dimensions='2D', feature='SMOOTH_F1'); a.be(f1, 'Smoothness', .35); fili = a.m2('SUBTRACT', 1., f1.outputs[0]); f2 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 2.6}, voronoi_dimensions='2D', feature='F1'); fung = a.szur(f2.outputs[0], .20, .09)
-    c = a.mix(a.szur(a.zaj(uv, 1.1, 4), .3, .72), lin('#cf6f70'), lin('#c25c62')); c = a.mix(a.m2('MULTIPLY', hat, a.m2('MULTIPLY', a.szur(fili, .35, .95), .46)), c, lin('#e6a9a2')); c = a.mix(a.m2('MULTIPLY', fung, a.m2('MULTIPLY', hat, .40)), c, lin('#b8404a'))
-    c = a.mix(a.m2('MULTIPLY', per, .55), c, lin('#b9484f')); h = a.m2('ADD', a.m2('MULTIPLY', fili, .55), a.m2('MULTIPLY', fung, .8))
-    n = a.bump(h, a.m2('MULTIPLY', hat, .60), .022); n = a.bump(a.zaj(uv, 1.6, 4), .28, .07, n); nl = a.bump(a.zaj(uv, 5, 3), .25, .03)
+    f1 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 17.}, voronoi_dimensions='2D', feature='SMOOTH_F1'); a.be(f1, 'Smoothness', .35); fili = a.m2('SUBTRACT', 1., f1.outputs[0]); f2 = a.n('TexVoronoi', {'Vector': uv, 'Scale': 2.6}, voronoi_dimensions='2D', feature='F1'); fung = a.szur(f2.outputs[0], .20, .09)
+    c = a.mix(a.szur(a.zaj(uv, 1.1, 4), .3, .72), lin('#d98583'), lin('#cd7173')); c = a.mix(a.m2('MULTIPLY', hat, a.m2('MULTIPLY', a.szur(fili, .35, .95), .26)), c, lin('#e6a9a2')); c = a.mix(a.m2('MULTIPLY', fung, a.m2('MULTIPLY', hat, .22)), c, lin('#b8404a'))
+    c = a.mix(a.m2('MULTIPLY', per, .55), c, lin('#c2585d')); h = a.m2('ADD', a.m2('MULTIPLY', fili, .55), a.m2('MULTIPLY', fung, .8))
+    n = a.bump(h, a.m2('MULTIPLY', hat, .50), .018); n = a.bump(a.zaj(uv, 1.6, 4), .28, .07, n); nl = a.bump(a.zaj(uv, 5, 3), .25, .03)
     return a.set(szin=c, erdes=a.m2('ADD', .38, a.m2('MULTIPLY', hat, .14)), sss=1., sssr=(1., .28, .20), ssss=.11, normal=n, lakk=.55, lakke=a.m2('ADD', .12, a.m2('MULTIPLY', a.zaj(uv, 3, 2), .16)), lakkn=nl)
 def iny(nev='iny', c1='#d3908a', c2='#c17570', s=.07):
     a = Anyag(nev); q = a.attr('rest', 'Vector'); n = a.bump(a.zaj(q, 5, 4), .25, .05); n = a.bump(a.zaj(q, 24, 2), .10, .012, n); return a.set(szin=a.mix(a.szur(a.zaj(q, 1.7, 4), .32, .7), lin(c1), lin(c2)), erdes=.42, sss=1., sssr=(1., .3, .2), ssss=s, normal=n, lakk=.45, lakke=.18)
 def foganyag():
-    a = Anyag('fog'); nyak = a.attr('nyak'); q = a.attr('rest', 'Vector'); c = a.mix(nyak, lin('#f4efe3'), lin('#e9d9b8')); return a.set(szin=a.mix(a.m2('MULTIPLY', a.zaj(q, 3, 2), .25), c, lin('#efe6d2')), erdes=.24, sss=1., sssr=(1., .8, .6), ssss=.06, normal=a.bump(a.zaj(q, 3.4, 3), .10, .04), lakk=.6, lakke=.08)
+    a = Anyag('fog'); nyak = a.attr('nyak'); q = a.attr('rest', 'Vector'); c = a.mix(nyak, lin('#f8f1e0'), lin('#ecdcb9')); return a.set(szin=a.mix(a.m2('MULTIPLY', a.zaj(q, 3, 2), .25), c, lin('#efe6d2')), erdes=.24, sss=1., sssr=(1., .8, .6), ssss=.06, normal=a.bump(a.zaj(q, 3.4, 3), .10, .04), lakk=.6, lakke=.08)
 def szines(nev, erdes=.45, lakk=.35): a = Anyag(nev); q = a.attr('rest', 'Vector'); return a.set(szin=a.attr('szin', 'Color'), erdes=erdes, sss=.6, sssr=(1., .35, .25), ssss=.08, lakk=lakk, lakke=.2, normal=a.bump(a.zaj(q, 4, 4), .22, .06))
 SIK_N = {}
 def sikanyag():
@@ -115,10 +115,10 @@ def gyuruk():
             for q in adj[p]:
                 if q not in R: R[q] = k; n.append(q)
         fr = n
-    r = np.array([R.get(i, 40) for i in range(9409)], float); x = np.abs(V[:9409, 0]); fel = V[:9409, 1] > -3.36
-    thr = np.where(fel, np.interp(x, [0, .5, 1.3, 1.9, 2.3], [16.4, 15.6, 15., 12.5, 9.5]), np.interp(x, [0, .5, 1.3, 1.9, 2.3], [12.9, 13.2, 13.2, 11.5, 9.0])); m = anat.sst(-1.1, 1.1, thr - r)
-    for _ in range(3): m = np.array([.5 * m[i] + .5 * np.mean([m[j] for j in adj[i] if j < 9409]) if adj[i] else m[i] for i in range(9409)])
-    th = np.arctan2(V[:9409, 1] + 3.4, V[:9409, 0]); return m, np.stack([th * 1.6, r * .12, np.zeros(9409)], 1)
+    r = np.array([R.get(i, 40) for i in range(9409)], float); x = np.abs(V[:9409, 0]); y = V[:9409, 1]
+    Q = anat.smooth(np.array([[0, -2.40], [.38, -2.27], [.9, -2.42], [1.5, -2.76], [2.05, -3.10], [2.5, -3.36], [2.6, -3.42]]), 30); yf = np.interp(x, Q[:, 0], Q[:, 1])
+    ya = np.interp(x, [0, .5, 1.0, 1.5, 2.0, 2.4, 2.6], [-4.40, -4.38, -4.22, -3.96, -3.66, -3.43, -3.40]); m = anat.sst(-.09, .07, np.minimum(yf - y, y - ya)); m[r < 9] = 1; m *= anat.sst(2.62, 2.3, x)
+    th = np.arctan2(V[:9409, 1] + 3.4, V[:9409, 0]); return m, np.stack([th * 1.6, r * .12, np.zeros(9409)], 1), anat.sst(6.5, 3.5, r)
 def fel(F): return [f for f in F if max(IV[i, 0] for i in f) <= 1e-6] if OLD else F
 Fa = [f for i in ict.R['arc'] for f in [ict.F[i]] if -13.5 < IV[f, 1].mean() < 4.5 and IV[f, 2].mean() > 1.5]
 Fgu = [f for i in ict.R['iny'] for f in [ict.F[i]] if ict.jw[f].mean() < .3 and IV[f, 2].mean() > 4.75]
@@ -126,16 +126,13 @@ def lingual(p): return abs(p[0]) < np.interp(p[2], [5, 7, 9, 9.6], [1.75, 1.55, 
 Fgl = [f for i in ict.R['iny'] for f in [ict.F[i]] if ict.jw[f].mean() >= .3 and not lingual(IV[f].mean(0)) and IV[f, 2].mean() > 4.7]
 Fte = [ict.F[i] for i in ict.R['fog']]; Fzs = [ict.F[i] for i in ict.R['zsak'] if IV[ict.F[i], 2].mean() > (5.2 if OLD else .5)]
 tri = lambda F: np.array([(f[0], f[k], f[k + 1]) for f in F for k in range(1, len(f) - 1)]); Tgu, Tgl = tri(Fgu), tri(Fgl); Tfel = np.vstack([Tgu, te[ict.jw[te[:, 0]] < .5]]); Told = np.vstack([Tgu, Tgl, te])
-c = IV[te]; KOZEPFOG = te[(c[:, :, 0].min(1) > -.9) & (c[:, :, 0].max(1) <= 1e-3) & (c[:, :, 2].mean(1) > 9)]
-Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
-if OLD:                                                             # az orrlyuk belseje a metszetben zavarna: ami az oldalfal elé lógna, kimarad
-    v0 = np.array(Z['m']['pose'], float); X0 = ict.poz({}, v0[0]); m0 = anat.metszet(ict, X0, v0); anat.fal(ict, m0, v0); FX, fd = anat.fal.racs; j = np.clip(((anat.KY - X0[:9409, 1]) / fd).astype(int), 0, FX.shape[0] - 1); i = np.clip(((anat.KZ - X0[:9409, 2]) / fd).astype(int), 0, FX.shape[1] - 1)
-    um = np.asarray(m0['ureg'])[np.clip(((anat.KY - X0[:9409, 1]) * anat.KR).astype(int), 0, anat.KH - 1), np.clip(((anat.KZ - X0[:9409, 2]) * anat.KR).astype(int), 0, anat.KW - 1)] > 0
-    log = um & (X0[:9409, 0] > FX[j, i] - .12) & (X0[:9409, 0] < -.05) & (X0[:9409, 1] > -1.05) & (X0[:9409, 2] > 9.5); Fa = [f for f in Fa if not log[[q for q in f if q < 9409]].any()]
+Tzs = tri(Fzs); Tfal = np.vstack([t[IV[t][:, :, 0].max(1) <= 1e-6] for t in (Tgu, Tgl, Tzs)]); c = IV[te]; KOZEPFOG = te[(c[:, :, 0].min(1) > -.9) & (c[:, :, 0].max(1) <= 1e-3) & (c[:, :, 2].mean(1) > 9)]
+Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju, belso = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
+if OLD: Fa = [f for f in Fa if not (V0[f, 1].mean() > -1.55 - .35 * max(0, V0[f, 2].mean() - 11.3) and V0[f, 2].mean() > 9.5 and V0[f, 0].min() > -2.6)]   # az orrnak csak a metszete látszik
 OB = {}
 def egy(nev, F, anyag, sub, **kw): idx, F2 = resz(None, fel(F)); OB[nev] = (halo(nev, IV[idx], F2, anyag, sub, {'rest': V0[idx], **{k: v[idx] for k, v in kw.items()}}), idx)
 teli = lambda a: np.concatenate([a, np.zeros((len(IV) - len(a),) + a.shape[1:])])
-egy('arc', Fa, bor(), 2, ajak=teli(aj), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#a8605e', '#8f4b4c', .06), 1)
+egy('arc', Fa, bor(), 2, ajak=teli(aj), belso=teli(belso), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#a8605e', '#8f4b4c', .06), 1)
 fy = V0[:, 1]; nyak = np.where(ict.jw < .5, anat.sst(-2.7, -1.9, fy), anat.sst(-4.2, -5.0, fy)); egy('fog', Fte, foganyag(), 1, nyak=nyak)
 NYF = anat.racs_lapok(anat.NA, anat.NK); ph = np.arange(anat.NK) / anat.NK * 2 * np.pi; dors = np.tile(anat.sst(-.15, .45, np.cos(ph)), anat.NA); perem = np.tile(np.exp(-((np.cos(ph) - .05) / .33) ** 2), anat.NA)
 KW = dict(kozel=1. if not OLD else (.02 if arg.nyelv == 'vagott' else .55))
@@ -155,10 +152,10 @@ def kocka(v, w):
     m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)
     if not OLD: q = lp.copy(); q[:, 0] *= -1; lf = np.vstack([lf, lf[:, ::-1] + len(lp)]); lp = np.vstack([lp, q])
-    if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#d3918a', '#c47d76'), 1, {'rest': lp})
+    if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#d3918a', '#c47d76', .03), 1, {'rest': lp})
     else: tol(din['lagy'], lp)
     if OLD:
-        C, al, h = anat.fest(ict, X, v, m, True, KOZEPFOG); tex_tol(C, al, h); fp, ff, fc = anat.fal(ict, m, v)
+        C, al, h = anat.fest(ict, X, v, m, True, KOZEPFOG); tex_tol(C, al, h); fp, ff, fc = anat.fal(ict, m, v, X, Tfal)
         if 'fal' in din: bpy.data.objects.remove(din['fal'], do_unlink=True)
         din['fal'] = halo('fal', fp, ff, din.setdefault('falanyag', szines('fal', .5, .22)), 0, {'szin': np.c_[[np.where(fc <= .04045, fc / 12.92, ((fc + .055) / 1.055) ** 2.4)][0], np.ones(len(fc))], 'rest': fp})
 if OLD:
@@ -170,14 +167,14 @@ elif True:
 from mathutils import Vector
 def feny(hol, hova, meret, ero, szin=(1, 1, 1)):
     l = bpy.data.lights.new('f', 'AREA'); l.shape = 'DISK'; l.size = meret; l.energy = ero; l.color = szin; o = bpy.data.objects.new('f', l); KOL.objects.link(o); p = Vector(bl(np.array(hol, float))); o.location = p; o.rotation_euler = (Vector(bl(np.array(hova, float))) - p).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False
-w = bpy.data.worlds.new('v'); sc.world = w; w.use_nodes = True; b = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); b.inputs[0].default_value = (.86, .92, 1., 1.); b.inputs[1].default_value = .42 if OLD else .34
+w = bpy.data.worlds.new('v'); sc.world = w; w.use_nodes = True; b = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); b.inputs[0].default_value = (.95, .97, 1., 1.); b.inputs[1].default_value = .45
 cam = bpy.data.cameras.new('k'); co = bpy.data.objects.new('k', cam); KOL.objects.link(co); sc.camera = co; cam.clip_end = 500
 def kamera(cel, yaw, pitch, tav, mag):
     cel = np.array(cel, float); y, p = math.radians(yaw), math.radians(pitch); d = np.array([math.sin(y) * math.cos(p), math.sin(p), math.cos(y) * math.cos(p)]); e = Vector(bl(cel + d * tav)); co.location = e; co.rotation_euler = (Vector(bl(cel)) - e).to_track_quat('-Z', 'Y').to_euler(); cam.angle = 2 * math.atan(mag / 2 / tav)
 if OLD:
     kamera((0, -4.55, 7.75), 90 - 11, 4, 70, 11.6); feny((26, 16, 20), (0, -4, 8), 14, 5200, (1, .97, .93)); feny((30, -10, -6), (0, -4, 7), 18, 1500, (.9, .95, 1)); feny((6, 12, 30), (0, -3, 10), 10, 1700, (1, .98, .95))
 else:
-    kamera((0, -3.45, 9.5), 0, 5, 70, 8.9); feny((-16, 15, 34), (0, -3, 10), 15, 4300, (1, .97, .93)); feny((20, 2, 30), (0, -3, 10), 18, 1500, (.92, .96, 1)); feny((0, -14, 30), (0, -4, 10), 12, 700, (1, .96, .94)); feny((0, -1, 48), (0, -3.5, 9), 6, 900)
+    kamera((0, -3.45, 9.5), 0, 5, 70, 8.9); feny((-16, 15, 34), (0, -3, 10), 15, 4300, (1, .97, .93)); feny((20, 2, 30), (0, -3, 10), 18, 1500, (.92, .96, 1)); feny((0, -14, 30), (0, -4, 10), 12, 700, (1, .96, .94)); feny((0, -1.5, 46), (0, -3.6, 9), 7, 1900)
 if arg.hatter: r.film_transparent = False; b.inputs[0].default_value = lin(arg.hatter)
 
 os.makedirs(arg.ki, exist_ok=True); print('elokeszites %.1f s' % (time.time() - t0), 'bpy', bpy.app.version_string, 'mag', os.cpu_count(), flush=True)
