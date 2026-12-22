@@ -23,8 +23,10 @@ mel = lambda w: np.log(librosa.feature.melspectrogram(y=w, sr=SR, n_mels=80) + 1
 
 rows = []
 if sys.argv[3] == '--wav':
-    for i, t in enumerate(texts):
-        w, sr = sf.read(Path(sys.argv[4]) / f'{i}.wav', dtype='float32'); rows.append(dict(t=t, w=w, sr=sr))
+    parts = {}   # az app próbaváltozata mondatonként menti a hangot: elo-<kérés>-<mondat>.f32
+    for f in Path(sys.argv[4]).glob('elo-*.f32'): _, k, n = f.stem.split('-'); parts.setdefault(int(k), {})[int(n)] = np.fromfile(f, '<f4')
+    for i, (t, k) in enumerate(zip(texts, sorted(parts))): w = np.concatenate([parts[k][n] for n in sorted(parts[k])]); sf.write(out / f'{i}.wav', w, SR); rows.append(dict(t=t, w=w, sr=SR))
+    assert len(rows) == len(texts)
 else:
     m, steps = Modell(sys.argv[3]), int(sys.argv[4]); ref = Modell(sys.argv[5]) if len(sys.argv) > 5 else None; m('Bemelegítés.', 2, 0)
     for i, t in enumerate(texts):

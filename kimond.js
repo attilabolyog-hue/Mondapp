@@ -32,7 +32,8 @@ const ROV = {pl: 'például', stb: 'satöbbi', kb: 'körülbelül', dr: 'doktor'
 const BETU = {A: 'á', Á: 'á', B: 'bé', C: 'cé', D: 'dé', E: 'é', É: 'é', F: 'ef', G: 'gé', H: 'há', I: 'i', J: 'jé', K: 'ká', L: 'el', M: 'em', N: 'en', O: 'ó', P: 'pé', Q: 'kú', R: 'er', S: 'es', T: 'té', U: 'ú', V: 'vé', W: 'duplavé', X: 'iksz', Y: 'ipszilon', Z: 'zé'};
 const elott = /^ (?!(?:és|vagy|meg|plusz|mínusz|egyenlő|is|volt|van|lesz|a|az)(?!\p{L}))\p{Ll}/u;   // jelzőként áll: két alma, de: kettő meg kettő
 const TORT = {'1/2': 'fél', '1/3': 'egyharmad', '2/3': 'kétharmad', '1/4': 'negyed', '3/4': 'háromnegyed', '½': 'fél', '¼': 'negyed', '¾': 'háromnegyed'};
-const tizedes = (a, b) => `${szam(+a)} egész ${szam(+b)} ${['', 'tized', 'század', 'ezred'][b.length] || 'milliomod'}`;
+const tizedes = (a, b) => `${jelzo(szam(+a))} egész ${szam(+b)} ${['', 'tized', 'század', 'ezred'][b.length] || 'milliomod'}`;
+const felesen = s => { const m = s.match(/^(\d+)[.,]5$/); return !m ? '' : m[1] === '0' ? 'fél' : m[1] === '1' ? 'másfél' : jelzo(szam(+m[1])) + ' és fél'; };   // 1,5 kg: másfél kiló, ahogy mondani szokás
 const romai = s => [...s].reduce((o, c, i, a) => { const v = {I: 1, V: 5, X: 10, L: 50, C: 100}, x = v[c]; return o + (x < (v[a[i + 1]] || 0) ? -x : x); }, 0);
 const ora = (o, p, r) => +p ? `${jelzo(szam(+o))} óra ${jelzo(szam(+p))} ${rag('perc', r)}` : `${jelzo(szam(+o))} ${rag('óra', r)}`;
 const szor = n => { const s = szam(n); return s === 'három' ? 'háromszor' : (s === 'kettő' ? 'két' : s) + (/(egy|két|kettő|négy|hét|kilenc|tíz|ezer|ven)$/.test(s) ? 'szer' : /öt$/.test(s) ? 'ször' : 'szor'); };
@@ -65,10 +66,10 @@ export function kimond(t) {
   const SZ = '\\d+(?:[.,]\\d+)?', R = `(?:-(${KIS}{1,6}))?`, olvas = s => { const m = s.match(/^(\d+)[.,](\d+)$/); return m ? tizedes(m[1], m[2]) : /^0\d/.test(s) ? kiir(s) : szam(+s); };
   c(new RegExp(`(?<![\\d,.])(\\d+) ?[-–] ?(?=\\d+(?![\\d]| egyenlő))`, 'g'), (_, a) => `${jelzo(szam(+a))}-`);   // 2-3 alma: két-három alma
   c(new RegExp(`([€$]) ?(${SZ})`, 'g'), '$2 $1');
-  c(new RegExp(`(${SZ}) ?(${EGY})${VEG}${R}`, 'gu'), (_, n, e, r) => `${jelzo(olvas(n))} ${rag(EGYS[e], r)}`);
+  c(new RegExp(`(${SZ}) ?(${EGY})${VEG}${R}`, 'gu'), (_, n, e, r) => `${felesen(n) || jelzo(olvas(n))} ${rag(EGYS[e], r)}`);
   c(/(?<!\p{L})([IVXLC]{1,7})\.(?= \S)/gu, (m, r, i, s) => r.length > 1 || r === 'I' || /^ [a-záéíóöőúüű]/.test(s.slice(i + m.length)) ? sorszam(romai(r)) : m);
   c(new RegExp(`(?<![\\d,.])(\\d+)\\.(?= ${KIS})`, 'g'), (_, n) => sorszam(+n));
-  c(new RegExp(`(${SZ})(?:-(${KIS}{1,6}))?`, 'g'), (m, n, r, i, s) => r ? /^[áé]n$|^j[ée]/.test(r) && +n < 32 ? napRag(+n, r) : rag(olvas(n), r) : elott.test(s.slice(i + m.length)) ? jelzo(olvas(n)) : olvas(n));
+  c(new RegExp(`(${SZ})(?:-(${KIS}{1,6}))?`, 'g'), (m, n, r, i, s) => r ? /^[áé]n$|^j[ée]/.test(r) && +n < 32 ? napRag(+n, r) : rag(olvas(n), r) : elott.test(s.slice(i + m.length)) ? felesen(n) || jelzo(olvas(n)) : olvas(n));
   // ---- betűszavak ----
   c(new RegExp(`(?<!\\p{L})(${NAGY}{2,5})(?!\\p{L})`, 'gu'), m => /[AÁEÉIÍOÓÖŐUÚÜŰ]/.test(m) && !/^(OTP|EU|USA|AI|OEP|ENSZ)$/.test(m) || m.length < 2 ? m : m === 'ENSZ' ? 'ensz' : [...m].map(x => BETU[x] || x).join(''));
   c(/ ?\/ ?/g, ' per '); c(/§/g, 'paragrafus'); c(/ ([,.!?;:])/g, '$1'); c(/,(?=[.,!?])/g, ''); c(/ {2,}/g, ' ');

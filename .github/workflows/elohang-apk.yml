@@ -1,0 +1,71 @@
+# Az élő hang próbája az igazi appban: elkészíti a kicsi modellt, felépíti az APK-t, emulátoron net nélkül beszélteti, és visszahallgatja, amit mondott. Csak a proba-hangelo ágon fut.
+name: Élő hang az appban
+on:
+  push: {branches: [proba-hangelo], paths-ignore: ['tools/hang/elo/meres.py', '.github/workflows/elohang.yml']}
+permissions: {contents: write}
+concurrency: {group: elohang-apk, cancel-in-progress: true}
+env: {CIMKE: beszelo-f3-1}
+jobs:
+  modell:   # egyszer készül el; utána a kiadás melléklete az állandó forrás
+    runs-on: ubuntu-24.04
+    env: {GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - id: van
+        run: gh release view $CIMKE >/dev/null 2>&1 && echo kesz=1 >> $GITHUB_OUTPUT || true
+      - uses: actions/setup-python@v6
+        if: ${{ !steps.van.outputs.kesz }}
+        with: {python-version: '3.12'}
+      - if: ${{ !steps.van.outputs.kesz }}
+        run: |
+          pip install -q onnx onnxruntime==1.32.0 onnx-ir numpy; H=https://huggingface.co/Supertone/supertonic-3/resolve/main
+          for f in onnx/{duration_predictor,text_encoder,vector_estimator,vocoder}.onnx onnx/unicode_indexer.json voice_styles/F3.json; do mkdir -p m/$(dirname $f); curl -sfL -o m/$f $H/$f; done
+          (cd m && sha256sum -c ../tools/hang/elo/eredeti.sha256)
+          python tools/hang/elo/kicsinyit.py m beszelo $(cat tools/hang/elo/bitek.txt)
+          curl -sfL -o beszelo/LICENSE.txt $H/LICENSE; cp tools/hang/elo/{OLVASS-EL.txt,kicsinyit.py} beszelo/
+          tar --sort=name --mtime=2026-01-01 --owner=0 --group=0 -cf beszelo.tar beszelo; sha256sum beszelo.tar; ls -la beszelo
+          gh release create $CIMKE beszelo.tar --target $GITHUB_SHA --prerelease --latest=false --title "Beszélő modell (F3)" --notes-file tools/hang/elo/OLVASS-EL.txt
+  epites:
+    needs: modell
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: 21}
+      - uses: gradle/actions/setup-gradle@v6
+        with: {gradle-version: 9.9.4}
+      - run: for t in *.test.mjs; do node "$t"; done
+      - run: bash tools/csomag.sh
+      - working-directory: android
+        run: for i in 1 2 3; do gradle --no-daemon :app:assembleRelease :app:assembleDebug && exit 0; sleep $((i * 40)); done; exit 1
+      - run: mkdir out && cp android/app/build/outputs/apk/release/app-release.apk out/Monddapp.apk && cp android/app/build/outputs/apk/debug/app-debug.apk out/debug.apk && ls -la out && unzip -lv out/Monddapp.apk | grep -E "\.so|beszelo/"
+      - uses: actions/upload-artifact@v7
+        with: {name: elo-apk, path: out}
+  emulator:
+    needs: epites
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: {name: elo-apk, path: out}
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@v2
+        with: {api-level: 34, target: google_apis, arch: x86_64, profile: pixel_4a, cores: 4, ram-size: 4096M, script: bash tools/elo-teszt.sh}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: elo-hang, path: teszt}
+  visszahallgatas:
+    needs: emulator
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v7
+        with: {name: elo-hang, path: teszt}
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper librosa soundfile numpy
+          python tools/hang/elo/meres.py teszt/szovegek.json out --wav teszt/wav; node tools/hang/elo/osszegez.mjs "az appban, emulátoron" out/eredmeny.json .08
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: elo-visszahallgatas, path: out}

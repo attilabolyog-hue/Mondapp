@@ -4,3 +4,4 @@ android/.gradle/
 *.p12
 _*.html
 __pycache__/
+beszelo.tar
