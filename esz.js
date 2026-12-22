@@ -18,10 +18,10 @@ A válasz után új sorban, > jellel kezdve írj két vagy három rövid válasz
 > Igen, kérek | Nem kérek | Inkább teát`;
 
 const HOSSZ = 12;                             // ennyi korábbi üzenetet kap meg a modell
-// mult: [{role, content}], hallott: a felismerő lehetőségei, rola: amit a család írt be, most: Date
-export function uzenetek({mult = [], hallott, rola = '', most = new Date()}) {
+// mult: [{role, content}], hallott: a felismerő lehetőségei, rola: amit a család írt be, mikor: „Ma kedd van…”
+export function uzenetek({mult = [], hallott, rola = '', mikor = ''}) {
   const [a, ...tobbi] = [...new Set(hallott.map(x => x.trim()).filter(Boolean))].slice(0, 3);
-  return [{role: 'system', content: `${UTASITAS}\n\n${dateText(most)} ${timeText(most)}${rola.trim() ? `\nAmit róla tudni kell: ${rola.trim().slice(0, 800)}` : ''}`}, ...mult.slice(-HOSSZ), {role: 'user', content: tobbi.length ? `${a}\n(A telefon így is hallhatta: ${tobbi.join(' / ')})` : a}];
+  return [{role: 'system', content: `${UTASITAS}${mikor ? `\n\n${mikor}` : ''}${rola.trim() ? `\nAmit róla tudni kell: ${rola.trim().slice(0, 800)}` : ''}`}, ...mult.slice(-HOSSZ), {role: 'user', content: tobbi.length ? `${a}\n(A telefon így is hallhatta: ${tobbi.join(' / ')})` : a}];
 }
 
 const sima = s => s.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/[*_#`~]+/g, '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/^\s*[-•]\s+/gm, '').replace(/[ \t]+/g, ' ');
@@ -37,15 +37,15 @@ export function bont(nyers, vege = true) {
 }
 
 export class Beszelgetes {
-  // hivo(üzenetek, {onText(eddigi szöveg), signal}) → teljes szöveg
+  // hivo({mult, hallott, rola, mikor}, {onText(eddigi szöveg), signal}) → teljes szöveg
   constructor(hivo, {rola = () => ''} = {}) { this.hivo = hivo; this.rola = rola; this.mult = []; this.stop = null; }
   megszakit() { this.stop?.abort(); this.stop = null; }
   // Kérdez, és onMondat-tal egyesével adja a kész mondatokat. Visszaad: {mondatok, valaszok}; hibánál dob, és a kérdés nem kerül az emlékezetbe.
-  async kerdez(hallott, onMondat = () => { }, {hatar = 25000, most} = {}) {
+  async kerdez(hallott, onMondat = () => { }, {hatar = 25000, most = new Date()} = {}) {
     this.megszakit(); const c = this.stop = new AbortController(); let n = 0, ora = setTimeout(() => c.abort(), hatar);
     const ad = r => { while (n < r.mondatok.length) onMondat(r.mondatok[n++]); };
     try {
-      const t = await this.hivo(uzenetek({mult: this.mult, hallott, rola: this.rola(), most}), {signal: c.signal, onText: s => { if (c.signal.aborted) return; clearTimeout(ora); ora = setTimeout(() => c.abort(), hatar); ad(bont(s, false)); }});
+      const t = await this.hivo({mult: this.mult, hallott, rola: this.rola(), mikor: `${dateText(most)} ${timeText(most)}`}, {signal: c.signal, onText: s => { if (c.signal.aborted) return; clearTimeout(ora); ora = setTimeout(() => c.abort(), hatar); ad(bont(s, false)); }});
       if (c.signal.aborted) throw new DOMException('megszakítva', 'AbortError');
       const r = bont(t); if (!r.mondatok.length) throw new Error('üres válasz'); ad(r);
       this.mult.push({role: 'user', content: hallott[0]}, {role: 'assistant', content: r.mondatok.join(' ') + (r.valaszok.length ? '\n> ' + r.valaszok.join(' | ') : '')}); this.mult = this.mult.slice(-HOSSZ);
