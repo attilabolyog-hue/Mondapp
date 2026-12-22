@@ -11,7 +11,7 @@ let sz = 0;
 export class Szajgomb {
   constructor(tap) {
     const id = 'g' + sz++; this.poz = 'var'; this.v = 0;
-    this.el = h(`<div class="alj"><svg viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true"><path class="ajak"/><path class="nyilas"/><clipPath id="${id}"><path/></clipPath><g clip-path="url(#${id})"><path class="fog"/><ellipse class="nyelv" cx="180" cy="190" rx="112" ry="84"/><g class="ivek"><path d="M112 102a74 74 0 0 0 0 68M248 102a74 74 0 0 1 0 68"/><path d="M90 88a104 104 0 0 0-8 62M270 88a104 104 0 0 1 8 62"/></g></g></svg><button class="mik" aria-label="Mikrofon"><svg class="ik"><use href="#mic"/><path class="athuz" d="M8 8l34 34"/></svg></button></div>`);
+    this.el = h(`<div class="alj"><svg viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true"><path class="ajak"/><path class="nyilas"/><clipPath id="${id}"><path/></clipPath><g clip-path="url(#${id})"><path class="fog"/><ellipse class="nyelv" cx="180" cy="190" rx="112" ry="84"/><g class="ivek"><path d="M112 102a74 74 0 0 0 0 68M248 102a74 74 0 0 1 0 68"/><path d="M90 88a104 104 0 0 0-8 62M270 88a104 104 0 0 1 8 62"/></g></g></svg><button class="mik" aria-label="Mikrofon"><svg class="ik"><use href="#mic"/></svg></button></div>`);
     const p = $$(this.el, 'svg > path'); this.p = [p[0], p[1], $(this.el, 'clipPath path'), $(this.el, '.fog')]; this.iv = $$(this.el, '.ivek path');
     this.q = POZ.var.slice(); let kell = false;
     const rajz = () => { if (!kell) { kell = true; queueMicrotask(() => { kell = false; this.rajzol(); }); } };
@@ -23,10 +23,10 @@ export class Szajgomb {
     this.p[0].setAttribute('d', szajGorbe(180, cy, 168, u + 18, L + 18, .09, .35)); this.p[1].setAttribute('d', be); this.p[2].setAttribute('d', be);
     this.p[3].setAttribute('d', fog > 1 ? `M28 ${cy - u - 4}H332V${cy - u + fog * .55}Q180 ${cy - u + fog * 1.5} 28 ${cy - u + fog * .55}z` : '');
   }
-  // var, hallgat, jo, nincs, szol (az app beszél)
+  // var, hallgat, jo, nincs, szol (az app beszél), gondol (a segítő a választ keresi)
   allapot(a) {
     if (this.zar) { this.ker = a; return; } if (this.a === a) return; this.a = a; const m = $(this.el, '.mik'), poz = POZ[a] || POZ.var;
-    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); m.classList.toggle('szol', a === 'szol'); m.classList.toggle('hall', a === 'hallgat'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
+    m.classList.toggle('jo', a === 'jo'); m.classList.toggle('nincs', a === 'nincs'); m.classList.toggle('szol', a === 'szol' || a === 'gondol'); m.classList.toggle('gondol', a === 'gondol'); m.classList.toggle('hall', a === 'hallgat'); $(m, 'use').setAttribute('href', a === 'jo' ? '#pipa' : a === 'szol' ? '#hang' : a === 'gondol' ? '#gondolkodik' : a === 'nincs' ? '#mic-ki' : '#mic'); m.setAttribute('aria-pressed', a === 'hallgat');
     const lassu = POZ.var === poz; if (a !== 'hallgat') this.ero(0);
     this.r.forEach((r, i) => r.to(poz[i], lassu ? {response: .38, damping: 1} : {response: .32, damping: .78}));
   }
@@ -45,7 +45,7 @@ const mondatMeret = n => (n < 18 ? 46 : n < 32 ? 38 : n < 48 ? 32 : 27) * (inner
 // Egy elem kimondatása a host elemben. on.kesz(eredmény) a végén; vissza: {skip, stop, pause, resume}.
 export function mondo(host, item, {first = false, kesz, harmadik = () => { }, dicser = null} = {}) {
   const hang = item.track === 'hang', cel = item.say || item.t, mondat = item.t.includes(' ') || !!item.elo, van = felvett.has(item.id);
-  const masik = mondat ? `<button class="pir igy" data-a="lassan">${ik('teknos')}Lassan</button>` : `<button class="pir igy" data-a="igy">${ik('szajik')}Így mondd</button>`;
+  const masik = mondat ? `<button class="pir igy" data-a="lassan">${ik('teknos')}Lassan</button>` : `<button class="pir igy" data-a="igy">${ik('igy')}Így mondd</button>`;
   const nagy = !hang && !mondat && !kep(item) && !van, el = h(`<div class="mondo">
     <div class="szo${mondat ? ' mondat' : ''}"></div>${mondat || nagy ? '' : szajsor(hang ? cel : item.t)}
     <button class="kepe rug" data-a="hallgasd" aria-label="Hallgasd meg">${van ? '<video muted playsinline></video>' : hang ? kep({e: item.e, t: item.cap}) : nagy ? `<div class="tagok">${syllables(item.t).map(x => `<span>${szajSvg(hangjai(x).find(isVowel) || hangjai(x)[0], 84)}${esc(x)}</span>`).join('')}</div>` : kep(item)}</button>
@@ -78,7 +78,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   const on = (e, d) => {
     if (e === 'mik') { if (vege) return; mod = d; gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'tiltva' ? 'nincs' : szol || d === 'visszajatszas' || d === 'var' ? 'szol' : 'var'); if (d === 'tiltva') kikapcsolt(); if (!(hiba && (d === 'var' || d === 'figyel' && ki))) ir(d === 'var' && !szol ? 'Várj egy kicsit!' : UZ[d] || ''); if (['beszel', 'felvesz', 'ki'].includes(d)) { hiba = ''; } if (d === 'nincs' || d === 'net') gomb.allapot('var'); }
     else if (e === 'minta') {
-      szol = !!d; if (vege) return; if (d) { gomb.allapot('szol'); if (!hiba) ir('Figyelj!'); } rajzSzo(d && (d.slow || d.syl >= 0) && d.syl >= 0 ? d.syl : undefined); sor(d?.slow, d ? d.syl : null);
+      szol = !!d; $(seg, '[data-a=hallgasd]')?.classList.toggle('szol', szol); if (vege) return; if (d) { gomb.allapot('szol'); if (!hiba) ir('Figyelj!'); } rajzSzo(d && (d.slow || d.syl >= 0) && d.syl >= 0 ? d.syl : undefined); sor(d?.slow, d ? d.syl : null);
       if (d && m3 && d.syl <= 0) window.Szaj3D.playWord(item.t, {el: $(el, '.har'), slow: true});
       if (!d && m3) setTimeout(le3d, 900);
     }

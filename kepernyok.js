@@ -60,7 +60,7 @@ kepernyok.hang = ({kulcs, szo}) => {
   <button class="cta" data-a="mondd">${ik('mic')}Most te mondd</button></div></div>`);
   const ter = $(el, '.ter'), k = () => lista[i], kerdo = () => S3.steps(k()), hangja = () => sample(BETUI.includes(k()) ? k() : soundOf(k()));
   const jel = n => { lep = Math.max(0, n); $$(el, '.szamok button').forEach((b, j) => b.classList.toggle('be', j === lep)); $(el, '.lepes').textContent = kerdo()[lep] || ''; };
-  const nez = () => { $(el, '[data-a=nezet]').innerHTML = `${ik('szajik')}${{oldal: 'Szemből', szemben: 'Felülről', fel: 'Oldalról'}[nezet]}`; };
+  const nez = () => { $(el, '[data-a=nezet]').innerHTML = `${ik({oldal: 'szajik', szemben: 'felul', fel: 'igy'}[nezet])}${{oldal: 'Szemből', szemben: 'Felülről', fel: 'Oldalról'}[nezet]}`; };
   const fej = () => {
     const a = $(el, '[data-a=elozo]'), b = $(el, '[data-a=kovetkezo]'); a.style.visibility = i ? '' : 'hidden'; b.style.visibility = i < lista.length - 1 ? '' : 'hidden';
     a.innerHTML = ik('balra') + (lista[i - 1] || ''); b.innerHTML = (lista[i + 1] || '') + ik('jobbra'); const n = $(el, '[data-a=szol]'); n.innerHTML = `${szajSvg(k(), 60)}<span${k().length < 2 ? ' class="par"' : ''}>${k().length < 2 ? cap(k()) + ' ' : ''}${k()}</span>`; n.setAttribute('aria-label', `${k()} hang meghallgatása`);
@@ -125,7 +125,7 @@ kepernyok.jatek = () => {
 };
 
 // ---------- gyakorlás: sorban az elemek; ami nem ment, még egyszer visszajön; fáradásnál szünetet ajánl ----------
-export const keret = (szin, kihagy = true) => h(`<div class="kep-er gyak"><div class="sor"><button class="pir" data-a="vege">${ik('x')}Vége</button>${kihagy ? `<button class="pir csendes j" data-a="kihagy">Kihagyom${ik('jobbra')}</button>` : ''}</div><div class="halad"></div><div class="rug" style="display:flex;flex-direction:column;min-height:0"></div></div>`);
+export const keret = (szin, kihagy = true) => h(`<div class="kep-er gyak"><div class="sor"><button class="pir" data-a="vege">${ik('x')}Vége</button>${kihagy ? `<button class="pir csendes j" data-a="kihagy">Kihagyom${ik('kihagy')}</button>` : ''}</div><div class="halad"></div><div class="rug" style="display:flex;flex-direction:column;min-height:0"></div></div>`);
 let dn = 0;
 // Dicséret: hol szól, hol csak a pipa jelzi, hogy ne legyen szajkó. Nehéz siker után mindig.
 export function dicser(item) {
@@ -197,16 +197,18 @@ kepernyok.napjaim = () => {
 // ---------- Család ----------
 export const tema = () => { const t = opt('tema', 'auto'); document.body.classList.toggle('sotet', t === 'sotet' || t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); window.Nativ?.sotet?.(document.body.classList.contains('sotet')); };
 kepernyok.csalad = () => {
-  const BE = [['cel', 'Feladatok naponta', [[5, '5'], [10, '10'], [15, '15']], 10], ['tempo', 'A beszéd sebessége', [[.8, 'Lassú'], [1, 'Rendes']], 1], ['tema', 'Világos vagy sötét', [['auto', 'Telefon szerint'], ['vilagos', 'Világos'], ['sotet', 'Sötét']], 'auto'],
+  const BE = [['ai', 'Szabad beszélgetés', [[true, 'Be'], [false, 'Ki']], true, 'Mesterséges intelligencia felel, bármiről lehet kérdezni. Internet kell hozzá, és tévedhet. Kikapcsolva a kész párbeszédek maradnak.'], ['cel', 'Feladatok naponta', [[5, '5'], [10, '10'], [15, '15']], 10], ['tempo', 'A beszéd sebessége', [[.8, 'Lassú'], [1, 'Rendes']], 1], ['tema', 'Világos vagy sötét', [['auto', 'Telefon szerint'], ['vilagos', 'Világos'], ['sotet', 'Sötét']], 'auto'],
     ['elnezo', 'Elnézőbb felismerés', [[false, 'Ki'], [true, 'Be']], false, 'Ha a telefon gyakran nem fogadja el a jól kimondott szót: két próba után a majdnem jót is elfogadja.']];
   const el = h(`<div class="kep-er"><div class="sor"><button class="pir b" data-a="vissza">${ik('balra')}Ma</button></div><h1>Család</h1><div class="gorget rug"></div></div>`), hely = $(el, '.gorget');
   const rajz = () => {
     hely.innerHTML = `<button class="beal" data-a="felvesz">Családi hangok és videók<p>Mondjátok fel ti a szavakat: utána a ti hangotok szól a gép helyett. ${felvett.size ? `Eddig ${felvett.size} felvétel van.` : 'Még nincs felvétel.'}</p></button>
+    <label class="beal">Miről szeret beszélgetni?<p>A segítő ezt figyelembe veszi. Például: „Két unokája van, Anna és Bence. Szeret főzni és kertészkedni.” Címet, telefonszámot, betegséget ne írjatok ide!</p><textarea data-k="rola" rows="3" maxlength="800">${esc(opt('rola', ''))}</textarea></label>
     ${BE.map(([k, c, v, d, m]) => `<div class="beal">${c}${m ? `<p>${m}</p>` : ''}<div class="val">${v.map(([x, n], i) => `<button class="pir${opt(k, d) === x ? ' be' : ''}" data-a="val" data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div></div>`).join('')}
     <div class="beal">Mikrofon<p>Ha az app nem hall semmit, a mikrofon engedélye hiányzik. A beszéd felismeréséhez internet kell; nélküle felveszi és visszajátssza a hangot.</p>${window.Nativ?.beallitasok ? '<div class="val"><button class="pir" data-a="mikrofon">Engedélyek megnyitása</button></div>' : ''}</div>
-    <div class="beal">Jó tudni<p>A Monddapp gyakorolni segít, nem helyettesíti az orvost és a logopédust. Hirtelen rosszullétnél, zsibbadásnál, romló beszédnél azonnal hívjátok a 112-t!</p><p>A haladás csak ezen a telefonon van meg. A kimondott szót a telefon beszédfelismerője dolgozza fel (általában a Google-é), más adat nem megy sehová.</p><p>A beépített hang géppel készült (Supertonic 3).</p></div>
+    <div class="beal">Jó tudni<p>A Monddapp gyakorolni segít, nem helyettesíti az orvost és a logopédust. Hirtelen rosszullétnél, zsibbadásnál, romló beszédnél azonnal hívjátok a 112-t!</p><p>A haladás csak ezen a telefonon van meg. A kimondott szót a telefon beszédfelismerője dolgozza fel (általában a Google-é).</p><p>Szabad beszélgetésnél a leírt szöveg és az, amit fent beírtok róla, a Cloudflare szolgáltatásához megy, ott felel rá a mesterséges intelligencia. Hangfelvétel nem megy el, a Monddapp nem tárolja a beszélgetést, a Cloudflare pedig a szabályzata szerint nem tanít vele.</p><p>A beépített hang géppel készült (Supertonic 3).</p></div>
     <div class="beal">Források<p>Képek: Microsoft Fluent Emoji (MIT). Piktogramok: Sergio Palao, ARASAAC (arasaac.org), Aragónia kormánya, CC BY-NC-SA. Betűk: Atkinson Hyperlegible Next, Schibsted Grotesk (OFL). 3D: three.js (MIT). A minta és az élő hang géppel készült: Supertonic 3, Supertone Inc., kicsinyített változat (<a href="https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE">OpenRAIL-M</a>; a licenc tiltja többek közt a megtévesztő használatot és az orvosi tanácsadást). Futtató: ONNX Runtime (MIT).</p><p>${window.Nativ?.verzio ? 'Változat: ' + esc(window.Nativ.verzio()) : 'Webes változat'}</p></div>`;
   };
+  el.addEventListener('input', e => { if (e.target.dataset.k === 'rola') setOpt('rola', e.target.value); });
   rajz(); gombok(el, {vissza: () => vissza(), felvesz: () => nyit('felvesz'), mikrofon: () => window.Nativ.beallitasok(), val: b => { const e = BE.find(x => x[0] === b.dataset.k); setOpt(e[0], e[2][+b.dataset.i][0]); H.buzz('erint'); H.setTempo(opt('tempo', 1)); tema(); const y = hely.scrollTop; rajz(); hely.scrollTop = y; }});
   return {el, szin: 'ma', folytat() { rajz(); }};
 };

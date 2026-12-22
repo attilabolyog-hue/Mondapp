@@ -1,6 +1,7 @@
 // A 16 játék: a tábla megoldása után a szót vagy mondatot ki is kell mondani. Rossz választás csak elhalványul, büntetés nincs.
 import {h, $, $$, ik, esc, gombok, kep, kepFajl, szajSvg, H, S, jegyez, kepernyok, vissza, csere, mix, egyet, var_, keres, szoElem, SEG, SZOLAS, opt} from './mag.js';
 import {mondo, Szajgomb, szajsor} from './mondo.js';
+import {RAJZ} from './jatekrajz.js';
 import {keret, dicser} from './kepernyok.js';
 import {choose} from './motor.js';
 import {Proba} from './gyakorlas.js';
@@ -18,32 +19,8 @@ export const JATEKOK = [
 ];
 
 // ---------- a játék képe maga a tábla ----------
-const g = (x, y, b, s = 1, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
-const im = (e, x, y, w, r = 0) => { const f = kepFajl({e, t: ''}); return f ? `<image href="img/${f}.webp" x="${x}" y="${y}" width="${w}" height="${w}"${r ? ` transform="rotate(${r} ${x + w / 2} ${y + w / 2})"` : ''}/>` : ''; };
-const tx = (x, y, s, t, c = 'var(--tinta)') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${c}">${t}</text>`;
-const lap = (x, y, b, o = {}) => g(x, y, `<rect width="${o.w || 50}" height="50" rx="12" fill="${o.u ? 'none' : '#fff'}" ${o.u ? 'stroke="var(--iras)" stroke-width="3" stroke-dasharray="7 6"' : ''}/>${tx((o.w || 50) / 2, o.s ? 33 : 37, o.s || 36, b)}`, 1, o.r);
-const kart = (x, y, e, r) => g(x, y, `<rect width="66" height="72" rx="16" fill="${e ? '#fff' : 'var(--tinta)'}"/>${e ? im(e, 9, 12, 48) : g(10, 17, szajSvg('á', 46).replace(/<\/?svg[^>]*>/g, ''))}`, 1, r);
-const kocka = (o, s, b) => g(8 + o * 42, 24 + s * 42, `<rect width="40" height="40" rx="8" fill="${b ? '#fff' : 'none'}" ${b ? '' : 'stroke="var(--iras)" stroke-width="3" stroke-dasharray="6 5"'}/>${tx(20, 30, 29, b)}`);
 const szirom = (n, w = 1) => Array.from({length: n}, (_, i) => `<path d="M0 -14C-22 -26 -22 -62 0 -66C22 -62 22 -26 0 -14z" fill="oklch(72% .17 ${350 + i * 6})" transform="rotate(${i * 360 / n}) scale(${w})"/>`).join('');
-const TABLA = {
-  beturako: () => g(16, 6, lap(0, 26, 't') + lap(57, 26, 'e') + lap(114, 26, '', {u: 1}) + lap(98, 102, 'j', {r: -8}) + lap(16, 96, 'l', {r: 8}), .92),
-  memoria: () => kart(18, 18, '🍎', -4) + kart(98, 14, 0, 4) + kart(20, 100, 0, 3) + kart(98, 102, '🍎', -3),
-  kereszt: () => g(9, 0, [...'kávé'].map((b, i) => kocka(i, 0, b)).join('') + kocka(2, 1, 'í') + kocka(2, 2, ''), .92),
-  kakukk: () => im('🍎', 16, 14, 66) + im('🍐', 98, 14, 66) + im('🍊', 16, 94, 66) + im('🔑', 100, 94, 64, 12),
-  fejezd: () => [1, 2, 3].map((n, i) => lap(12 + i * 53, 24, n)).join('') + lap(65, 94, '?', {u: 1}),
-  ellentet: () => im('🐘', 6, 14, 118) + im('🐭', 118, 104, 50),
-  igaz: () => g(12, 30, `<circle cx="38" cy="38" r="38" fill="var(--jo)"/><path d="m22 39 12 12 22-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`) + g(92, 80, `<circle cx="38" cy="38" r="38" fill="#fff"/><path d="m25 25 26 26M51 25 25 51" fill="none" stroke="var(--tinta)" stroke-width="8" stroke-linecap="round"/>`),
-  talalos: () => im('💡', 24, 10, 92, -8) + tx(136, 142, 104, '?', 'var(--iras)'),
-  virag: () => `<path d="M90 90V172" stroke="oklch(55% .13 150)" stroke-width="8" stroke-linecap="round"/><g transform="translate(90 78)">${szirom(6)}<circle r="17" fill="oklch(86% .16 90)"/></g>`,
-  hianyzo: () => im('🐶', 52, 4, 80) + lap(9, 98, 'k') + lap(65, 98, '', {u: 1}) + lap(121, 98, 't'),
-  sorrend: () => [['🥚', 10, 14], ['🐣', 62, 58], ['🐓', 108, 98]].map(([e, x, y], i) => im(e, x, y, 62) + `<circle cx="${x + 6}" cy="${y + 8}" r="15" fill="#fff"/>${tx(x + 6, y + 15, 20, i + 1)}`).join(''),
-  hallod: () => im('👂', 44, 0, 88) + lap(10, 104, 'kép', {w: 74, s: 27, r: -4}) + lap(98, 104, 'tép', {w: 74, s: 27, r: 4}),
-  mondatrako: () => lap(12, 18, 'Kérek', {w: 100, s: 27, r: -3}) + lap(60, 72, 'egy', {w: 76, s: 27, r: 3}) + lap(26, 124, 'teát.', {w: 92, s: 27, r: -2}),
-  kerdes: () => g(14, 10, `<path d="M0 22a22 22 0 0 1 22-22h70a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22H40L18 98V78A22 22 0 0 1 0 56z" fill="#fff"/>${tx(57, 62, 62, '?')}`) + g(78, 104, `<path d="M0 18A18 18 0 0 1 18 0h54a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18v14L56 56H18A18 18 0 0 1 0 38z" fill="var(--tinta)"/><path d="M22 28h.1M45 28h.1M68 28h.1" stroke="#fff" stroke-width="11" stroke-linecap="round"/>`),
-  ritmus: () => im('🥁', 40, 6, 100) + [0, 1, 2].map(i => `<circle cx="${48 + i * 42}" cy="142" r="${i ? 13 : 20}" fill="var(--iras)"/>`).join(''),
-  szolas: () => im('🌅', 14, 8, 84) + im('🪙', 92, 76, 74),
-};
-export const jatekKep = j => `<svg viewBox="0 0 180 176" aria-hidden="true">${(TABLA[j.kepe] || TABLA.fejezd)()}</svg>`;
+export const jatekKep = j => RAJZ[j.id]();
 
 // ---------- táblák: mindegyik visszaadja, hány tévesztés volt: k.kesz(tévesztés, {mondta}) ----------
 const gombsor = (o, a) => o.length === 4 ? 'negy' : o.length === 2 ? 'ketto' : '';

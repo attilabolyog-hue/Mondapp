@@ -8,8 +8,8 @@ Magyar beszédgyakorló felnőtteknek, akiknek egy betegség után újra kell ta
 - Hangok: 3D-s száj mutatja, hová kerül a nyelv, a fogak és az ajkak.
 - Szavak és mondatok: meghallgatja, kimondja, és akkor lép tovább, ha a telefon megértette.
 - Játékok: memória, találós kérdés, keresztrejtvény és társaik, könnyűtől a nehezebbig.
-- Beszélgetés: rövid, vezetett párbeszédek.
-- A gyakorlás eredménye és a felvételek a telefonon maradnak. A szavak felismerését a telefon saját beszédfelismerője végzi (általában a Google szolgáltatása, net kell hozzá). Net nélkül felvétel és visszahallgatás van.
+- Beszélgetés: a segítő bármire felel (mesterséges intelligencia, net kell hozzá), és vannak rövid, vezetett párbeszédek is.
+- A gyakorlás eredménye és a felvételek a telefonon maradnak. A szavak felismerését a telefon saját beszédfelismerője végzi (általában a Google szolgáltatása, net kell hozzá). Net nélkül felvétel és visszahallgatás van. Szabad beszélgetésnél a leírt szöveg a Cloudflare Workers AI szolgáltatásához megy (`felho/`), hang nem; a Család oldalon kikapcsolható.
 
 Nem orvosi eszköz, és nem helyettesíti a logopédust.
 

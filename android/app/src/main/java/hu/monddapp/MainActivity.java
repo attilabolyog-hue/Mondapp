@@ -306,6 +306,8 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void mondElo(String text, float rate, String id) { runOnUiThread(() -> mute(false)); beszelo.mond(text, rate, id); }
 
+        @JavascriptInterface public void mondElore(String text, float rate) { beszelo.elore(text, rate); }
+
         /** Ha a mikrofont kétszer elutasították, az Android többé nem kérdez: csak a beállításokban lehet engedélyezni. */
         @JavascriptInterface
         public void beallitasok() {

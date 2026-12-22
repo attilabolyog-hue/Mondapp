@@ -17,6 +17,7 @@ export const recorded = t => !!clips[key(t)];
 const elo = () => (N?.eloHang?.() || 'nincs') !== 'nincs';
 export const canSpeak = t => !!clips[key(t)] || elo() || (N ? N.vanHang() : !!voiceWeb());
 export const eloMelegit = () => { if (elo()) N.mondElo('', 1, ''); };   // előre betölti az élő hangot, hogy az első válasz ne várjon rá; beszélgetés nyitásakor hívd
+export const elore = (text, rate = 1) => { if (elo() && !recorded(text)) N.mondElore(kimond(text), rate * tempo); };   // a következő mondat elkészül, amíg az előző szól; a speak() ugyanezzel a szöveggel azonnal kezdi
 
 const viaTts = (text, rate) => new Promise(res => {
   const limit = setTimeout(res, 3000 + 170 * text.length / rate);   // ha a telefon nem jelzi a végét

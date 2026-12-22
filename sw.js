@@ -1,6 +1,6 @@
 // Net nélkül is megy: az app fájljai telepítéskor, a képek és hangok használat közben kerülnek a gyorsítótárba. Friss verzió: a hálózat az első.
-const C = 'monddapp-v6';
-const ALAP = ['./', 'app.css', ...'words jatekok tartalom jatekok2 hangkepzes img/lista szaj3d app mag kepernyok jatek beszel mondo szaj nyelv motor gyakorlas rugo hang kimond segito beszelgetes lib/three.module.min'.split(' ').map(f => f + '.js'), 'font/atkinson.woff2', 'font/atkinson-ext.woff2', 'font/schibsted.woff2', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const C = 'monddapp-v9';
+const ALAP = ['./', 'app.css', ...'words jatekok tartalom jatekok2 hangkepzes img/lista szaj3d app mag kepernyok jatek jatekrajz beszel mondo szaj nyelv motor gyakorlas rugo hang kimond segito beszelgetes esz esz-forras lib/three.module.min'.split(' ').map(f => f + '.js'), 'font/atkinson.woff2', 'font/atkinson-ext.woff2', 'font/schibsted.woff2', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(ALAP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('monddapp-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const tart = (q, r) => { if (r.ok && r.status === 200) { const m = r.clone(); caches.open(C).then(c => c.put(q, m)); } return r; };

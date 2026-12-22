@@ -17,4 +17,6 @@ for (const m of M) {
 }
 const s = JSON.parse(await ev(`const p = H.speak(${JSON.stringify(M.join(' '))}); await new Promise(r => setTimeout(r, 4000)); const t = performance.now(); H.hush(); const jo = await p; const ms = performance.now() - t; const t2 = performance.now(), jo2 = await H.speak('Most már ezt mondom.'); return JSON.stringify({jo, ms, jo2, mp2: (performance.now() - t2) / 1000})`));
 console.log('leállítás:', s); if (s.jo !== false || s.ms > 100 || s.jo2 !== true) baj('a leállítás vagy az utána kért mondat nem jó');
+const g = JSON.parse(await ev(`const k = 'Holnap reggel sütünk egy finom almás pitét a kertben.', mer = async f => { const p = H.speak('Most először ezt a mondatot mondom el.'); if (f) H.elore(k); await p; const t = performance.now(); await H.speak(k); return (performance.now() - t) / 1000; }; return JSON.stringify({nelkule: await mer(false), elore: await mer(true)})`));
+console.log('következő mondat előre kérve:', g); if (!(g.elore < g.nelkule - .3)) baj('az előre kért mondat nem gyorsabb');
 writeFileSync(process.argv[2], JSON.stringify(M.map(kimond))); ws.close(); process.exit(R);

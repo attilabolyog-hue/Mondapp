@@ -30,9 +30,13 @@ import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BooleanSupplier;
 
 import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OrtEnvironment;
@@ -61,7 +65,8 @@ final class Beszelo {
     private volatile String allapot = "nincs";
     private volatile int kor;                                // minden új kérésnél és leállításnál nő: a régi munka ebből tudja, hogy vége
     private AudioTrack szol;
-    private int lepes = 8;                                   // több lépés szebb, kevesebb gyorsabb; lassú telefonon csökken
+    private final Map<String, FutureTask<float[]>> elore = new ConcurrentHashMap<>();   // előre kért mondatok
+    private int lepes = 8, lassu;                            // több lépés szebb, kevesebb gyorsabb; lassú telefonon csökken
     private OrtEnvironment env;
     private OrtSession hossz, szoveg, hang, hullam;
     private OnnxTensor stilus, stilusHossz;
@@ -82,8 +87,25 @@ final class Beszelo {
     void mond(String text, float rate, String id) {
         csend();
         final int en = kor;
-        gep.execute(() -> beszel(text.trim(), rate, id, en));
+        List<String> l = mondatok(text.trim());
+        float seb = sebesseg(rate);
+        FutureTask<float[]> elso = l.isEmpty() ? null : elore.remove(l.get(0) + seb);
+        if (elso == null) { for (FutureTask<float[]> f : elore.values()) f.cancel(false); elore.clear(); }
+        gep.execute(() -> beszel(l, rate, seb, elso, id, en));
     }
+
+    /** A következő mondatot kiszámolja, amíg az előző szól, hogy ne legyen köztük szünet. */
+    void elore(String text, float rate) {
+        List<String> l = mondatok(text.trim());
+        if (l.isEmpty() || !"kesz".equals(allapot)) return;
+        float seb = sebesseg(rate);
+        AtomicReference<FutureTask<float[]>> f = new AtomicReference<>();
+        f.set(new FutureTask<>(() -> { try { return mondat(l.get(0), seb, () -> !f.get().isCancelled()); } catch (OrtException | RuntimeException e) { return null; } finally { if ("nincs".equals(allapot)) zar(); } }));
+        elore.put(l.get(0) + seb, f.get());
+        gep.execute(f.get());
+    }
+
+    private static float sebesseg(float rate) { return Math.max(LASSU, Math.min(1.3f, TEMPO * rate)); }
 
     void csend() {
         synchronized (zar) {
@@ -98,25 +120,19 @@ final class Beszelo {
     void vege() { csend(); elenged(); gep.shutdown(); }
 
     // ---------- számolás ----------
-    private void beszel(String text, float rate, String id, int en) {
+    private void beszel(List<String> l, float rate, float seb, FutureTask<float[]> elso, String id, int en) {
         if (en != kor || "nincs".equals(allapot)) { if (en == kor) vege.mondta(id, true); return; }
         BlockingQueue<float[]> sor = new ArrayBlockingQueue<>(3);
         try {
-            betolt(en);
-            if (text.isEmpty() || en != kor) return;
-            float seb = Math.max(LASSU, Math.min(1.3f, TEMPO * rate));
+            betolt();
+            if (l.isEmpty() || en != kor) return;
             new Thread(() -> jatszik(sor, TEMPO * rate / seb, id, en), "beszelo").start();
-            int n = 0;
-            for (String m : mondatok(text)) {
-                long t = System.nanoTime();
-                float[] w = mondat(m, seb, en);
+            for (int n = 0; n < l.size(); n++) {
+                float[] w = n == 0 && elso != null ? elso.get() : null;
+                if (w == null) w = mondat(l.get(n), seb, () -> en == kor);
                 if (w == null) return;
-                float mp = (System.nanoTime() - t) / 1e9f, arany = mp * SR / w.length;
-                Log.i(TAG, String.format("élő hang: %.2f mp hang %.2f mp alatt, arány %.2f, %d lépés", w.length / (float) SR, mp, arany, lepes));
-                if (naplo != null) ment(w, id + "-" + n++);
+                if (naplo != null) ment(w, id + "-" + n);
                 while (!sor.offer(w, 200, TimeUnit.MILLISECONDS)) if (en != kor) return;
-                if (w.length < 2 * SR) continue;   // rövid mondatból nem derül ki, gyors-e a telefon
-                if (arany > .8f && lepes > 5) lepes = 5; else if (arany > 1.6f) allapot = "nincs";   // ilyen lassan nem lehet beszélgetni: marad a telefon hangja
             }
             while (!sor.offer(CSEND, 200, TimeUnit.MILLISECONDS)) if (en != kor) return;
         } catch (Throwable e) {   // kevés memória, hiányzó könyvtár, hibás modell: a telefon hangja veszi át
@@ -128,13 +144,23 @@ final class Beszelo {
         }
     }
 
+    /** A telefon gyorsaságához igazítja a lépésszámot. Rövid mondatból ez nem derül ki; egyszeri akadás nem dönt. */
+    private void igazodik(float hossz, float mp) {
+        float arany = mp / hossz;
+        Log.i(TAG, String.format("élő hang: %.2f mp hang %.2f mp alatt, arány %.2f, %d lépés", hossz, mp, arany, lepes));
+        if (hossz < 2) return;
+        lepes = arany > .8f ? 5 : arany < .5f ? 8 : lepes;
+        lassu = arany > 1.6f ? lassu + 1 : 0;
+        if (lassu > 1) allapot = "nincs";   // ilyen lassan nem lehet beszélgetni: marad a telefon hangja
+    }
+
     private OrtSession modell(String nev, OrtSession.SessionOptions o) throws IOException, OrtException {
         try (AssetFileDescriptor f = ctx.getAssets().openFd(MAPPA + nev + ".onnx"); FileInputStream s = new FileInputStream(f.getFileDescriptor())) {
             return env.createSession(s.getChannel().map(FileChannel.MapMode.READ_ONLY, f.getStartOffset(), f.getLength()), o);
         }
     }
 
-    private void betolt(int en) throws IOException, OrtException {
+    private void betolt() throws IOException, OrtException {
         if (hullam != null) return;
         long t = System.nanoTime();
         env = OrtEnvironment.getEnvironment();
@@ -154,7 +180,7 @@ final class Beszelo {
             stilusHossz = tenzor(Arrays.copyOfRange(f, 50 * 256, f.length), 1, 8, 16);
             hossz = modell("duration_predictor", o); szoveg = modell("text_encoder", o); hang = modell("vector_estimator", o); hullam = modell("vocoder", o);
         }
-        mondat("Jó napot!", TEMPO, en);   // az első számolás mindig lassú: legyen túl rajta, mielőtt bárki várna rá
+        mondat("Jó napot!", TEMPO, () -> true);   // az első számolás mindig lassú: legyen túl rajta, mielőtt bárki várna rá
         allapot = "kesz";
         Log.i(TAG, "élő hang betöltve: " + (System.nanoTime() - t) / 1000000 + " ms");
     }
@@ -183,7 +209,9 @@ final class Beszelo {
         return l;
     }
 
-    private float[] mondat(String s, float seb, int en) throws OrtException {
+    /** Egy mondat hangja; null, ha közben már nem kell. */
+    private float[] mondat(String s, float seb, BooleanSupplier kell) throws OrtException {
+        long t = System.nanoTime();
         if (!s.matches("(?s).*[.!?,;:…]$")) s += ".";
         long[] b = ("<hu>" + Normalizer.normalize(s, Normalizer.Form.NFKD) + "</hu>").chars().mapToLong(c -> betuk.indexOf(c)).filter(i -> i >= 0).toArray();
         try (OnnxTensor id = OnnxTensor.createTensor(env, LongBuffer.wrap(b), new long[]{1, b.length}); OnnxTensor maszk = egyes(b.length)) {
@@ -194,18 +222,19 @@ final class Beszelo {
             for (int i = 0; i < x.length; i++) x[i] = (float) veletlen.nextGaussian();
             try (OrtSession.Result e = szoveg.run(Map.of("text_ids", id, "style_ttl", stilus, "text_mask", maszk)); OnnxTensor keret = egyes(k); OnnxTensor ossz = tenzor(new float[]{lepes}, 1)) {
                 for (int l = 0, n = lepes; l < n; l++) {
-                    if (en != kor) return null;
+                    if (!kell.getAsBoolean()) return null;
                     try (OnnxTensor zaj = tenzor(x, 1, 144, k); OnnxTensor most = tenzor(new float[]{l}, 1);
                          OrtSession.Result r = hang.run(Map.of("noisy_latent", zaj, "text_emb", (OnnxTensor) e.get(0), "style_ttl", stilus, "text_mask", maszk, "latent_mask", keret, "current_step", most, "total_step", ossz))) {
                         ((OnnxTensor) r.get(0)).getFloatBuffer().get(x);
                     }
                 }
             }
-            if (en != kor) return null;
+            if (!kell.getAsBoolean()) return null;
             try (OnnxTensor be = tenzor(x, 1, 144, k); OrtSession.Result r = hullam.run(Map.of("latent", be))) {
                 FloatBuffer f = ((OnnxTensor) r.get(0)).getFloatBuffer();
                 float[] w = new float[Math.min(f.remaining(), (int) (mp * SR))];
                 f.get(w);
+                if ("kesz".equals(allapot)) igazodik(mp, (System.nanoTime() - t) / 1e9f);
                 return igazit(w);
             }
         }
