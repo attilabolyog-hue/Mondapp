@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Monddapp</string>
-    <color name="alap">#FFFFFF</color>
+    <color name="alap">#94D8FC</color>
+    <color name="ikon">#94D8FC</color>
     <style name="App" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/alap</item>
         <item name="android:statusBarColor">@android:color/transparent</item>

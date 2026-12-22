@@ -76,14 +76,14 @@ const B = {
     };
   },
   virag(k, i) {
-    const egyedi = [...new Set(i.letters)], tobb = mix('a e i o á é k t l s n r m b sz g d'.split(' ').filter(x => !egyedi.includes(x))).slice(0, Math.max(3, 12 - egyedi.length)), T = mix([...egyedi, ...tobb]), van = new Set(); let miss = 0;
+    const egyedi = [...new Set(i.letters)], tobb = mix('a e i o á é k t l s n r m b sz g d'.split(' ').filter(x => !egyedi.includes(x))).slice(0, Math.max(3, 10 - egyedi.length)), T = mix([...egyedi, ...tobb]), van = new Set(); let miss = 0;
     k.kerd(i.clue);
-    k.tabla.innerHTML = `<svg class="viragk" viewBox="-90 -80 180 172" aria-hidden="true"><path d="M0 0V92" stroke="oklch(55% .13 150)" stroke-width="8" stroke-linecap="round"/>${szirom(egyedi.length).replace(/<path /g, '<path class="szi" style="opacity:.25" ')}<circle r="17" fill="oklch(86% .16 90)"/></svg>
+    k.tabla.innerHTML = `<svg class="viragk" viewBox="-90 -80 180 172" aria-hidden="true"><path d="M0 0V92" stroke="oklch(55% .13 150)" stroke-width="8" stroke-linecap="round"/>${szirom(egyedi.length).replace(/<path /g, '<path class="szi" ')}<circle r="17" fill="oklch(86% .16 90)"/></svg>
       <div class="lapkak" style="gap:6px">${i.letters.map(() => '<span class="hely" style="min-width:40px;padding:0 6px"></span>').join('')}</div><div class="betuk">${T.map(t => `<button data-a="b" data-v="${t}">${t}</button>`).join('')}</div>`;
     const hely = $$(k.tabla, '.hely'), szi = $$(k.tabla, '.szi'); k.uz(i.level < 3 ? `${i.letters.length} betűből áll.` : 'Koppints egy betűre!'); k.szol();
     k.fn.b = b => {
       const v = b.dataset.v; b.classList.remove('sugall');
-      if (egyedi.includes(v)) { b.classList.add('jol'); b.disabled = true; szi[van.size].style.opacity = 1; van.add(v); H.buzz('erint'); i.letters.forEach((l, x) => { if (l === v) { hely[x].textContent = l; hely[x].classList.add('tele'); } }); k.uz(van.size < egyedi.length ? 'Jó betű!' : ''); if (van.size === egyedi.length) { H.buzz('jo'); k.kesz(Math.floor(miss / 2)); } }
+      if (egyedi.includes(v)) { b.classList.add('jol'); b.disabled = true; szi[van.size].classList.add('nyit'); van.add(v); H.buzz('erint'); i.letters.forEach((l, x) => { if (l === v) { hely[x].textContent = l; hely[x].classList.add('tele'); } }); k.uz(van.size < egyedi.length ? 'Jó betű!' : ''); if (van.size === egyedi.length) { H.buzz('jo'); k.kesz(Math.floor(miss / 2)); } }
       else { miss++; b.classList.add('rossz'); k.uz('Ez nincs benne.'); if (miss % 2 === 0) $$(k.tabla, '[data-v]').find(x => egyedi.includes(x.dataset.v) && !van.has(x.dataset.v))?.classList.add('sugall'); }
     };
   },

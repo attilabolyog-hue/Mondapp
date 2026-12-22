@@ -13,9 +13,9 @@ const BETUI = BETUK.map(b => b.t), NEHEZ = () => hardSounds(S);
 
 // ---------- Ma ----------
 const nagySzaj = (cim, al, hiv) => {
-  const be = szajGorbe(174, 74, 150, 50, 188, .05, .35);
-  return `<svg viewBox="0 0 348 288" aria-hidden="true"><path class="ajak" d="${szajGorbe(174, 74, 168, 72, 210, .09, .35)}"/><path class="nyilas" d="${be}"/><clipPath id="nszaj"><path d="${be}"/></clipPath><g clip-path="url(#nszaj)"><path class="fog" d="M24 20H324V${74 - 50 + 14}Q174 ${74 - 50 + 39} 24 ${74 - 50 + 14}z"/><ellipse class="nyelv" cx="174" cy="262" rx="130" ry="90"/></g>
-  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><use href="#play" x="${174 - hiv.length * 8.6 - 34}" y="190" width="32" height="32" style="color:var(--tinta)"/><text x="190" y="219" font-size="34" letter-spacing="-.63" fill="var(--tinta)">${hiv}</text></g></svg>`;
+  const be = szajGorbe(174, 74, 150, 50, 188, .05, .35), mb = hiv.length > 8 ? 28 : 34;
+  return `<svg viewBox="0 0 348 288" aria-hidden="true"><path class="ajak" d="${szajGorbe(174, 74, 168, 72, 210, .09, .35)}"/><path class="nyilas" d="${be}"/><clipPath id="nszaj"><path d="${be}"/></clipPath><g clip-path="url(#nszaj)"><path class="fog" d="M24 20H324V${74 - 50 + 14}Q174 ${74 - 50 + 39} 24 ${74 - 50 + 14}z"/><ellipse class="nyelv" cx="174" cy="268" rx="150" ry="116"/></g>
+  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><use href="#play" x="${174 - hiv.length * mb * .27 - 26}" y="${203 - mb * .82}" width="${mb * .94}" height="${mb * .94}" style="color:var(--tinta)"/><text x="190" y="207" font-size="${mb}" letter-spacing="-.6" fill="var(--tinta)">${hiv}</text></g></svg>`;
 };
 kepernyok.ma = () => {
   const d = new Date(), n = mai(), g = goal(), marad = g - n, ma = dayNo(), het = (d.getDay() + 6) % 7;
@@ -37,6 +37,8 @@ export function napi(n) {
 }
 
 // ---------- Hangok ----------
+// Felolvasva a lépésből kimarad a leírt hang („Fújj: fff.”): azt a végén a minta mondja.
+export const felolvas = t => t.replace(/:\s*(?:(\p{L})\1{2,}|\p{L}{1,3}(?:-\p{L}{1,3})?)(?=[.!])/gu, '');
 const LAPOK = [['a', 'g'], ['gy', 'o'], ['ó', 'ú'], ['ü', 'zs']].map(([a, b]) => ({nev: `${a}–${b}`, l: BETUI.slice(BETUI.indexOf(a), BETUI.indexOf(b) + 1)}));
 kepernyok.hangok = () => {
   const nh = NEHEZ(), el = h('<div class="kep-er"><h1>Hangok</h1></div>');
@@ -65,7 +67,7 @@ kepernyok.hang = ({kulcs, szo}) => {
   // A bemutató: a három lépés egymás után, mindegyiket fel is olvassa, a végén a hang. Bármilyen koppintás megszakítja.
   async function bemutat() {
     const t = ++fut, el_ = () => t === fut; H.hush();
-    for (let n = 0; n < 3; n++) { jel(n); const m = c.toStep(n, lassu), s = nema ? var_(1800) : H.speak(kerdo()[n]); await Promise.all([m, s]); if (!el_()) return; await var_(lassu ? 700 : 350); if (!el_()) return; }
+    for (let n = 0; n < 3; n++) { jel(n); const m = c.toStep(n, lassu), s = nema ? var_(1800) : H.speak(felolvas(kerdo()[n])); await Promise.all([m, s]); if (!el_()) return; await var_(lassu ? 700 : 350); if (!el_()) return; }
     await H.speak(hangja(), {rate: lassu ? .7 : 1});
   }
   const valt = n => { if (n < 0 || n >= lista.length) return; i = n; H.buzz('erint'); fej(); c.setKey(k(), {play: false}); bemutat(); };
@@ -73,7 +75,7 @@ kepernyok.hang = ({kulcs, szo}) => {
     vissza: () => vissza(), nezet: () => { nezet = {oldal: 'szemben', szemben: 'fel', fel: 'oldal'}[nezet]; c.setView(nezet); nez(); },
     ujra: () => bemutat(), lassan: b => { lassu = !lassu; setOpt('lassu3d', lassu); b.classList.toggle('be', lassu); b.setAttribute('aria-pressed', lassu); bemutat(); },
     elozo: () => valt(i - 1), kovetkezo: () => valt(i + 1), szol: () => { fut++; H.speak(hangja(), {rate: lassu ? .7 : 1}); c.toStep(2, lassu); jel(2); },
-    lepes: b => { fut++; const n = +b.dataset.i; jel(n); c.toStep(n, lassu); H.speak(kerdo()[n]); },
+    lepes: b => { fut++; const n = +b.dataset.i; jel(n); c.toStep(n, lassu); H.speak(felolvas(kerdo()[n])); },
     mondd: () => { fut++; H.hush(); if (szo) return vissza('mondd'); nyit('gyak', {cim: k(), elemek: hanghoz(k())}); },
   });
   // húzásra elfordul, elengedve visszaugrik
@@ -114,7 +116,7 @@ kepernyok.szavak = () => {
 // ---------- Játék ----------
 kepernyok.jatek = () => {
   const el = h('<div class="kep-er"><h1>Játék</h1></div>'), lap = [];
-  JATEKOK.forEach((j, i) => { (lap[i / 4 | 0] ??= []).push(`<button data-a="jatek" data-i="${i}"${j.cim.length > 13 ? ' class="k2"' : ''} style="--b:var(--${j.szin})">${jatekKep(j)}<b>${j.nev || j.cim}</b></button>`); });
+  JATEKOK.forEach((j, i) => { (lap[i / 4 | 0] ??= []).push(`<button data-a="jatek" data-i="${i}"${j.cim.length > 13 ? ` class="k2${/\S{14}/.test(j.cim) ? ' k3' : ''}"` : ''} style="--b:var(--${j.szin})">${jatekKep(j)}<b>${j.nev || j.cim}</b></button>`); });
   const l = lapozo(lap.map(x => `<div class="folt">${x.join('')}</div>`), {i: opt('jateklap', 0), valt: i => setOpt('jateklap', i)}); el.append(l.el, l.bar);
   gombok(el, {jatek: b => nyit('jatekmenet', {jatek: JATEKOK[+b.dataset.i]})});
   return {el, szin: 'jatek'};

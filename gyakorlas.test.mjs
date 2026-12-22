@@ -29,7 +29,7 @@ const kutya = {id: 'kutya', t: 'kutya', track: 'szo', level: 1};
 }
 { // betű: felvétel, visszahallgatás, döntés
   const x = make({id: 'b:k', t: 'k', track: 'hang', level: 1}); await x.p.start(); assert.equal(x.v.ear, undefined);
-  await x.p.mic(); assert.equal(x.of('dontes').length, 1); x.p.accept(); assert.equal(x.of('kesz')[0].skipped, false);
+  assert.equal(x.of('dontes').length, 1); await x.p.mic(); assert.equal(x.of('dontes').length, 2); x.p.accept(); assert.equal(x.of('kesz')[0].skipped, false);
 }
 { // elmegy a net: átvált felvételre; halk felvétel nem számít
   const x = make(kutya, {loud: false}); await x.p.start(); x.v.ear.onState('net'); await x.p.mic(); assert.equal(x.of('mik').at(-1), 'halk'); assert.equal(x.p.tries, 0);

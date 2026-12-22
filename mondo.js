@@ -35,17 +35,18 @@ export class Szajgomb {
 
 // ---------- a szó és a szájsor ----------
 export const hangjai = t => units(t.toLowerCase().replace(/[^\p{L}]/gu, '')).map(soundOf);
-export const szajsor = (t, w) => { const u = hangjai(t); w ||= u.length > 9 ? 0 : u.length > 7 ? 34 : 42; return w ? `<div class="csik" style="--koz:${w < 40 ? 3 : 6}px">${u.map(x => szajSvg(x, w)).join('')}</div>` : '<div class="csik"></div>'; };
+export const szajsor = (t, w) => { const u = hangjai(t); w ||= u.length > 9 ? 0 : u.length > 7 ? 34 : 42; return w ? `<div class="csik" style="--koz:${w < 40 ? 3 : 6}px">${u.map(x => szajSvg(x, w)).join('')}</div>` : ''; };
 const illeszt = el => { for (const m of [72, 60, 50, 42, 36]) { el.style.setProperty('--m', (innerHeight < 681 ? Math.round(m * .81) : m) + 'px'); if (el.scrollWidth <= el.parentElement.clientWidth) break; } };
 const mondatMeret = n => (n < 18 ? 46 : n < 32 ? 38 : n < 48 ? 32 : 27) * (innerHeight < 681 ? .86 : 1);
 
 // Egy elem kimondatása a host elemben. on.kesz(eredmény) a végén; vissza: {skip, stop, pause, resume}.
 export function mondo(host, item, {first = false, kesz, harmadik = () => { }, dicser = null} = {}) {
   const hang = item.track === 'hang', cel = item.say || item.t, mondat = item.t.includes(' ') || !!item.elo, van = felvett.has(item.id);
+  const masik = mondat ? `<button class="pir igy" data-a="lassan">${ik('teknos')}Lassan</button>` : `<button class="pir igy" data-a="igy">${ik('szajik')}Így mondd</button>`;
   const nagy = !hang && !mondat && !kep(item) && !van, el = h(`<div class="mondo">
     <div class="szo${mondat ? ' mondat' : ''}"></div>${mondat || nagy ? '' : szajsor(hang ? cel : item.t)}
     <button class="kepe rug" data-a="hallgasd" aria-label="Hallgasd meg">${van ? '<video muted playsinline></video>' : hang ? kep({e: item.e, t: item.cap}) : nagy ? szajsor(item.t, 64) : kep(item)}</button>
-    <div class="seg"><button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button><button class="pir igy" data-a="igy">${ik('szajik')}Így mondd</button></div>
+    <div class="seg"><button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button>${masik}</div>
     <div class="uz" aria-live="polite"></div></div>`);
   const szo = $(el, '.szo'), uz = $(el, '.uz'), csik = $(el, '.csik'), igy = $(el, '.igy'), seg = $(el, '.seg');
   let mod = 'ki', szol = false, sorT = 0, vege = false, m3 = null, dont = false, rejt = !!item.elo;
@@ -67,7 +68,7 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   };
   const le3d = () => { m3?.destroy(); m3 = null; $(el, '.har')?.remove(); $$(el, '.kepe > :not(.har)').forEach(x => { x.style.opacity = ''; }); };
   const fel3d = () => { if (hang || mondat || !window.Szaj3D || m3) return; const d = h('<div class="har"></div>'); $(el, '.kepe').append(d); $$(el, '.kepe > :not(.har)').forEach(x => { x.style.opacity = 0; }); m3 = window.Szaj3D.mount(d, hangjai(item.t)[0], {autoplay: false, view: 'oldal'}); };
-  const visszaSeg = () => { if (!dont) return; dont = false; seg.innerHTML = `<button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button><button class="pir igy" data-a="igy">${ik('szajik')}Így mondd</button>`; };
+  const visszaSeg = () => { if (!dont) return; dont = false; seg.innerHTML = `<button class="pir" data-a="hallgasd">${ik('hang')}Hallgasd</button>${masik}`; };
   const UZ = {var: 'Figyelj!', figyel: 'Hallgatlak', beszel: 'Hallgatlak', pihen: 'Nyomd meg, ha kész vagy!', ki: 'Nyomd meg, és mondd!', tiltva: 'A mikrofon ki van kapcsolva.', nincs: 'Vedd fel, és hallgasd vissza!', net: 'Nincs net. Vedd fel, és hallgasd vissza!', felvesz: 'Mondd most!', halk: 'Nem hallottam. Mondd hangosabban!', visszajatszas: 'Ezt te mondtad.'};
   const on = (e, d) => {
     if (e === 'mik') { if (vege) return; mod = d; gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'tiltva' ? 'nincs' : szol || d === 'visszajatszas' ? 'szol' : 'var'); if (!(hiba && ['figyel', 'var'].includes(d))) ir(d === 'var' && !szol ? 'Mindjárt mondd!' : UZ[d] || ''); if (['beszel', 'felvesz', 'ki'].includes(d)) { hiba = ''; } if (d === 'nincs' || d === 'net') gomb.allapot('var'); }
@@ -94,7 +95,8 @@ export function mondo(host, item, {first = false, kesz, harmadik = () => { }, di
   let hiba = '';
   const p = new Proba(item, {speak: (t, o) => H.speak(t, o), listen: o => H.listen(o), stopListening: H.stopListening, recordOnce: H.recordOnce, playBlob: H.playBlob, canHear: H.canHear, buzz: H.buzz, hush: H.hush}, on, {first, near: near()});
   gombok(el, {
-    hallgasd: () => { if (vege) return; hiba = ''; visszaSeg(); if (rejt) { H.speak(item.elo).then(k => k && p.listen()); return; } p.sample(); },
+    hallgasd: () => { if (vege) return; hiba = ''; visszaSeg(); if (rejt) { p.pause(); szol = true; gomb.allapot('szol'); H.speak(item.elo).then(k => { szol = false; if (k && !vege) p.listen(); }); return; } p.sample(); },
+    lassan: () => { if (vege) return; hiba = ''; visszaSeg(); if (rejt) { rejt = false; rajzSzo(); } p.sample(true); },
     igy: () => { if (vege) return; p.pause(); nyit('hang', hang ? {kulcs: item.t} : {szo: item}); },
     meg: () => { visszaSeg(); p.mic(); }, tovabb: () => p.accept(),
   });

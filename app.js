@@ -1,7 +1,7 @@
 // Belépő: méretek a rendszertől, hangok betöltése, téma, indulás. A képernyők a kepernyok.js, jatek.js, beszel.js fájlokban.
 import {H, S, indul, opt, kepernyok, nyit, ful, vissza, felso, POOL, BETUK, SZOTEMAK, MONDATTEMAK, kep} from './mag.js';
 import './kepernyok.js'; import './jatek.js'; import './beszel.js';
-import {tema} from './kepernyok.js';
+import {tema, felolvas} from './kepernyok.js';
 import {JATEKOK} from './jatek.js';
 import {units, soundOf} from './nyelv.js';
 
@@ -22,4 +22,4 @@ window.onellenorzes = () => {
   for (const n of ['hangok', 'szavak', 'jatek', 'ma']) { try { ful(n); } catch (e) { b.push(n + ': ' + e.message); } }
   return b.length ? 'hiba: ' + b.slice(0, 8).join('; ') : `rendben: ${id.size} szó, ${POOL.length} feladat, ${BETUK.length} hang, ${JATEKOK.length} játék, ${JATEKOK.reduce((a, j) => a + j.items.length, 0)} játékfeladat`;
 };
-window.Mondapp = {nyit, ful, vissza, felso, S, JATEKOK, POOL, SZOTEMAK, MONDATTEMAK, H};
+window.Mondapp = {felolvas, tema, nyit, ful, vissza, felso, S, JATEKOK, POOL, SZOTEMAK, MONDATTEMAK, H};

@@ -29,7 +29,7 @@ export class Proba {
     await this.voice.speak(this.target, {rate: slow ? .7 : 1, id: this.item.id});
     if (t !== this.turn || this.over) return;
     this.on('minta', null);
-    if (this.judge) this.listen(); else this.on('mik', 'ki');
+    if (this.judge) this.listen(); else if (!this.mirrored) { this.mirrored = true; await this.mirror(); } else this.on('mik', 'ki');   // betűnél az első felvétel magától indul
   }
   async walk(t) { const step = 260 + 90 * this.target.length / this.syl.length; for (let i = 0; i < this.syl.length && t === this.turn; i++) { this.on('minta', {slow: true, syl: i}); await this.sleep(step); } }
 

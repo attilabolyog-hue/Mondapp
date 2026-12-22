@@ -12,6 +12,7 @@ const key = t => t.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
 const audio = new Audio(); let blobUrl = null, token = 0, ended = null;
 
 function voiceWeb() { return window.speechSynthesis?.getVoices().find(v => v.lang.replace('_', '-').startsWith('hu')); }
+export const recorded = t => !!clips[key(t)];
 export const canSpeak = t => !!clips[key(t)] || (N ? N.vanHang() : !!voiceWeb());
 
 const viaTts = (text, rate) => new Promise(res => {

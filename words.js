@@ -671,7 +671,7 @@ fekszik|🛌|lying down
 dolgozik|💼|working
 pihen|😌|resting
 játszik|🎲|playing
-énekel|🎤|singing
+énekel|🎶|singing
 táncol|💃|dancing
 vár|⏳|waiting
 segít|🤝|helping

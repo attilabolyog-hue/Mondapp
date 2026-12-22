@@ -71,7 +71,9 @@ export {H};
 export async function mondja(tpl, v = {}) {
   for (const p of tpl.split(/(\{\w+\})/)) {
     const m = p.match(/^\{(\w+)\}$/), s = m ? v[m[1]] : p; if (!s || !/[\p{L}\d]/u.test(s)) continue;
-    if (!await H.speak(m?.[1] === 'szotagok' ? v.szo || s : s.trim(), m?.[1] === 'szotagok' ? {rate: .7} : {})) return false;
+    if (m?.[1] === 'szotagok') { if (!await H.speak(v.szo || s, {rate: .7})) return false; continue; }
+    const db = H.recorded(s) ? [s] : s.match(/[^.!?]+[.!?]*/g).filter(x => /\p{L}/u.test(x));   // ha egyben nincs felvétel, de mondatonként van
+    for (const x of db.every(H.recorded) ? db : [s]) if (!await H.speak(x.trim())) return false;
   }
   return true;
 }

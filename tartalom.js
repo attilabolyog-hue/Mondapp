@@ -782,7 +782,7 @@ a gyerek|házat|A gyerek házat rajzol.
 a tanár|térképet|A tanár térképet rajzol.
 a lány|virágot|A lány virágot rajzol.`,
   'A gyerek délelőtt házat rajzol az óvodában.', 'A kanapé virágot rajzol.'),
-ige('énekel', '🎤', 'singing', 3, 'Mit énekel?', `
+ige('énekel', '🎶', 'singing', 3, 'Mit énekel?', `
 a kórus|népdalt|A kórus népdalt énekel.
 a nagymama|altatót|A nagymama altatót énekel.
 az énekes|slágert|Az énekes slágert énekel.`,
