@@ -135,7 +135,7 @@ tri = lambda F: np.array([(f[0], f[k], f[k + 1]) for f in F for k in range(1, le
 Tzs = tri(Fzs); Tfal = np.vstack([t[IV[t][:, :, 0].max(1) <= 1e-6] for t in (Tgu, Tgl, Tzs)]); c = IV[te]; KOZEPFOG = te[(c[:, :, 0].min(1) > -.9) & (c[:, :, 0].max(1) <= 1e-3) & (c[:, :, 2].mean(1) > 9)]
 Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju, belso = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
 if OLD:                                                             # a túlsó félből csak az látszik, amit a nyitott száj mutat: az ajak, a szájüreg és a fogkoronák
-    Fa = [f for f in Fa if aj[[q for q in f if q < 9409]].any() or ((-4.75 < V0[f, 1].mean() < -2.2) and V0[f, 2].mean() > 8 and np.abs(V0[f, 0]).max() < 3.2)]
+    Fa = [f for f in Fa if (aj[[q for q in f if q < 9409]].any() and (V0[f, 1].mean() < -2.6 or V0[f, 2].mean() < 10.4)) or ((-4.75 < V0[f, 1].mean() < -2.6) and V0[f, 2].mean() > 8 and np.abs(V0[f, 0]).max() < 3.2)]
     Fgu = [f for f in Fgu if V0[f, 1].mean() < -1.12]; Fte = [f for f in Fte if -5.6 < V0[f, 1].mean() < -1.75]
 _o = np.full((240, 240), 99.); anat._low(np.stack([(V0[:, 0] + 3) * 40, (V0[:, 1] + 3) * 40, -V0[:, 2]], 1), tri(Fa), 240, 240, _o); _d = -_o[np.clip(((V0[:9409, 1] + 3) * 40).astype(int), 0, 239), np.clip(((V0[:9409, 0] + 3) * 40).astype(int), 0, 239)] - V0[:9409, 2]
 orl = anat.sst(.25, .6, _d) * (np.abs(V0[:9409, 0]) < 1.7) * (V0[:9409, 1] > -1.7) * (V0[:9409, 1] < 1.5) * (V0[:9409, 2] > 8.5)       # az orrlyukak belseje
@@ -157,7 +157,7 @@ def kocka(v, w):
     H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); ZL = anat.eleje_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, ZL, **KW); P = P.reshape(-1, 3)
     if OLD and arg.nyelv == 'vagott': P[:, 0] = np.minimum(P[:, 0], -.002)
     if nyel_o is None:
-        U = UV.reshape(-1, 2); uv = np.stack([U[:, 1], U[:, 0]], 1); hegy = anat.sst(.1, .8, U[:, 0]); nyel_o = halo('nyelv', P, NYF, nyelvanyag(), 1, {'hat': dors * (.35 + .65 * hegy), 'perem': perem, 'alul': np.tile(anat.sst(-.25, -.75, np.cos(ph)), anat.NA) * anat.sst(3.9, 2.6, U[:, 0]), 'xk': (np.sin(ph)[None] * np.interp(U.reshape(anat.NA, anat.NK, 2)[:, 0, 0], [0, 1.2, 4], [.5, 1.5, 1.8])[:, None]).reshape(-1)}, uv=uv)
+        U = UV.reshape(-1, 2); uv = np.stack([U[:, 1], U[:, 0]], 1); hegy = anat.sst(.1, .8, U[:, 0]); nyel_o = halo('nyelv', P, NYF, nyelvanyag(), 1, {'hat': dors * (.35 + .65 * hegy), 'perem': perem, 'alul': (not OLD) * np.tile(anat.sst(-.25, -.75, np.cos(ph)), anat.NA) * anat.sst(3.9, 2.6, U[:, 0]), 'xk': (np.sin(ph)[None] * np.interp(U.reshape(anat.NA, anat.NK, 2)[:, 0, 0], [0, 1.2, 4], [.5, 1.5, 1.8])[:, None]).reshape(-1)}, uv=uv)
     else: tol(nyel_o, P)
     m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)
@@ -186,7 +186,7 @@ if OLD:
     kamera((0, -4.55, 7.75), 90 - 11, 4, 70, 11.6); feny((26, 16, 20), (0, -4, 8), 14, 5200, (1, .97, .93)); feny((30, -12, 0), (0, -4, 7), 18, 2600, (.9, .95, 1)); feny((6, 12, 30), (0, -3, 10), 10, 1700, (1, .98, .95))
 else:
     kamera((0, -3.45, 9.5), 0, 5, 70, 8.9); feny((-16, 15, 34), (0, -3, 10), 15, 4300, (1, .97, .93)); feny((20, 2, 30), (0, -3, 10), 18, 1500, (.92, .96, 1)); feny((0, -14, 30), (0, -4, 10), 12, 700, (1, .96, .94)); feny((0, -1.5, 46), (0, -3.6, 9), 7, 1500)
-    BE = bpy.data.collections.new('belso'); [BE.objects.link(o) for k, (o, _) in OB.items() if k != 'arc']; bel = feny((0, -2.6, 46), (0, -3.6, 9), 6, 1700, (1, .97, .94)); bel.light_linking.receiver_collection = BE
+    BE = bpy.data.collections.new('belso'); [BE.objects.link(o) for k, (o, _) in OB.items() if k != 'arc']; bel = feny((0, -2.6, 46), (0, -3.6, 9), 6, 2600, (1, .97, .94)); bel.light_linking.receiver_collection = BE
 if arg.hatter: r.film_transparent = False; b.inputs[0].default_value = lin(arg.hatter)
 
 os.makedirs(arg.ki, exist_ok=True); print('elokeszites %.1f s' % (time.time() - t0), 'bpy', bpy.app.version_string, 'mag', os.cpu_count(), flush=True)

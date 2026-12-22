@@ -37,8 +37,6 @@ class Ict:
         for n in SHAPES:
             D = sum(_obj(f'{mappa}/{m}.obj') - s.V for m in ([n + '_L', n + '_R'] if n in PAROS else [n])); s.D[n] = D
         s.V[np.abs(s.V[:, 0]) < 1e-3, 0] = 0
-        # saját alakváltozás: az ajakzugok behúzása és előretolása az erősen kerekített magánhangzókhoz (az ICT csücsörítése ehhez kevés)
-        x, y, z = s.V.T; n = np.arange(len(x)); k = ((n < 9409) | ((n >= RESZ['zsak'][0]) & (n < RESZ['zsak'][1]))) * sst(7.5, 9., z); D = np.zeros_like(s.V); D[:, 0] = -.36 * x * np.exp(-(x / 3.1) ** 2 - ((y + 3.4) / 1.5) ** 2) * k; D[:, 2] = .22 * np.exp(-(x / 1.7) ** 2 - ((y + 3.4) / 1.1) ** 2) * k; s.D['kerek'] = D
         s.R = {k: [i for i, f in enumerate(s.F) if a <= f[0] < b] for k, (a, b) in RESZ.items()}
         # az állkapocs merev forgásának súlya pontonként (a lineáris alakváltozás helyett, hogy a fogív ne torzuljon)
         zy = s.V[:, [2, 1]]; full = rotzy(zy, JAWDEG) - zy; d = s.D['jawOpen'][:, [2, 1]]
@@ -46,6 +44,8 @@ class Ict:
         s.jr = s.D['jawOpen'].copy(); s.jr[:, [2, 1]] -= s.jw[:, None] * full
         full_w = rotzy(zy, JAWDEG * s.jw) - zy; s.jr = s.D['jawOpen'].copy(); s.jr[:, [2, 1]] -= full_w
         L = np.zeros(len(s.V), bool); a, b = RESZ['fog']; L[19247:b] = True; g0, g1 = RESZ['iny']; L[g0:g1] = s.jw[g0:g1] > .5; s.lower = L
+        # saját alakváltozás: az ajakzugok behúzása és előretolása az erősen kerekített magánhangzókhoz (az ICT csücsörítése ehhez kevés)
+        x, y, z = s.V.T; n = np.arange(len(x)); k = ((n < 9409) | ((n >= RESZ['zsak'][0]) & (n < RESZ['zsak'][1]))) * sst(7.5, 9., z); D = np.zeros_like(s.V); D[:, 0] = -.36 * x * np.exp(-(x / 3.1) ** 2 - ((y + 3.4) / 1.5) ** 2) * k; D[:, 2] = .22 * np.exp(-(x / 1.7) ** 2 - ((y + 3.4) / 1.1) ** 2) * k; also_ = np.clip(s.jw * 1.6 - .3, 0, 1); D[:, 1] = (.13 * (1 - also_) - .19 * also_) * np.exp(-((np.abs(x) - .85) / .62) ** 2 - ((y + 3.4) / .9) ** 2) * k; s.D['kerek'] = D      # és a rés legyen kerek, ne ék alakú
         # rágás: az ICT élharapása helyett 2 mm túlharapás a metszőknél (a hangkepzes.js metszete szerint)
         k = np.clip((s.V[:, 2] - 5) / 5.4, 0, 1) * L * np.where(np.arange(len(s.V)) >= a, 1, s.jw); s.V0 = s.V.copy(); s.V[:, 2] -= .20 * k; s.V[:, 1] += .15 * k
         s._padlas()
@@ -161,6 +161,7 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     """A nyelv zárt hálója: (pontok, UV) rács [NA, NK]. kozel: a néző felőli oldal szélessége (oldalnézetben keskenyebb)."""
     side, gr, tip = v[8], v[7], v[9]; u, a, b = nyelv_kozep(v, ZL); L = np.linalg.norm(b - a, axis=1); n = (a - b) / (L[:, None] + 1e-9)
     n[0] = n[1]; W = szeles(np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))], tip); e = np.interp(u, EDGE[:, 0], EDGE[:, 1])
+    if v[12] < 1: W = W * (1 - (.34 if side < 0 else .14) * (1 - v[12]) * (1 - sst(.4, 3.4, np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))])))      # a felemelt nyelvhegy keskenyebb; az l-nél a két oldala szabad
     if side < 0: W = W * (1 + .16 * side * np.exp(-((u - 1.6) / 1.6) ** 2))
     ph = np.arange(NK) / NK * 2 * np.pi                            # 0 fent középen, pi/2 közeli (+x) perem, pi lent, 3pi/2 távoli perem
     sn, cs = np.sin(ph), np.cos(ph); top = cs >= 0

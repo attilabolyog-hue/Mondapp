@@ -20,14 +20,15 @@ NEVEK = ['mouthClose', 'mouthPucker', 'mouthFunnel', 'mouthSmile', 'mouthStretch
 def illeszt(M, v):
     jaw, g, w, p, s, ld = v[:6]; lift = v[34]; E = anat.E; cel_g = g * E; cel_w = (w * E * .86 if g > 0 else None); cel_p = p * E * .9; r = np.clip(p / 7, 0, 1); s = min(1.1, s)
     # kiinduló súlyok (prior) a hang jellege szerint; az illesztő csak kis eltérést enged
-    pr = dict(mouthClose=0, mouthPucker=.95 * r, mouthFunnel=.42 * r, mouthSmile=.42 * s, mouthStretch=.12 * s, mouthLowerDown=.38 * s, mouthUpperUp=.10 * s + .05 * lift, mouthRollLower=.75 * ld, mouthRollUpper=0, mouthPress=0, mouthShrugUpper=0, mouthDimple=0, kerek=1.0 * r)
+    pr = dict(mouthClose=0, mouthPucker=.95 * r, mouthFunnel=.42 * r, mouthSmile=.42 * s, mouthStretch=.12 * s, mouthLowerDown=.38 * s, mouthUpperUp=.10 * s + .05 * lift, mouthRollLower=.75 * ld, mouthRollUpper=0, mouthPress=0, mouthShrugUpper=0, mouthDimple=0, kerek=.45 * r)
     su = dict(mouthClose=.03, mouthPucker=.12, mouthFunnel=.18, mouthSmile=.08, mouthStretch=.10, mouthLowerDown=.22, mouthUpperUp=.12, mouthRollLower=.05, mouthRollUpper=.03, mouthPress=.03, mouthShrugUpper=.03, mouthDimple=.02, kerek=.12)
-    if r > .45: su['mouthPucker'] = su['kerek'] = .04; su['mouthSmile'] = su['mouthStretch'] = .02
+    er = r > .45 and w * E < 1.2                                      # erősen kerekített magánhangzó (o, ö, u, ü)
+    if er: pr.update(mouthPucker=.62 * r, mouthFunnel=.58 * r, kerek=1.1 * r, mouthClose=.2); su.update(mouthPucker=.05, mouthFunnel=.08, kerek=.05, mouthClose=.15, mouthSmile=.02, mouthStretch=.02)
     if g == 0: su['mouthClose'] = .3; pr['mouthClose'] = jaw / anat.JAWDEG
     x0 = np.array([pr[n] for n in NEVEK]); sg = np.array([su[n] for n in NEVEK]); lo = np.zeros(len(NEVEK)); hi = np.array([.6, 1.1, .9, .9, .6, .9, .8, 1, .4, .5, .4, .4, 1.15])
     def f(x):
-        m = M.mer(dict(zip(NEVEK, x)), jaw); c = ((m[0] - max(cel_g, -.02)) / .02) ** 2 + ((m[4] - M.r0[4] - cel_p) / (.14 if r < .45 else .5)) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
-        if cel_w is not None: c += ((m[1] - cel_w) / (.05 if r < .45 else .12)) ** 2
+        m = M.mer(dict(zip(NEVEK, x)), jaw); c = ((m[0] - max(cel_g, -.02)) / .02) ** 2 + ((m[4] - M.r0[4] - cel_p) / (.5 if er else .14)) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
+        if cel_w is not None: c += ((m[1] - cel_w) / (.12 if er else .05)) ** 2
         if g == 0: c = ((m[0] + .015) / .012) ** 2 + ((m[4] - M.r0[4] - cel_p) / .05) ** 2 + (((x - x0) / sg) ** 2).sum() * .6
         if ld: c = (((x - x0) / sg) ** 2).sum() + ((m[3] + 3.50) / .03) ** 2 + ((m[2] + 3.05) / .05) ** 2          # f, v: az alsó ajak a felső fog éléhez ér
         return c
