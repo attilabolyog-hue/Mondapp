@@ -22,10 +22,12 @@
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
         android:supportsRtl="false">
+        <!-- stateNotNeeded: a WebView a Play-szolgáltatások betűtárát használja, és ha az frissül, az Android ezt az appot is leállítja. Így magától azonnal újraindul, nem tűnik el a képernyőről. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:stateNotNeeded="true"
             android:screenOrientation="portrait"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale"
             android:windowSoftInputMode="adjustResize">
