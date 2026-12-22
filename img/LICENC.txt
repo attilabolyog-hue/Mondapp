@@ -1,0 +1,7 @@
+A képek forrása és felhasználási feltételei
+
+Számmal és betűvel kezdődő nevek (pl. 1f34e.webp): Microsoft Fluent Emoji, 3D. MIT licenc, Copyright (c) Microsoft Corporation.
+  https://github.com/microsoft/fluentui-emoji
+
+„a” betű + szám (pl. a2345.webp): ARASAAC piktogramok. Szerző: Sergio Palao. Forrás: ARASAAC (https://arasaac.org).
+  Tulajdonos: Aragónia kormánya (Spanyolország). Licenc: Creative Commons BY-NC-SA 4.0 (nem kereskedelmi felhasználás).
