@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'hu.monddapp'
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = 'hu.monddapp'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = (System.getenv('BUILD_NO') ?: '1').toInteger()
+        versionName = "2.0.${versionCode}"
+    }
+    signingConfigs {
+        release {
+            // A kulcs a repón kívül van; a GitHub titkos változóiból kerül ide építéskor.
+            def p12 = System.getenv('KEYSTORE_FILE')
+            if (p12) { storeFile = file(p12); storeType = 'PKCS12'; storePassword = System.getenv('KEYSTORE_PASS'); keyAlias = 'monddapp'; keyPassword = System.getenv('KEYSTORE_PASS') }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled = false; signingConfig = System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    // A hang már tömörített; így a WebView közvetlenül olvassa.
+    androidResources { noCompress += ['ogg', 'm4a', 'mp3', 'webp', 'woff2'] }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.13.1'
+    implementation 'androidx.webkit:webkit:1.18.0'
+}

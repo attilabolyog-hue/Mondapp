@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {units, syllables, difficulty, numWord, norm, said, closeness} from './nyelv.js';
+const u = (w, s) => assert.equal(units(w).join(' '), s, w), y = (w, s) => assert.equal(syllables(w).join('-'), s, w);
+u('macska', 'm a cs k a'); u('kenyér', 'k e ny é r'); u('igazság', 'i g a z s á g'); u('község', 'k ö z s é g'); u('házszám', 'h á z sz á m');
+u('asszony', 'a ssz o ny'); u('zsiráf', 'zs i r á f'); u('egészség', 'e g é sz s é g'); u('dzsem', 'dzs e m');
+y('asszony', 'asz-szony'); y('macska', 'macs-ka'); y('alma', 'al-ma'); y('autó', 'au-tó'); y('kutya', 'ku-tya'); y('templom', 'temp-lom'); y('fiú', 'fi-ú'); y('Jó reggelt', 'Jó-reg-gelt'); y('tej', 'tej'); y('Meggy', 'Meggy');
+assert.equal(difficulty('víz'), 1); assert.equal(difficulty('alma'), 2); assert.equal(difficulty('templom'), 3); assert.ok(difficulty('hőmérséklet') === 4);
+assert.equal(numWord(25), 'huszonöt'); assert.equal(numWord(100), 'száz'); assert.equal(numWord(1999), 'ezerkilencszázkilencvenkilenc');
+assert.ok(said('hal', 'Egy hal.')); assert.ok(!said('hal', 'halló')); assert.ok(said('három', '3')); assert.ok(said('Jó reggelt!', 'jó reggelt kívánok')); assert.ok(!said('alma', 'alba'));
+assert.ok(said('gólya', 'gója')); assert.ok(said('Kérek egy pohár vizet.', 'kérek pohár vizet')); assert.ok(!said('Kérek egy pohár vizet.', 'kérek vizet')); assert.ok(said('Jó reggelt', 'jóreggelt'));
+const c = closeness('kutya', 'ez a tutya'); assert.deepEqual(c.bad, [0]); assert.ok(c.sim >= .75);
+assert.deepEqual(closeness('ló', 'jó').bad, [0]); assert.equal(closeness('alma', '').sim, 0);
+console.log('nyelv.js rendben');
