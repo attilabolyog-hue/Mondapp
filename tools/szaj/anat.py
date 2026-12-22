@@ -44,8 +44,8 @@ class Ict:
         s.jr = s.D['jawOpen'].copy(); s.jr[:, [2, 1]] -= s.jw[:, None] * full
         full_w = rotzy(zy, JAWDEG * s.jw) - zy; s.jr = s.D['jawOpen'].copy(); s.jr[:, [2, 1]] -= full_w
         L = np.zeros(len(s.V), bool); a, b = RESZ['fog']; L[19247:b] = True; g0, g1 = RESZ['iny']; L[g0:g1] = s.jw[g0:g1] > .5; s.lower = L
-        # saját alakváltozás: az ajakzugok behúzása és előretolása az erősen kerekített magánhangzókhoz (az ICT csücsörítése ehhez kevés)
-        x, y, z = s.V.T; n = np.arange(len(x)); k = ((n < 9409) | ((n >= RESZ['zsak'][0]) & (n < RESZ['zsak'][1]))) * sst(7.5, 9., z); D = np.zeros_like(s.V); D[:, 0] = -.36 * x * np.exp(-(x / 3.1) ** 2 - ((y + 3.4) / 1.5) ** 2) * k; D[:, 2] = .22 * np.exp(-(x / 1.7) ** 2 - ((y + 3.4) / 1.1) ** 2) * k; also_ = np.clip(s.jw * 1.6 - .3, 0, 1); D[:, 1] = (.13 * (1 - also_) - .19 * also_) * np.exp(-((np.abs(x) - .85) / .62) ** 2 - ((y + 3.4) / .9) ** 2) * k; s.D['kerek'] = D      # és a rés legyen kerek, ne ék alakú
+        # saját alakváltozás: az ajakzugok behúzása az erősen kerekített magánhangzókhoz (az ICT csücsörítése szélességben kevés, előretolásban sok)
+        x, y, z = s.V.T; n = np.arange(len(x)); k = ((n < 9409) | ((n >= RESZ['zsak'][0]) & (n < RESZ['zsak'][1]))) * sst(7.5, 9., z); D = np.zeros_like(s.V); D[:, 0] = -.36 * x * np.exp(-(x / 3.1) ** 2 - ((y + 3.4) / 1.5) ** 2) * k; D[:, 2] = -.26 * np.exp(-(x / 1.7) ** 2 - ((y + 3.4) / 1.1) ** 2) * k; also_ = np.clip(s.jw * 1.6 - .3, 0, 1); D[:, 1] = (.13 * (1 - also_) - .19 * also_) * np.exp(-((np.abs(x) - .85) / .62) ** 2 - ((y + 3.4) / .9) ** 2) * k; D[:, 1] -= .17 * np.exp(-(x / 1.9) ** 2 - ((y + 3.4) / 1.25) ** 2) * k; s.D['kerek'] = D      # a rés legyen kerek, ne ék alakú, és a felső ajak takarja a metszőket
         # rágás: az ICT élharapása helyett 2 mm túlharapás a metszőknél (a hangkepzes.js metszete szerint)
         k = np.clip((s.V[:, 2] - 5) / 5.4, 0, 1) * L * np.where(np.arange(len(s.V)) >= a, 1, s.jw); s.V0 = s.V.copy(); s.V[:, 2] -= .20 * k; s.V[:, 1] += .15 * k
         s._padlas()
@@ -148,9 +148,10 @@ def nyelv_kozep(v, ZL=None):
     at = lambda q: np.stack([np.interp(q, uu, C[:, k]) for k in (0, 1)], -1); a, b = at(u), at(13 - 6 * s ** 1.12)
     # felemelt hegynél a szabad nyelvpenge valódi vastagságú (kb. 7-9 mm), nem lemez
     if v[12] < 1:
-        l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .33; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), .66 + .24 * (l - r)); t = np.gradient(a, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
-        no = np.stack([-t[:, 1], t[:, 0]], -1); no *= np.where((no * (b - a)).sum(1) < 0, -1, 1)[:, None]; k = (1 - sst(1.0, 2.0, l))[:, None]; dk = (no * (b - a)).sum(1)[:, None]; b = b + no * np.maximum(m[:, None] - dk, 0) * k * (1 - v[12])
-        b[1:-1] = (b[:-2] + 2 * b[1:-1] + b[2:]) / 4
+        q = ((1 - sst(2., 3., u)) * (1 - v[12]))[:, None]; a = a * (1 - q) + cr(np.array(P[:7]), np.minimum(u, 6)) * q; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .34; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), 2 * r + .26 * (l - r)); aa = ndimage.gaussian_filter1d(a, 2., axis=0, mode='nearest'); t = np.gradient(aa, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+        no = np.stack([-t[:, 1], t[:, 0]], -1); k = ((1 - sst(.7, 2.1, l)) * (1 - v[12]))[:, None]; b = b * (1 - k) + (a + no * m[:, None]) * k                # az alsó felszín a fonetikai felső görbe párhuzamosa, lekerekített heggyel
+        for _ in range(4): b[1:-1] = (b[:-2] + 2 * b[1:-1] + b[2:]) / 4
+        w = (sst(.15, .6, l) * (1 - sst(2.2, 3.2, l)))[:, None]; b = b * (1 - w) + ndimage.gaussian_filter1d(b, 4., axis=0, mode='nearest') * w
     if ZL is not None:
         Q = np.vstack([b[::-1], a[1:]]); M3 = lambda q: np.stack([np.zeros(len(q)), q[:, 1], q[:, 0]], -1)
         for _ in range(3): d = elore(M3(Q), ZL)[:, 2] - Q[:, 0]; Q[:, 0] += np.minimum(d, ndimage.gaussian_filter1d(d, 2.5))       # csak az eltolást simítjuk, a hegy vastagsága megmarad

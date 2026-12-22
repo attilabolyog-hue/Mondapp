@@ -136,7 +136,7 @@ Tzs = tri(Fzs); Tfal = np.vstack([t[IV[t][:, :, 0].max(1) <= 1e-6] for t in (Tgu
 Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju, belso = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
 if OLD:                                                             # a túlsó félből csak az látszik, amit a nyitott száj mutat: az ajak, a szájüreg és a fogkoronák
     Fa = [f for f in Fa if (aj[[q for q in f if q < 9409]].any() and (V0[f, 1].mean() < -2.6 or V0[f, 2].mean() < 10.4)) or ((-4.75 < V0[f, 1].mean() < -2.6) and V0[f, 2].mean() > 8 and np.abs(V0[f, 0]).max() < 3.2)]
-    Fgu = [f for f in Fgu if V0[f, 1].mean() < -1.12]; Fte = [f for f in Fte if -5.6 < V0[f, 1].mean() < -1.75]
+    Fgu = [f for f in Fgu if V0[f, 1].mean() < -1.12]; Fte = [f for f in Fte if -5.15 < V0[f, 1].mean() < -1.75]; Fgl = [f for f in Fgl if not (V0[f, 1].mean() < -4.75 and V0[f, 2].mean() < 9.9 and np.abs(V0[f, 0].mean()) < 2.1)]
 _o = np.full((240, 240), 99.); anat._low(np.stack([(V0[:, 0] + 3) * 40, (V0[:, 1] + 3) * 40, -V0[:, 2]], 1), tri(Fa), 240, 240, _o); _d = -_o[np.clip(((V0[:9409, 1] + 3) * 40).astype(int), 0, 239), np.clip(((V0[:9409, 0] + 3) * 40).astype(int), 0, 239)] - V0[:9409, 2]
 orl = anat.sst(.25, .6, _d) * (np.abs(V0[:9409, 0]) < 1.7) * (V0[:9409, 1] > -1.7) * (V0[:9409, 1] < 1.5) * (V0[:9409, 2] > 8.5)       # az orrlyukak belseje
 OB = {}
@@ -152,6 +152,7 @@ def allas(nev, q='pose'):
     return np.array(Z[nev][q], float), AJ[nev].get(q, {})
 nyel_o = None; din = {}
 def kocka(v, w):
+    if not OLD: bel.data.energy = 2600 * (1 - .6 * min(w.get('kerek', 0.), 1.))                    # a kerekített, szűk nyílás mögött sötétebb van
     """Egy testtartás: minden háló és textúra frissítése."""
     global nyel_o; X = ict.poz(w, v[0]); [tol(o, X[i]) for o, i in OB.values()]
     H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); ZL = anat.eleje_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, ZL, **KW); P = P.reshape(-1, 3)
@@ -189,11 +190,13 @@ else:
     BE = bpy.data.collections.new('belso'); [BE.objects.link(o) for k, (o, _) in OB.items() if k != 'arc']; bel = feny((0, -2.6, 46), (0, -3.6, 9), 6, 2600, (1, .97, .94)); bel.light_linking.receiver_collection = BE
 if arg.hatter: r.film_transparent = False; b.inputs[0].default_value = lin(arg.hatter)
 
+from bpy_extras.object_utils import world_to_camera_view
+bpy.context.view_layer.update(); SAROK = [[30, 90], [190, 90], [190, 250], [30, 250]]; sik4 = [[round(q.x, 5), round(1 - q.y, 5)] for q in (world_to_camera_view(sc, co, Vector(bl(np.array([0., b_, a_])))) for a_, b_ in anat.A(SAROK))]      # hova esik a képen a hangkepzes.js síkjának négy pontja: ezzel rajzol az app a kép fölé
 os.makedirs(arg.ki, exist_ok=True); print('elokeszites %.1f s' % (time.time() - t0), 'bpy', bpy.app.version_string, 'mag', os.cpu_count(), flush=True)
 if arg.klip:
     i, n = map(int, arg.resz.split('/')); K = idovonal.klip(arg.klip, allas, Z[arg.klip], arg.fps); egyedi, terkep = {}, []
     for k, (v, w_) in enumerate(K['kockak']): kulcs = repr((v.round(4).tolist(), sorted((a_, round(b_, 5)) for a_, b_ in w_.items()))); egyedi.setdefault(kulcs, (len(egyedi) + 1, v, w_)); terkep.append(egyedi[kulcs][0])     # az álló szakasz kockáit csak egyszer számoljuk
-    todo = [(f'{arg.nezet}-{arg.klip}-{k:04d}', v, w_) for k, v, w_ in egyedi.values()][i::n]; json.dump({**{k: K[k] for k in ('fps', 'lepes', 'db', 'tartas')}, 'terkep': terkep}, open(f'{arg.ki}/{arg.nezet}-{arg.klip}.json', 'w'))
+    todo = [(f'{arg.nezet}-{arg.klip}-{k:04d}', v, w_) for k, v, w_ in egyedi.values()][i::n]; json.dump({**{k: K[k] for k in ('fps', 'lepes', 'db', 'tartas')}, 'terkep': terkep, 'sarok': SAROK, 'sik4': sik4}, open(f'{arg.ki}/{arg.nezet}-{arg.klip}.json', 'w'))
 else:
     i, n = map(int, arg.resz.split('/')); todo = [(f'{arg.nezet}-{p}', *allas(*p.split('.'))) for p in arg.poz.split(',')][i::n]
 ido = []
