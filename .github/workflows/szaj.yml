@@ -6,7 +6,7 @@ on:
     paths: ['tools/szaj/**', '.github/workflows/szaj.yml']
 permissions:
   contents: read
-concurrency: {group: szaj-render, cancel-in-progress: true}
+concurrency: {group: 'szaj-${{ github.sha }}', cancel-in-progress: false}
 env:
   BPY: 5.2.6
   BPY_SHA: 8b84fe817b768d90c6065fdb89d6010807e50094b90d6ced3cb863b9567f7cbf

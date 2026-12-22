@@ -1,4 +1,4 @@
 {"gepek": 3, "feladat": [
- {"nev": "a", "arg": "--nezet oldal --poz rest,á,i,ü,l,t,sz,s,k,r --meret 720 --minta 40"},
- {"nev": "b", "arg": "--nezet szembe --poz rest,á,i,ü,l --meret 660 --minta 40"},
- {"nev": "c", "arg": "--nezet szembe --poz t,sz,s,k,r --meret 660 --minta 40"}]}
+ {"nev": "szembe-allo-1", "arg": "--nezet szembe --poz l,ü,á,rest,i --meret 660 --minta 40"},
+ {"nev": "szembe-allo-2", "arg": "--nezet szembe --poz t,r,sz,s,k --meret 660 --minta 40"},
+ {"nev": "oldal-l", "arg": "--nezet oldal --klip l --meret 660 --minta 32"}]}

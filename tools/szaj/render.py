@@ -152,7 +152,7 @@ def allas(nev, q='pose'):
     return np.array(Z[nev][q], float), AJ[nev].get(q, {})
 nyel_o = None; din = {}
 def kocka(v, w):
-    if not OLD: bel.data.energy = 2600 * (1 - .6 * min(w.get('kerek', 0.), 1.))                    # a kerekített, szűk nyílás mögött sötétebb van
+    if not OLD: k_ = 1 - .6 * min(w.get('kerek', 0.), 1.); bel.data.energy, nyf.data.energy = 2600 * k_, 3000 * k_                    # a kerekített, szűk nyílás mögött sötétebb van
     """Egy testtartás: minden háló és textúra frissítése."""
     global nyel_o; X = ict.poz(w, v[0]); [tol(o, X[i]) for o, i in OB.values()]
     H = anat.fel_terkep(X, Tfel); XM = anat.oldal_terkep(X, Told); ZL = anat.eleje_terkep(X, Told); P, UV = anat.nyelv(v, H, XM, ZL, **KW); P = P.reshape(-1, 3)
@@ -163,7 +163,7 @@ def kocka(v, w):
     m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)
     if not OLD: q = lp.copy(); q[:, 0] *= -1; lf = np.vstack([lf, lf[:, ::-1] + len(lp)]); lp = np.vstack([lp, q])
-    if not OLD and nyel_o.name not in BE.objects: BE.objects.link(nyel_o)
+    if not OLD and nyel_o.name not in BE.objects: BE.objects.link(nyel_o); NYK.objects.link(nyel_o)
     if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#d3918a', '#c47d76', .03), 1, {'rest': lp})
     else: tol(din['lagy'], lp)
     if OLD:
@@ -186,8 +186,9 @@ def kamera(cel, yaw, pitch, tav, mag):
 if OLD:
     kamera((0, -4.55, 7.75), 90 - 11, 4, 70, 11.6); feny((26, 16, 20), (0, -4, 8), 14, 5200, (1, .97, .93)); feny((30, -12, 0), (0, -4, 7), 18, 2600, (.9, .95, 1)); feny((6, 12, 30), (0, -3, 10), 10, 1700, (1, .98, .95))
 else:
-    kamera((0, -3.45, 9.5), 0, 5, 70, 8.9); feny((-16, 15, 34), (0, -3, 10), 15, 4300, (1, .97, .93)); feny((20, 2, 30), (0, -3, 10), 18, 1500, (.92, .96, 1)); feny((0, -14, 30), (0, -4, 10), 12, 700, (1, .96, .94)); feny((0, -1.5, 46), (0, -3.6, 9), 7, 1500)
+    kamera((0, -3.76, 9.5), 0, 5, 70, 7.55); feny((-16, 15, 34), (0, -3, 10), 15, 4300, (1, .97, .93)); feny((20, 2, 30), (0, -3, 10), 18, 1500, (.92, .96, 1)); feny((0, -14, 30), (0, -4, 10), 12, 700, (1, .96, .94)); feny((0, -1.5, 46), (0, -3.6, 9), 7, 1500)
     BE = bpy.data.collections.new('belso'); [BE.objects.link(o) for k, (o, _) in OB.items() if k != 'arc']; bel = feny((0, -2.6, 46), (0, -3.6, 9), 6, 2600, (1, .97, .94)); bel.light_linking.receiver_collection = BE
+    NYK = bpy.data.collections.new('csaknyelv'); nyf = feny((0, -4.6, 46), (0, -3.6, 9), 6, 3000, (1, .97, .95)); nyf.light_linking.receiver_collection = NYK       # a nyelv saját puha fénye, hogy a szájüregben is nyelvnek lássék
 if arg.hatter: r.film_transparent = False; b.inputs[0].default_value = lin(arg.hatter)
 
 from bpy_extras.object_utils import world_to_camera_view
