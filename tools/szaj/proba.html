@@ -1,0 +1,15 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Száj próba</title>
+<style>:root{--ma:oklch(85% .085 232)}.sotet{--ma:oklch(31% .06 240);color:#fff}body{margin:0;background:var(--ma);font:18px system-ui;text-align:center}video{display:block;width:330px;height:330px;margin:12px auto}video.szembe{border-radius:30%}button{font:inherit;padding:10px 14px;margin:4px;border:0;border-radius:14px}</style>
+<body><video id="a" class="oldal" muted playsinline preload="auto"></video><video id="b" class="szembe" muted playsinline preload="auto"></video>
+<p><button onclick="lepes(1)">1</button><button onclick="lepes(2)">2</button><button onclick="lepes(3)">3</button><button onclick="mind()">Lejátszás</button><button onclick="document.body.classList.toggle('sotet')">Téma</button></p>
+<script>
+// A lejátszó magja: lépésenként a kulcskockákra ugrik, vagy a két lépés közti mozgást játssza le.
+const q = new URLSearchParams(location.search), hang = q.get('hang') || 'l', V = [a, b], FPS = 25, HATAR = [0, 18, 36, 54, 69], ido = k => (k + .5) / FPS;
+if (q.get('tema') === 'sotet') document.body.classList.add('sotet');
+a.src = `oldal-${hang}.webm`; b.src = `szembe-${hang}.webm`;
+const ugras = (v, t) => new Promise(r => { v.pause(); v.addEventListener('seeked', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => r()) : r()), {once: true}); v.currentTime = t; });
+const allj = k => Promise.all(V.map(v => ugras(v, ido(k))));
+const jatszd = (ki, be, seb = 1) => Promise.all(V.map(async v => { await ugras(v, ido(ki)); v.playbackRate = seb; await v.play(); await new Promise(r => { const f = (_, m) => m.mediaTime >= be / FPS - .001 || v.ended ? (v.pause(), r()) : v.requestVideoFrameCallback(f); v.requestVideoFrameCallback(f); v.onended = r; }); }));
+const lepes = (n, seb) => jatszd(HATAR[n - 1], HATAR[n], seb), mind = () => jatszd(0, 69);
+const kesz = () => Promise.all(V.map(v => v.readyState >= 4 ? 1 : new Promise(r => v.addEventListener('canplaythrough', r, {once: true}))));
+</script></body></html>

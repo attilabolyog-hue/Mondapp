@@ -184,6 +184,8 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     if XM is not None:
         m = _minta(XM, (P[..., 2] - 3) * RS, (P[..., 1] + 7) * RS); m = np.where(m > 5, 2.4, np.maximum(m - .03, .25)); ok = (P[..., 2] > 4.6) & (ax > .3)
         P[..., 0] = np.where(ok & far, np.sign(X) * np.minimum(ax, m), P[..., 0])
+    if v[12] < 1:                                                   # felemelt hegynél látszik a nyelvfék: keskeny redő az alsó felszín közepén
+        fek = .17 * (1 - v[12]) * np.interp(u, [.35, .9, 2.2, 3.2], [0, 1, 1, 0])[:, None] * np.exp(-(X / .20) ** 2) * (cs < -.5); P[..., 1] -= n[:, None, 1] * fek; P[..., 2] -= n[:, None, 0] * fek
     if ZL is not None: P = elore(P, ZL)
     # simítás a rácson (a középvonal felső pontjai rögzítve: ez a fonetikai mérce)
     fix = P[:, 0].copy()
@@ -268,9 +270,9 @@ YY, ZZ = np.mgrid[0:KH, 0:KW]; ZZ = KZ - ZZ / KR; YY = KY - YY / KR
 
 LAB = np.array([[0, .035], [.03, .075], [.10, .125], [.20, .18], [.32, .225], [.42, .24], [.55, .215], [.70, .165], [.85, .105], [.95, .05], [1, 0]])
 LIN = np.array([[.96, -.05], [.86, -.115], [.72, -.19], [.60, -.25], [.50, -.30], [.43, -.315], [.36, -.28], [.27, -.18], [.17, -.105], [.08, -.07], [.02, -.045]])
-def metszofog(el, cs):
+def metszofog(el, cs, sl=1.12, sn=1.12):
     """Metszőfog hosszmetszete a rágóéltől a gyökércsúcsig: körvonal, dentin, fogbél (z, y)."""
-    t = cs - el; L = np.linalg.norm(t); n = np.array([t[1], -t[0]]) / L; n = n if n[0] > 0 else -n; f = lambda q: smooth(el + t * q[:, :1] + n * q[:, 1:] * 1.12, 6, True)
+    t = cs - el; L = np.linalg.norm(t); n = np.array([t[1], -t[0]]) / L; n = n if n[0] > 0 else -n; f = lambda q: smooth(el + t * q[:, :1] + n * q[:, 1:] * np.where(q[:, 1:] > 0, sl, sn), 6, True)
     zs = lambda q: q[:, 1] - np.sign(q[:, 1]) * np.minimum(np.abs(q[:, 1]) * .8, .085 * np.clip((.47 - q[:, 0]) / .16, 0, 1)); a, b = LAB.copy(), LIN.copy(); a[:, 1] = zs(LAB); b[:, 1] = zs(LIN); a[:, 0] = np.maximum(a[:, 0], .055); b[:, 0] = np.maximum(b[:, 0], .065)
     w = np.array([[.20, .004], [.28, .04], [.42, .05], [.62, .034], [.80, .022], [.97, .010]]); k = np.interp(w[:, 0], LAB[:, 0], LAB[:, 1]) * .5 + np.interp(w[:, 0], LIN[::-1, 0], LIN[::-1, 1]) * .5
     return f(np.vstack([LAB, LIN])), f(np.vstack([a[1:], b[:-1]])), f(np.vstack([np.c_[w[:, 0], k + w[:, 1]], np.c_[w[:, 0], k - w[:, 1]][::-1]]))
@@ -280,7 +282,8 @@ def fest(ict, X, v, m, vagott=True, T_fog=None):
     u, a, b = m['ny']; nyp = np.vstack([a, b[::-1]]); nym = polg(nyp) & m['fej']
     fogm, dent, belm = np.zeros_like(szov), np.zeros_like(szov), np.zeros_like(szov)
     for fel in (0, 1):                                                # a két középső metsző
-        q = X[np.unique(T_fog[(ict.jw[T_fog[:, 0]] < .5) == bool(fel)])][:, [2, 1]]; i, j = (q[:, 1].argmin(), q[:, 1].argmax())[::1 if fel else -1]; k1, k2, k3 = metszofog(q[i], q[j] * (.80 if fel else .90) + q[i] * (.20 if fel else .10)); fogm |= polg(k1); dent |= polg(k2); belm |= polg(k3)
+        q = X[np.unique(T_fog[(ict.jw[T_fog[:, 0]] < .5) == bool(fel)])][:, [2, 1]]; o = q[:, 1].argsort(); n7 = max(3, len(q) // 9); el, cs = (q[o[:n7]].mean(0), q[o[-n7:]].mean(0))[::1 if fel else -1]; t = cs - el; L = np.linalg.norm(t); t /= L; el = el - t * max(0, -((q - el) @ t).min()); nn = np.array([t[1], -t[0]]); nn = nn if nn[0] > 0 else -nn; e_ = (q - el) @ nn
+        k1, k2, k3 = metszofog(el, el + t * L * (.86 if fel else .96), e_.max() / .24 * .94, -e_.min() / .315 * .94); fogm |= polg(k1); dent |= polg(k2); belm |= polg(k3)
     nym[fogm > 0] = 0
     talpm = np.zeros_like(szov); mask = szov | fogm | (nym if vagott else talpm); lyuk = cv2.morphologyEx(szov | nym, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)) & (YY < -5.3) & (ZZ > 4.6) & (ZZ < 9.6); szov |= lyuk.astype(np.uint8) & (1 - nym); mask |= szov
     ds = sdf(szov); C = np.ones((KH, KW, 3)) * SZIN['zsir']; h = np.zeros((KH, KW))
@@ -331,10 +334,10 @@ def fal(ict, m, v, X=None, T=None):
         c0, c1 = int((KZ - 5.75) / d), int((KZ - 5.35) / d); s5 = np.where(o[:, c0:c1] < 50, o[:, c0:c1], np.nan); van = (~np.isnan(s5)).any(1); s5 = np.array([np.nanmean(r_) if t_ else 0 for r_, t_ in zip(s5, van)]); g = lambda q_: ndimage.gaussian_filter1d(q_.astype(float), 3); wv = g(van); s5 = g(s5 * van) / np.maximum(wv, 1e-3)
         cel = np.where((zz > 5.55) & (o < 50), o, s5[:, None]) + .03; k = sst(4.0, 5.5, zz) * sst(.5, 1., wv)[:, None] * (zz < 7.2); D = np.where(k > 0, D * (1 - k) + cel * k, D)
     def redo(P, r0, h0): Q = smooth(np.array(P, float), 60); dd = np.full(M.shape, 9.); [np.minimum(dd, np.hypot(zz - a, yy - b), out=dd) for a, b in Q]; return h0 * np.exp(-(dd / r0) ** 2)
-    kagylo = redo([[10.5, -.36], [9.4, -.24], [7.6, -.20], [6.1, -.28]], .24, .62) + redo([[9.7, .28], [8.4, .42], [6.9, .38], [6.0, .22]], .22, .6) + redo([[7.8, .98], [6.9, .94], [6.1, .74]], .16, .4)
+    kagylo = redo([[10.5, -.36], [9.4, -.24], [7.6, -.20], [6.1, -.28]], .24, .62) + redo([[9.7, .28], [8.4, .42], [6.9, .38], [6.0, .22]], .22, .6) + redo([[7.8, .98], [6.9, .94], [6.1, .74]], .16, .4); kagylo *= sst(5.5, 7.4, zz) * sst(11.2, 10.2, zz)
     vel = v[6]; ivek = redo([[5.1, -1.7 - .3 * vel], [4.75, -2.7 - .3 * vel], [4.8, -3.8], [5.2, -4.9]], .20, .50) + redo([[4.6, -1.9 - .4 * vel], [4.0, -3.0 - .2 * vel], [3.75, -4.4], [3.7, -6.0]], .18, .42) + redo([[4.45, -3.2], [4.4, -3.9]], .34, .28)
     hang = redo([[4.5, -9.42], [3.6, -9.42]], .09, .5) + redo([[4.45, -9.02], [3.65, -8.98]], .11, .35)
-    M = cv2.dilate(M0, np.ones((13, 13), np.uint8)); X = -np.maximum(D - (kagylo + ivek + hang) * np.clip(D / 1.0, 0, 1), 0) - .004; X = np.where(sd < 0, -.012, X); P = np.stack([X, yy, zz], -1)
+    M = cv2.dilate(M0, np.ones((13, 13), np.uint8)); X = -np.maximum(D - (kagylo + ivek + hang) * np.clip(D / 1.0, 0, 1), 0) - .004; X = np.where(sd < 0, -.012, X); M = M & cv2.erode(cv2.resize(m['fej'], (W, H), interpolation=cv2.INTER_AREA), np.ones((3, 3), np.uint8)); P = np.stack([X, yy, zz], -1)
     orr = sst(-1.0, -.5, yy) * sst(3.4, 4.2, zz); c = np.array(rgb('#c08480')) * (1 - orr[..., None]) + np.array(rgb('#d6aaa2')) * orr[..., None]
     k = np.clip(hang / .5, 0, 1)[..., None]; c = c * (1 - k) + rgb('#ecd9cc') * k; c = np.clip(c + (ivek * .10)[..., None], 0, 1)
     F = racs(H, W); F = F[(M.reshape(-1)[F]).all(1)]; q = P.reshape(-1, 3)[F[:, 0]]; F = F[(q[:, 2] < 6.4) | (q[:, 1] > -1.0)]; fal.racs = (X, d); return P.reshape(-1, 3), F, c.reshape(-1, 3)
