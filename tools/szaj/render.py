@@ -87,19 +87,19 @@ def nyelvanyag():
     c = a.mix(a.m2('MULTIPLY', per, .55), c, lin('#b9484f')); h = a.m2('ADD', a.m2('MULTIPLY', fili, .55), a.m2('MULTIPLY', fung, .8))
     n = a.bump(h, a.m2('MULTIPLY', hat, .60), .022); n = a.bump(a.zaj(uv, 1.6, 4), .28, .07, n); nl = a.bump(a.zaj(uv, 5, 3), .25, .03)
     return a.set(szin=c, erdes=a.m2('ADD', .38, a.m2('MULTIPLY', hat, .14)), sss=1., sssr=(1., .28, .20), ssss=.11, normal=n, lakk=.55, lakke=a.m2('ADD', .12, a.m2('MULTIPLY', a.zaj(uv, 3, 2), .16)), lakkn=nl)
-def iny(nev='iny', c1='#cf7f7a', c2='#b8605f', s=.08):
+def iny(nev='iny', c1='#d3908a', c2='#c17570', s=.07):
     a = Anyag(nev); q = a.attr('rest', 'Vector'); n = a.bump(a.zaj(q, 5, 4), .25, .05); n = a.bump(a.zaj(q, 24, 2), .10, .012, n); return a.set(szin=a.mix(a.szur(a.zaj(q, 1.7, 4), .32, .7), lin(c1), lin(c2)), erdes=.42, sss=1., sssr=(1., .3, .2), ssss=s, normal=n, lakk=.45, lakke=.18)
 def foganyag():
     a = Anyag('fog'); nyak = a.attr('nyak'); q = a.attr('rest', 'Vector'); c = a.mix(nyak, lin('#f4efe3'), lin('#e9d9b8')); return a.set(szin=a.mix(a.m2('MULTIPLY', a.zaj(q, 3, 2), .25), c, lin('#efe6d2')), erdes=.24, sss=1., sssr=(1., .8, .6), ssss=.06, normal=a.bump(a.zaj(q, 3.4, 3), .10, .04), lakk=.6, lakke=.08)
 def szines(nev, erdes=.45, lakk=.35): a = Anyag(nev); q = a.attr('rest', 'Vector'); return a.set(szin=a.attr('szin', 'Color'), erdes=erdes, sss=.6, sssr=(1., .35, .25), ssss=.08, lakk=lakk, lakke=.2, normal=a.bump(a.zaj(q, 4, 4), .22, .06))
-SIK_IMG = {}
+SIK_N = {}
 def sikanyag():
     a = Anyag('sik'); uv = a.n('UVMap', uv_map='uv').outputs[0]
-    for k in ('szin', 'mag'): i = bpy.data.images.new(k, anat.KW, anat.KH, alpha=True, float_buffer=k == 'mag'); i.colorspace_settings.name = 'sRGB' if k == 'szin' else 'Non-Color'; i.alpha_mode = 'CHANNEL_PACKED'; SIK_IMG[k] = i
-    sz = a.n('TexImage', {'Vector': uv}, image=SIK_IMG['szin'], interpolation='Linear', extension='EXTEND'); mg = a.n('TexImage', {'Vector': uv}, image=SIK_IMG['mag'], interpolation='Cubic', extension='EXTEND')
-    a.set(szin=sz.outputs[0], erdes=.5, sss=0., spec=.35, normal=a.bump(mg.outputs[0], 1., 1.), lakk=.12, lakke=.3); tr = a.n('BsdfTransparent'); mx = a.n('MixShader', {0: mg.outputs['Alpha'], 1: tr.outputs[0], 2: a.p.outputs[0]}); a.t.links.new(mx.outputs[0], a.out.inputs[0]); return a.m
-def tex_tol(C, al, h):
-    for k, q in (('szin', np.dstack([C, np.ones_like(al)])), ('mag', np.dstack([h, h, h, al]))): SIK_IMG[k].pixels.foreach_set(q[::-1].astype(np.float32).reshape(-1)); SIK_IMG[k].update()
+    sz = a.n('TexImage', {'Vector': uv}, image=uj_kep('szin'), interpolation='Linear', extension='EXTEND'); mg = a.n('TexImage', {'Vector': uv}, image=uj_kep('mag'), interpolation='Cubic', extension='EXTEND')
+    SIK_N.update(szin=sz, mag=mg); a.set(szin=sz.outputs[0], erdes=.5, sss=0., spec=.35, normal=a.bump(mg.outputs[0], 1., 1.), lakk=.12, lakke=.3); tr = a.n('BsdfTransparent'); mx = a.n('MixShader', {0: mg.outputs['Alpha'], 1: tr.outputs[0], 2: a.p.outputs[0]}); a.t.links.new(mx.outputs[0], a.out.inputs[0]); return a.m
+def uj_kep(k): i = bpy.data.images.new(k, anat.KW, anat.KH, alpha=True, float_buffer=k == 'mag'); i.colorspace_settings.name = 'sRGB' if k == 'szin' else 'Non-Color'; i.alpha_mode = 'CHANNEL_PACKED'; return i
+def tex_tol(C, al, h):                                               # kockánként új kép, mert a Cycles a régit gyorsítótárból venné
+    for k, q in (('szin', np.dstack([C, np.ones_like(al)])), ('mag', np.dstack([h, h, h, al]))): i = uj_kep(k); i.pixels.foreach_set(q[::-1].astype(np.float32).reshape(-1)); i.update(); regi = SIK_N[k].image; SIK_N[k].image = i; bpy.data.images.remove(regi)
 
 # ---------- hálók ----------
 def gyuruk():
@@ -127,17 +127,19 @@ Fgl = [f for i in ict.R['iny'] for f in [ict.F[i]] if ict.jw[f].mean() >= .3 and
 Fte = [ict.F[i] for i in ict.R['fog']]; Fzs = [ict.F[i] for i in ict.R['zsak'] if IV[ict.F[i], 2].mean() > (5.2 if OLD else .5)]
 tri = lambda F: np.array([(f[0], f[k], f[k + 1]) for f in F for k in range(1, len(f) - 1)]); Tgu, Tgl = tri(Fgu), tri(Fgl); Tfel = np.vstack([Tgu, te[ict.jw[te[:, 0]] < .5]]); Told = np.vstack([Tgu, Tgl, te])
 c = IV[te]; KOZEPFOG = te[(c[:, :, 0].min(1) > -.9) & (c[:, :, 0].max(1) <= 1e-3) & (c[:, :, 2].mean(1) > 9)]
-aj, aju = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
-if OLD:                                                             # az orrlyuk belseje a metszetben zavarna
-    Fa = [f for f in Fa if not (np.abs(V0[f, 0]).max() < 1.45 and V0[f, 1].min() > -1.05 and V0[f, 2].mean() < 11.95 and V0[f, 1].max() < 1.3 and np.abs(V0[f, 0]).min() > .12)]
+Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); aj, aju = gyuruk(); V0 = ict.V0; pirossag = np.exp(-(((V0[:9409, 1] + .2) / 1.0) ** 2 + (V0[:9409, 0] / 1.3) ** 2)) * .55 + np.exp(-(((V0[:9409, 1] + 1.8) / 2.) ** 2 + ((np.abs(V0[:9409, 0]) - 5.2) / 2.) ** 2)) * .5 + np.exp(-(((V0[:9409, 1] + 6.4) / 1.) ** 2 + (V0[:9409, 0] / 1.6) ** 2)) * .35
+if OLD:                                                             # az orrlyuk belseje a metszetben zavarna: ami az oldalfal elé lógna, kimarad
+    v0 = np.array(Z['m']['pose'], float); X0 = ict.poz({}, v0[0]); m0 = anat.metszet(ict, X0, v0); anat.fal(ict, m0, v0); FX, fd = anat.fal.racs; j = np.clip(((anat.KY - X0[:9409, 1]) / fd).astype(int), 0, FX.shape[0] - 1); i = np.clip(((anat.KZ - X0[:9409, 2]) / fd).astype(int), 0, FX.shape[1] - 1)
+    um = np.asarray(m0['ureg'])[np.clip(((anat.KY - X0[:9409, 1]) * anat.KR).astype(int), 0, anat.KH - 1), np.clip(((anat.KZ - X0[:9409, 2]) * anat.KR).astype(int), 0, anat.KW - 1)] > 0
+    log = um & (X0[:9409, 0] > FX[j, i] - .12) & (X0[:9409, 0] < -.05) & (X0[:9409, 1] > -1.05) & (X0[:9409, 2] > 9.5); Fa = [f for f in Fa if not log[[q for q in f if q < 9409]].any()]
 OB = {}
 def egy(nev, F, anyag, sub, **kw): idx, F2 = resz(None, fel(F)); OB[nev] = (halo(nev, IV[idx], F2, anyag, sub, {'rest': V0[idx], **{k: v[idx] for k, v in kw.items()}}), idx)
 teli = lambda a: np.concatenate([a, np.zeros((len(IV) - len(a),) + a.shape[1:])])
-egy('arc', Fa, bor(), 2, ajak=teli(aj), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#a4504f', '#8a3d40', .06), 1)
+egy('arc', Fa, bor(), 2, ajak=teli(aj), pir=teli(pirossag), aju=teli(aju)); egy('felso', Fgu, iny(), 1); egy('also', Fgl, iny('iny2'), 1); egy('zsak', Fzs, iny('zsak', '#a8605e', '#8f4b4c', .06), 1)
 fy = V0[:, 1]; nyak = np.where(ict.jw < .5, anat.sst(-2.7, -1.9, fy), anat.sst(-4.2, -5.0, fy)); egy('fog', Fte, foganyag(), 1, nyak=nyak)
 NYF = anat.racs_lapok(anat.NA, anat.NK); ph = np.arange(anat.NK) / anat.NK * 2 * np.pi; dors = np.tile(anat.sst(-.15, .45, np.cos(ph)), anat.NA); perem = np.tile(np.exp(-((np.cos(ph) - .05) / .33) ** 2), anat.NA)
 KW = dict(kozel=1. if not OLD else (.02 if arg.nyelv == 'vagott' else .55))
-Z = json.load(open(IDE + '/pozok.json', encoding='utf8')); AJ = json.load(open(IDE + '/ajak.json', encoding='utf8'))
+AJ = json.load(open(IDE + '/ajak.json', encoding='utf8'))
 def allas(nev, q='pose'):
     if nev == 'rest': nev, q = 'm', 'pose'
     return np.array(Z[nev][q], float), AJ[nev].get(q, {})
@@ -153,12 +155,12 @@ def kocka(v, w):
     m = anat.metszet(ict, X, v, ZL)
     lp, lf = anat.lagyszaj(m, v)
     if not OLD: q = lp.copy(); q[:, 0] *= -1; lf = np.vstack([lf, lf[:, ::-1] + len(lp)]); lp = np.vstack([lp, q])
-    if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#cd8079', '#bb6863'), 1, {'rest': lp})
+    if 'lagy' not in din: din['lagy'] = halo('lagy', lp, lf, iny('lagy', '#d3918a', '#c47d76'), 1, {'rest': lp})
     else: tol(din['lagy'], lp)
     if OLD:
-        C, al, h = anat.fest(ict, X, v, m, arg.nyelv == 'vagott', KOZEPFOG); tex_tol(C, al, h); fp, ff, fc = anat.fal(ict, m, v)
+        C, al, h = anat.fest(ict, X, v, m, True, KOZEPFOG); tex_tol(C, al, h); fp, ff, fc = anat.fal(ict, m, v)
         if 'fal' in din: bpy.data.objects.remove(din['fal'], do_unlink=True)
-        din['fal'] = halo('fal', fp, ff, din.setdefault('falanyag', szines('fal')), 0, {'szin': np.c_[[np.where(fc <= .04045, fc / 12.92, ((fc + .055) / 1.055) ** 2.4)][0], np.ones(len(fc))], 'rest': fp})
+        din['fal'] = halo('fal', fp, ff, din.setdefault('falanyag', szines('fal', .5, .22)), 0, {'szin': np.c_[[np.where(fc <= .04045, fc / 12.92, ((fc + .055) / 1.055) ** 2.4)][0], np.ones(len(fc))], 'rest': fp})
 if OLD:
     s = np.array([[0, anat.KY - anat.KH / anat.KR, anat.KZ], [0, anat.KY - anat.KH / anat.KR, anat.KZ - anat.KW / anat.KR], [0, anat.KY, anat.KZ - anat.KW / anat.KR], [0, anat.KY, anat.KZ]]); halo('sik', s, [[0, 1, 2, 3]], sikanyag(), 0, uv=[[0, 0], [1, 0], [1, 1], [0, 1]])
 elif True:

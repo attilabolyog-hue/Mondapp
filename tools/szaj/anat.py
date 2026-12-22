@@ -119,6 +119,7 @@ def fel_terkep(X, T):                                             # H(x, z): a f
     W, H = int(3.6 * RS), int(8 * RS); o = np.full((H, W), 9.); P = np.stack([np.abs(X[:, 0]) * RS, (X[:, 2] - 4) * RS, X[:, 1]], 1); _low(P, T, W, H, o)
     return o
 def oldal_terkep(X, T):                                           # Xmax(y, z): a középvonaltól az első fal
+    T = T[np.abs(X[T][:, :, 0]).mean(1) > .95]                     # a metszőket az eleje_terkep kezeli
     W, H = int(8 * RS), int(7 * RS); o = np.full((H, W), 9.); P = np.stack([(X[:, 2] - 3) * RS, (X[:, 1] + 7) * RS, np.abs(X[:, 0])], 1); _low(P, T, W, H, o)
     return ndimage.minimum_filter(o, 3)
 def eleje_terkep(X, T):                                          # Zmax(x, y): a fogak és az íny nyelv felőli oldala elöl
@@ -130,7 +131,8 @@ def _minta(M, u, v): return ndimage.map_coordinates(M, [np.clip(v, 0, M.shape[0]
 
 # ---------- a nyelv ----------
 NA, NK = 72, 56                                                   # bordák a hegytől a gyökig, pontok körben
-WID = np.array([[0, 0], [.03, 6.5], [.1, 11.5], [.25, 16], [.5, 20], [.9, 24.5], [1.6, 29], [2.4, 32], [3.4, 33.5], [4.6, 33], [6, 29], [7, 24]])
+def szeles(l, tip):                                                # félszélesség (cm) a hegytől mért ívhossz szerint: lekerekített hegy, legszélesebb a zápfogaknál
+    a = 1.9 / max(tip, .5); return np.where(l < a, 1.62 * np.sqrt(np.clip(1 - (1 - l / a) ** 2, 0, 1)), 1.62 + np.interp(l, [a, a + 2.2, 7, 8.6, 10.5], [0, .30, .32, .1, -.2]))
 EDGE = np.array([[0, .5], [.5, .5], [1.2, .42], [2.2, .30], [3.4, .26], [5, .27], [6, .32], [7, .4]])   # a nyelv pereme: a felszíntől mért mélység aránya
 def nyelv_kozep(v, ZL=None):
     """A középvonal felső és alsó görbéje bordánként, (z, y) cm."""
@@ -154,12 +156,16 @@ def nyelv_kozep(v, ZL=None):
 def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     """A nyelv zárt hálója: (pontok, UV) rács [NA, NK]. kozel: a néző felőli oldal szélessége (oldalnézetben keskenyebb)."""
     side, gr, tip = v[8], v[7], v[9]; u, a, b = nyelv_kozep(v, ZL); L = np.linalg.norm(b - a, axis=1); n = (a - b) / (L[:, None] + 1e-9)
-    n[0] = n[1]; W = np.interp(u, WID[:, 0], WID[:, 1]) * E * np.interp(u, [0, 1.2, 2.4], [np.sqrt(tip), np.sqrt(tip) * .5 + .5, 1]); e = np.interp(u, EDGE[:, 0], EDGE[:, 1])
+    n[0] = n[1]; W = szeles(np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))], tip); e = np.interp(u, EDGE[:, 0], EDGE[:, 1])
     if side < 0: W = W * (1 + .16 * side * np.exp(-((u - 1.6) / 1.6) ** 2))
     ph = np.arange(NK) / NK * 2 * np.pi                            # 0 fent középen, pi/2 közeli (+x) perem, pi lent, 3pi/2 távoli perem
     sn, cs = np.sin(ph), np.cos(ph); top = cs >= 0
     ex = np.where(top, 2 / 2.5, 2 / 1.9); X = np.sign(sn) * np.abs(sn) ** ex * np.ones((NA, 1)); X = X * W[:, None] * np.where(sn > 0, kozel, 1.)
-    dep = np.where(top, e[:, None] * (1 - np.abs(cs) ** (2 / 2.2)), e[:, None] + (1 - e[:, None]) * np.abs(cs) ** (2 / 1.7)) * L[:, None]
+    alj = np.ones((NA, NK))
+    if kozel < .99:                                                 # metszetben a közeli fél csak a szabad nyelvtest: alul visszahajlik a síkba, alatta az izom metszete látszik
+        ph2 = np.where((ph > np.pi / 2) & (ph < np.pi), np.pi / 2 + (ph - np.pi / 2) * (NK / 4) / (NK / 4 - 1), ph); sn, cs = np.sin(ph2), np.cos(ph2); kz = (ph > 0) & (ph < np.pi - 1e-6)
+        X[:, kz] = ((np.abs(sn) ** ex)[None] * W[:, None] * kozel)[:, kz]; alj[:, kz] = np.interp(u, [0, .5, 1.3, 2.2, 3.6, 5, 6, 7], [1, 1, .86, .62, .50, .50, .55, .7])[:, None]; X[:, NK // 2 - 1] = -.02
+    dep = np.where(top, e[:, None] * (1 - np.abs(cs) ** (2 / 2.2)), e[:, None] + (alj - e[:, None]) * np.abs(cs) ** (2 / 1.7)) * L[:, None]
     P = np.empty((NA, NK, 3)); P[..., 0] = X; P[..., 2] = a[:, None, 0] - n[:, None, 0] * dep; P[..., 1] = a[:, None, 1] - n[:, None, 1] * dep
     ax = np.abs(X); far = (X <= 0) | (kozel >= .99); tw = sst(-.25, .35, cs)      # tw: mennyire felső felszín
     # középbarázda (enyhe, mindig) és oldalsó perem
@@ -168,7 +174,7 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     if H is not None:
         z = P[..., 2]; hm = _minta(H, ax * RS, (z - 4) * RS); hr = roof_y(z) - np.clip(ax / 1.9, 0, 1.2) ** 2.6 * .95
         k = 1 - sst(4.7, 5.3, z); hm = np.where(hm > 5, hr, hm); roof = hm * (1 - k) + hr * k          # hátul a lágy szájpad
-        zone = np.interp(u, [0, .15, .6, 4.4, 5.6], [0, .6, 1, 1, 0])[:, None]
+        zone = np.interp(u, [0, .15, .6, 4.4, 5.6] if tip > .99 else [0, .9, 2.0, 4.4, 5.6], [0, .6, 1, 1, 0])[:, None]
         g0, gw = (.55 * (1 - gr) + .14 * gr, .30) if gr > 0 else (.75, .75)                        # vályú: a perem már a közép mellett felér
         if side > 0:
             kont = sst(g0, g0 + gw, ax) * tw * zone * far * min(1, side); gap = roof - .015 - P[..., 1]
@@ -181,9 +187,10 @@ def nyelv(v, H=None, XM=None, ZL=None, kozel=1.):
     if ZL is not None: P = elore(P, ZL)
     # simítás a rácson (a középvonal felső pontjai rögzítve: ez a fonetikai mérce)
     fix = P[:, 0].copy()
-    for _ in range(3):
+    for _ in range(6):
         Q = P.copy(); Q[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4; Q = (np.roll(Q, 1, 1) + 2 * Q + np.roll(Q, -1, 1)) / 4; Q[0] = P[0]; P = Q
         P[:, 0, 1] = fix[:, 1]; P[:, 0, 2] = fix[:, 2]; P[:, 0, 0] = 0
+        if kozel < .99: P[:, NK // 2 - 1, 0] = -.02
         if H is not None: P[:, 0, 1] = np.minimum(P[:, 0, 1], roof_y(P[:, 0, 2]) - .012)
     # UV: ívhossz a középvonalon és oldalra, cm (a nyelvvel együtt mozgó mintázathoz)
     l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; l = l / l[-1] * 9.6; U = np.repeat(l[:, None], NK, 1); r = np.linspace(-1, 1, NK, endpoint=False)
@@ -297,7 +304,7 @@ def fest(ict, X, v, m, vagott=True, T_fog=None):
     C = C * (1 - pir[..., None]) + SZIN['ajak'] * pir[..., None]
     # fogak: zománc, dentin, fogbél
     if fogm.any():
-        df = sdf(fogm); C = rak(C, df, SZIN['fog'], .012); kor = sst(.05, .075, df); C = C * (1 - kor[..., None]) + SZIN['dentin'] * kor[..., None]; k = sst(.15, .175, df)[..., None] * .8; C = C * (1 - k) + SZIN['bel'] * k; h += .03 * sst(0, .06, df)
+        df = sdf(fogm); C = rak(C, df, SZIN['fog'], .012); kor = sst(.05, .075, df); C = C * (1 - kor[..., None]) + SZIN['dentin'] * kor[..., None]; k = sst(.24, .275, df)[..., None] * .55; C = C * (1 - k) + SZIN['bel'] * k; h = h * (1 - sst(-.01, .02, df)) + (.03 + .03 * sst(0, .06, df)) * sst(-.01, .02, df)
     dm = sdf(mask.astype(np.uint8)); h += .05 * sst(0, .07, dm); al = sst(-.6 / KR, .6 / KR, dm)
     return np.clip(C, 0, 1), al, h
 
@@ -305,7 +312,7 @@ def fest(ict, X, v, m, vagott=True, T_fog=None):
 WS = .26                                                          # a felfújt fal felbontása a vászonhoz képest
 def fal(ict, m, v):
     """A légút túlsó oldalfala: Poisson-felfújás, amely a metszet szélén pontosan a síkba simul. Rács + szín."""
-    M = polg(m['szaj'], m['orr'], w=int(KW * WS), h=int(KH * WS), s=WS) | cv2.resize(m['ureg'] | m['velm'] | m['epm'], (int(KW * WS), int(KH * WS)), interpolation=cv2.INTER_AREA); M = cv2.dilate(M, np.ones((3, 3), np.uint8)); M[[0, -1]] = 0; M[:, [0, -1]] = 0
+    M = polg(m['szaj'], m['orr'], w=int(KW * WS), h=int(KH * WS), s=WS) | cv2.resize(m['ureg'] | m['velm'] | m['epm'], (int(KW * WS), int(KH * WS)), interpolation=cv2.INTER_AREA); M = cv2.dilate(M, np.ones((7, 7), np.uint8)); M[[0, -1]] = 0; M[:, [0, -1]] = 0
     n = int(M.sum()); I = -np.ones(M.shape, int); I[M > 0] = np.arange(n); y, x = np.nonzero(M); d = 1 / (KR * WS); r, c, w = [np.arange(n)], [np.arange(n)], [np.full(n, 4.)]
     for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)): j = I[y + dy, x + dx]; k = j >= 0; r.append(np.arange(n)[k]); c.append(j[k]); w.append(np.full(k.sum(), -1.))
     u = spsolve(sparse.csc_matrix((np.concatenate(w), (np.concatenate(r), np.concatenate(c))), (n, n)), np.full(n, 2. * d * d)); D = np.zeros(M.shape); D[y, x] = np.sqrt(np.maximum(u, 0)) * 1.55; D = 2.1 * np.tanh(D / 2.1)
@@ -315,9 +322,9 @@ def fal(ict, m, v):
     vel = v[6]; ivek = redo([[5.1, -1.7 - .3 * vel], [4.75, -2.7 - .3 * vel], [4.8, -3.8], [5.2, -4.9]], .20, .50) + redo([[4.6, -1.9 - .4 * vel], [4.0, -3.0 - .2 * vel], [3.75, -4.4], [3.7, -6.0]], .18, .42) + redo([[4.45, -3.2], [4.4, -3.9]], .34, .28)
     hang = redo([[4.5, -9.42], [3.6, -9.42]], .09, .5) + redo([[4.45, -9.02], [3.65, -8.98]], .11, .35)
     X = -np.maximum(D - (kagylo + ivek + hang) * np.clip(D / 1.0, 0, 1), 0) - .004; P = np.stack([X, yy, zz], -1)
-    orr = sst(-1.0, -.5, yy) * sst(3.4, 4.2, zz); c = np.array(rgb('#b5615f')) * (1 - orr[..., None]) + np.array(rgb('#c98583')) * orr[..., None]
+    orr = sst(-1.0, -.5, yy) * sst(3.4, 4.2, zz); c = np.array(rgb('#b97a76')) * (1 - orr[..., None]) + np.array(rgb('#cf9f98')) * orr[..., None]
     k = np.clip(hang / .5, 0, 1)[..., None]; c = c * (1 - k) + rgb('#ecd9cc') * k; c = np.clip(c + (ivek * .10)[..., None], 0, 1)
-    F = racs(H, W); F = F[(M.reshape(-1)[F]).all(1)]; q = P.reshape(-1, 3)[F[:, 0]]; F = F[(q[:, 2] < 6.4) | (q[:, 1] > -1.0)]; return P.reshape(-1, 3), F, c.reshape(-1, 3)
+    F = racs(H, W); F = F[(M.reshape(-1)[F]).all(1)]; q = P.reshape(-1, 3)[F[:, 0]]; F = F[(q[:, 2] < 6.4) | (q[:, 1] > -1.0)]; fal.racs = (X, d); return P.reshape(-1, 3), F, c.reshape(-1, 3)
 def lagyszaj(m, v, nx=26, k=10):
     """A lágy szájpad túlsó fele és a nyelvcsap."""
     V8 = m['V8']; vel = v[6]; top = smooth(V8[[0, 1, 2, 3]], k); bot = smooth(V8[[7, 6, 5, 4, 3]], k); top = cr(V8[[0, 1, 2, 3]], np.linspace(0, 3, 4 * k + 1)); L = np.vstack([top, bot[::-1][1:]]); n = len(L)
