@@ -114,10 +114,10 @@ export function vissza(eredmeny) {
 }
 // A felső képernyőt cseréli (pl. gyakorlás → kész).
 export function csere(nev, args = {}) { const k = verem.pop(); k.inst.ki?.(); k.inst.el.remove(); const n = {nev, args, inst: kepernyok[nev](args)}; verem.push(n); mutat(n, 28); }
-export function ful(nev) {
+export function ful(nev, x = 0) {
   while (verem.length) { const k = verem.pop(); k.inst.ki?.(); k.inst.el.remove(); }
   H.hush(); H.stopListening(); verem.push({nev, args: {}, inst: null}); felso().inst = kepernyok[nev]({});
-  mutat(felso(), 0); const i = FULEK.indexOf(nev); kapsz.to(i);
+  mutat(felso(), x); const i = FULEK.indexOf(nev); kapsz.to(i);
   $$(sav, 'button').forEach((b, j) => j === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
 }
 let kapsz;
@@ -126,7 +126,7 @@ export function indul(el) {
   const c = $(sav, '.kapszula'); kapsz = new Spring(0, x => { c.style.transform = `translateX(${x * 100}%)`; }, {eps: .002});
   gombok(sav, {ful: b => { H.buzz('erint'); if (felso()?.nev !== b.dataset.n) ful(b.dataset.n); }});
   window.vissza = () => vissza(); if (!H.native) addEventListener('popstate', () => { if (sajat) sajat--; else if (verem.length > 1) le(); });
-  ful('ma');
+  ful('ma', null);                            // induláskor nincs áttűnés: a tartalom az első kockán ott van
 }
 export const szinek = SZIN;
 

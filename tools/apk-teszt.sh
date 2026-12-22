@@ -9,7 +9,7 @@ inditas 12; adb exec-out screencap -p > teszt/1-indulas.png
 node tools/apk-teszt.mjs; R=$?
 adb exec-out screencap -p > teszt/2-utana.png
 adb shell svc wifi disable; adb shell svc data disable; sleep 3
-inditas 8; adb exec-out screencap -p > teszt/3-net-nelkul.png
+inditas 12; adb exec-out screencap -p > teszt/3-net-nelkul.png
 node tools/apk-teszt.mjs offline || R=1
 adb shell input keyevent 4; sleep 1; adb exec-out screencap -p > teszt/4-vissza.png
 adb logcat -d > teszt/logcat.txt; grep -E "FATAL EXCEPTION|chromium.*(Uncaught|ERROR:CONSOLE)" teszt/logcat.txt && R=1
