@@ -1,4 +1,3 @@
-{"gepek": 3, "feladat": [
- {"nev": "szembe-allo-1", "arg": "--nezet szembe --poz l,ü,á,rest,i --meret 660 --minta 40"},
- {"nev": "szembe-allo-2", "arg": "--nezet szembe --poz t,r,sz,s,k --meret 660 --minta 40"},
- {"nev": "oldal-l", "arg": "--nezet oldal --klip l --meret 660 --minta 32"}]}
+{"gepek": 2, "feladat": [
+ {"nev": "szembe-l-0", "arg": "--nezet szembe --klip l --meret 600 --minta 32 --resz 0/2"},
+ {"nev": "szembe-l-1", "arg": "--nezet szembe --klip l --meret 600 --minta 32 --resz 1/2"}]}
