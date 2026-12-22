@@ -1,0 +1,332 @@
+{
+ "alap": "guas",
+ "stilus": {
+  "guas": {
+   "t": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "e": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "j": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The scene fills the whole picture edge to edge. One clear simple motif. No text, no letters, no frame."
+  },
+  "nyomat": {
+   "t": "Mid-century colour lithograph of {s}. Printed like a 1960s Central European picture book: a few flat overlapping ink colours, bold simplified but realistic silhouette, grainy crayon texture in the shadows, slight misregistration of the plates, no outlines, deep wine-brown as the darkest ink, tomato red, ochre, sage green, dusty blue and cream. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "e": "Mid-century colour lithograph of {s}. Printed like a 1960s Central European picture book: a few flat overlapping ink colours, bold simplified but realistic silhouette, grainy crayon texture in the shadows, slight misregistration of the plates, no outlines, deep wine-brown as the darkest ink, tomato red, ochre, sage green, dusty blue and cream. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "j": "Mid-century colour lithograph of {s}. Printed like a 1960s Central European picture book: a few flat overlapping ink colours, bold simplified but realistic silhouette, grainy crayon texture in the shadows, slight misregistration of the plates, no outlines, deep wine-brown as the darkest ink, tomato red, ochre, sage green, dusty blue and cream. The scene fills the whole picture edge to edge. One clear simple motif. No text, no letters, no frame."
+  },
+  "foto": {
+   "t": "Studio photograph of {s}. Real, tactile and natural, shot on medium format with a large soft window light from the left, gentle contrast, rich true colours, fine detail, calm editorial still-life quality, nothing glossy or artificial. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "e": "Studio photograph of {s}. Real, tactile and natural, shot on medium format with a large soft window light from the left, gentle contrast, rich true colours, fine detail, calm editorial still-life quality, nothing glossy or artificial. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "j": "Studio photograph of {s}. Real, tactile and natural, shot on medium format with a large soft window light from the left, gentle contrast, rich true colours, fine detail, calm editorial still-life quality, nothing glossy or artificial. The scene fills the whole picture edge to edge. One clear simple motif. No text, no letters, no frame."
+  },
+  "papir": {
+   "t": "Cut-paper collage of {s}. Made by hand from layered pieces of painted paper with visible scissor-cut edges, fine paper grain and dry brush texture, small soft shadows between the layers, realistic proportions and colours, rich palette of tomato red, ochre, leaf green, cobalt, cream and deep wine-brown. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "e": "Cut-paper collage of {s}. Made by hand from layered pieces of painted paper with visible scissor-cut edges, fine paper grain and dry brush texture, small soft shadows between the layers, realistic proportions and colours, rich palette of tomato red, ochre, leaf green, cobalt, cream and deep wine-brown. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "j": "Cut-paper collage of {s}. Made by hand from layered pieces of painted paper with visible scissor-cut edges, fine paper grain and dry brush texture, small soft shadows between the layers, realistic proportions and colours, rich palette of tomato red, ochre, leaf green, cobalt, cream and deep wine-brown. The scene fills the whole picture edge to edge. One clear simple motif. No text, no letters, no frame."
+  },
+  "olaj": {
+   "t": "Small alla prima oil painting of {s}. Contemporary realist oil study: thick buttery visible brush strokes, precise drawing, true-to-life colour, strong soft light from the upper left, luminous colour in the shadows, deep wine-brown darks, elegant and warm. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "e": "Small alla prima oil painting of {s}. Contemporary realist oil study: thick buttery visible brush strokes, precise drawing, true-to-life colour, strong soft light from the upper left, luminous colour in the shadows, deep wine-brown darks, elegant and warm. The subject is complete, centred and large in the frame with a small even margin on all sides, on a perfectly plain, flat, empty pale grey background, no cast shadow on the background. No text, no letters, no frame.",
+   "j": "Small alla prima oil painting of {s}. Contemporary realist oil study: thick buttery visible brush strokes, precise drawing, true-to-life colour, strong soft light from the upper left, luminous colour in the shadows, deep wine-brown darks, elegant and warm. The scene fills the whole picture edge to edge. One clear simple motif. No text, no letters, no frame."
+  }
+ },
+ "kepek": {
+  "csalad-guas": {
+   "k": "e",
+   "s": "a Central European family of three generations standing close together, seen from the knees up: a grey-haired grandmother in a blue cardigan, a grandfather with white hair and a moustache, a dark-haired mother in a red dress and a father with short brown hair in a green sweater, about forty, and a girl of eight with brown plaits in front; calm warm faces, natural proportions",
+   "st": "guas",
+   "m": 11
+  },
+  "csalad-nyomat": {
+   "k": "e",
+   "s": "a Central European family of three generations standing close together, seen from the knees up: a grey-haired grandmother in a blue cardigan, a grandfather with white hair and a moustache, a dark-haired mother in a red dress and a father with short brown hair in a green sweater, about forty, and a girl of eight with brown plaits in front; calm warm faces, natural proportions",
+   "st": "nyomat",
+   "m": 11
+  },
+  "csalad-foto": {
+   "k": "e",
+   "s": "a Central European family of three generations standing close together, seen from the knees up: a grey-haired grandmother in a blue cardigan, a grandfather with white hair and a moustache, a dark-haired mother in a red dress and a father with short brown hair in a green sweater, about forty, and a girl of eight with brown plaits in front; calm warm faces, natural proportions",
+   "st": "foto",
+   "m": 11
+  },
+  "csalad-papir": {
+   "k": "e",
+   "s": "a Central European family of three generations standing close together, seen from the knees up: a grey-haired grandmother in a blue cardigan, a grandfather with white hair and a moustache, a dark-haired mother in a red dress and a father with short brown hair in a green sweater, about forty, and a girl of eight with brown plaits in front; calm warm faces, natural proportions",
+   "st": "papir",
+   "m": 11
+  },
+  "csalad-olaj": {
+   "k": "e",
+   "s": "a Central European family of three generations standing close together, seen from the knees up: a grey-haired grandmother in a blue cardigan, a grandfather with white hair and a moustache, a dark-haired mother in a red dress and a father with short brown hair in a green sweater, about forty, and a girl of eight with brown plaits in front; calm warm faces, natural proportions",
+   "st": "olaj",
+   "m": 11
+  },
+  "nagymama-guas": {
+   "k": "e",
+   "s": "a Central European grandmother about seventy-five years old, head and shoulders, silver-grey hair pinned up, kind wrinkled face with a gentle closed-mouth smile, small earrings, dark red cardigan over a cream blouse, looking at the viewer",
+   "st": "guas",
+   "m": 11
+  },
+  "nagymama-nyomat": {
+   "k": "e",
+   "s": "a Central European grandmother about seventy-five years old, head and shoulders, silver-grey hair pinned up, kind wrinkled face with a gentle closed-mouth smile, small earrings, dark red cardigan over a cream blouse, looking at the viewer",
+   "st": "nyomat",
+   "m": 11
+  },
+  "nagymama-foto": {
+   "k": "e",
+   "s": "a Central European grandmother about seventy-five years old, head and shoulders, silver-grey hair pinned up, kind wrinkled face with a gentle closed-mouth smile, small earrings, dark red cardigan over a cream blouse, looking at the viewer",
+   "st": "foto",
+   "m": 11
+  },
+  "nagymama-papir": {
+   "k": "e",
+   "s": "a Central European grandmother about seventy-five years old, head and shoulders, silver-grey hair pinned up, kind wrinkled face with a gentle closed-mouth smile, small earrings, dark red cardigan over a cream blouse, looking at the viewer",
+   "st": "papir",
+   "m": 11
+  },
+  "nagymama-olaj": {
+   "k": "e",
+   "s": "a Central European grandmother about seventy-five years old, head and shoulders, silver-grey hair pinned up, kind wrinkled face with a gentle closed-mouth smile, small earrings, dark red cardigan over a cream blouse, looking at the viewer",
+   "st": "olaj",
+   "m": 11
+  },
+  "kave-guas": {
+   "k": "t",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "st": "guas",
+   "m": 11
+  },
+  "kave-nyomat": {
+   "k": "t",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "st": "nyomat",
+   "m": 11
+  },
+  "kave-foto": {
+   "k": "t",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "st": "foto",
+   "m": 11
+  },
+  "kave-papir": {
+   "k": "t",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "st": "papir",
+   "m": 11
+  },
+  "kave-olaj": {
+   "k": "t",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "st": "olaj",
+   "m": 11
+  },
+  "kenyer-guas": {
+   "k": "t",
+   "s": "a round rustic loaf of Hungarian white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
+   "st": "guas",
+   "m": 11
+  },
+  "kenyer-nyomat": {
+   "k": "t",
+   "s": "a round rustic loaf of Hungarian white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
+   "st": "nyomat",
+   "m": 11
+  },
+  "kenyer-foto": {
+   "k": "t",
+   "s": "a round rustic loaf of Hungarian white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
+   "st": "foto",
+   "m": 11
+  },
+  "kenyer-papir": {
+   "k": "t",
+   "s": "a round rustic loaf of Hungarian white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
+   "st": "papir",
+   "m": 11
+  },
+  "kenyer-olaj": {
+   "k": "t",
+   "s": "a round rustic loaf of Hungarian white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
+   "st": "olaj",
+   "m": 11
+  },
+  "kutya-guas": {
+   "k": "t",
+   "s": "a friendly medium-sized brown and white mixed-breed dog sitting, whole body, three-quarter view, looking at the viewer",
+   "st": "guas",
+   "m": 11
+  },
+  "kutya-nyomat": {
+   "k": "t",
+   "s": "a friendly medium-sized brown and white mixed-breed dog sitting, whole body, three-quarter view, looking at the viewer",
+   "st": "nyomat",
+   "m": 11
+  },
+  "kutya-foto": {
+   "k": "t",
+   "s": "a friendly medium-sized brown and white mixed-breed dog sitting, whole body, three-quarter view, looking at the viewer",
+   "st": "foto",
+   "m": 11
+  },
+  "kutya-papir": {
+   "k": "t",
+   "s": "a friendly medium-sized brown and white mixed-breed dog sitting, whole body, three-quarter view, looking at the viewer",
+   "st": "papir",
+   "m": 11
+  },
+  "kutya-olaj": {
+   "k": "t",
+   "s": "a friendly medium-sized brown and white mixed-breed dog sitting, whole body, three-quarter view, looking at the viewer",
+   "st": "olaj",
+   "m": 11
+  },
+  "haz-guas": {
+   "k": "t",
+   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
+   "st": "guas",
+   "m": 11
+  },
+  "haz-nyomat": {
+   "k": "t",
+   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
+   "st": "nyomat",
+   "m": 11
+  },
+  "haz-foto": {
+   "k": "t",
+   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
+   "st": "foto",
+   "m": 11
+  },
+  "haz-papir": {
+   "k": "t",
+   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
+   "st": "papir",
+   "m": 11
+  },
+  "haz-olaj": {
+   "k": "t",
+   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
+   "st": "olaj",
+   "m": 11
+  },
+  "ember-guas": {
+   "k": "e",
+   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms relaxed at her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
+   "st": "guas",
+   "m": 11
+  },
+  "ember-nyomat": {
+   "k": "e",
+   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms relaxed at her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
+   "st": "nyomat",
+   "m": 11
+  },
+  "ember-foto": {
+   "k": "e",
+   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms relaxed at her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
+   "st": "foto",
+   "m": 11
+  },
+  "ember-papir": {
+   "k": "e",
+   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms relaxed at her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
+   "st": "papir",
+   "m": 11
+  },
+  "ember-olaj": {
+   "k": "e",
+   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms relaxed at her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
+   "st": "olaj",
+   "m": 11
+  },
+  "paradicsom-guas": {
+   "k": "t",
+   "s": "one ripe red tomato with its green stalk and leaves, a water-clear highlight on the skin",
+   "st": "guas",
+   "m": 11
+  },
+  "paradicsom-nyomat": {
+   "k": "t",
+   "s": "one ripe red tomato with its green stalk and leaves, a water-clear highlight on the skin",
+   "st": "nyomat",
+   "m": 11
+  },
+  "paradicsom-foto": {
+   "k": "t",
+   "s": "one ripe red tomato with its green stalk and leaves, a water-clear highlight on the skin",
+   "st": "foto",
+   "m": 11
+  },
+  "paradicsom-papir": {
+   "k": "t",
+   "s": "one ripe red tomato with its green stalk and leaves, a water-clear highlight on the skin",
+   "st": "papir",
+   "m": 11
+  },
+  "paradicsom-olaj": {
+   "k": "t",
+   "s": "one ripe red tomato with its green stalk and leaves, a water-clear highlight on the skin",
+   "st": "olaj",
+   "m": 11
+  },
+  "eszik-guas": {
+   "k": "e",
+   "s": "a grey-haired man about sixty-five in a blue shirt sitting at a small table and eating soup, seen from the front at chest height, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "st": "guas",
+   "m": 11
+  },
+  "eszik-nyomat": {
+   "k": "e",
+   "s": "a grey-haired man about sixty-five in a blue shirt sitting at a small table and eating soup, seen from the front at chest height, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "st": "nyomat",
+   "m": 11
+  },
+  "eszik-foto": {
+   "k": "e",
+   "s": "a grey-haired man about sixty-five in a blue shirt sitting at a small table and eating soup, seen from the front at chest height, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "st": "foto",
+   "m": 11
+  },
+  "eszik-papir": {
+   "k": "e",
+   "s": "a grey-haired man about sixty-five in a blue shirt sitting at a small table and eating soup, seen from the front at chest height, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "st": "papir",
+   "m": 11
+  },
+  "eszik-olaj": {
+   "k": "e",
+   "s": "a grey-haired man about sixty-five in a blue shirt sitting at a small table and eating soup, seen from the front at chest height, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "st": "olaj",
+   "m": 11
+  },
+  "kod-guas": {
+   "k": "j",
+   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "st": "guas",
+   "m": 11
+  },
+  "kod-nyomat": {
+   "k": "j",
+   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "st": "nyomat",
+   "m": 11
+  },
+  "kod-foto": {
+   "k": "j",
+   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "st": "foto",
+   "m": 11
+  },
+  "kod-papir": {
+   "k": "j",
+   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "st": "papir",
+   "m": 11
+  },
+  "kod-olaj": {
+   "k": "j",
+   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "st": "olaj",
+   "m": 11
+  }
+ }
+}
