@@ -3,7 +3,7 @@
 import sys, json, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-L, D = json.load(open(sys.argv[1], encoding='utf8'))['kepek'], sys.argv[2]; N = 960; r = np.random.default_rng(5)
+L, D = json.load(open(sys.argv[1], encoding='utf8'))['kepek'], sys.argv[2]; CSAK = sys.argv[3].split(',') if len(sys.argv) > 3 else None; N = 960; r = np.random.default_rng(5)
 BOR, PIROS, KREM, KORALL, KEK, OKKER = '#3e0e18', '#c8202c', '#fbf1df', '#f08a80', '#1e4e8c', '#e9a92b'
 FONT = os.path.join(os.path.dirname(__file__), '../../font')
 def zaj(sx, sy): return np.asarray(Image.fromarray((r.random((N // sy + 2, N // sx + 2)) * 255).astype('uint8')).resize((N, N), Image.BICUBIC), float) / 255 - .5
@@ -30,13 +30,15 @@ def ora(c, ejjel):
     if ejjel:
         fest(c, lambda d: (d.ellipse([560, 520, 720, 680], fill=255), d.ellipse([610, 495, 760, 645], fill=0)), OKKER)
         for x, y in [(300, 420), (350, 620), (640, 340)]: fest(c, lambda d: d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=255), OKKER)
-    else: fest(c, lambda d: (d.ellipse([410, 590, 550, 730], fill=255), [d.line([480 + 88 * math.cos(t), 660 + 88 * math.sin(t), 480 + 118 * math.cos(t), 660 + 118 * math.sin(t)], fill=255, width=16) for t in np.arange(0, 6.28, .785)]), OKKER)
-    fest(c, lambda d: d.line([480, 480, 480, 185], fill=255, width=26), j); fest(c, lambda d: d.line([480, 480, 480, 280], fill=255, width=50), PIROS); fest(c, lambda d: d.ellipse([440, 440, 520, 520], fill=255), PIROS)
+    elif ejjel is False: fest(c, lambda d: (d.ellipse([410, 590, 550, 730], fill=255), [d.line([480 + 88 * math.cos(t), 660 + 88 * math.sin(t), 480 + 118 * math.cos(t), 660 + 118 * math.sin(t)], fill=255, width=16) for t in np.arange(0, 6.28, .785)]), OKKER)
+    fest(c, lambda d: d.line([480, 480, 480, 185], fill=255, width=26), j); fest(c, lambda d: d.line([480, 480, 480, 280] if ejjel is not None else [480, 480, 300, 560], fill=255, width=50), PIROS if ejjel is not None else j); fest(c, lambda d: d.ellipse([440, 440, 520, 520], fill=255), PIROS)
 for id, k in L.items():
-    if k['k'] != 'p': continue
+    if k['k'] != 'p' or CSAK and id not in CSAK: continue
     t, *p = k['s'].split(); c = uj()
     try:
-        if t == 'ora': ora(c, p[1] == 'ejjel')
+        if t == 'ora' and p[1] == 'kesobb':   # az óramutató előre lép: később
+            ora(c, None); fest(c, lambda d: (d.arc([210, 210, 750, 750], 275, 352, fill=255, width=50), d.polygon([(640, 430), (820, 430), (730, 560)], fill=255)), PIROS)
+        elif t == 'ora': ora(c, p[1] == 'ejjel')
         elif t == 'nap':
             n = int(p[0]); db = 5 if abs(n) == 2 else 3; w = 900 // db - 24; h = int(w * 1.15); y = 420 if n else 330; X = lambda i: 30 + (i + db // 2) * (900 // db) + 12
             for i in range(-(db // 2), db // 2 + 1): lapka(c, X(i), y, w, h, PIROS if i == n else KREM)
@@ -67,6 +69,6 @@ for id, k in L.items():
         elif t == 'kor': fest(c, lambda d: (d.ellipse([60, 60, 900, 900], fill=255), d.ellipse([190, 190, 770, 770], fill=0)), PIROS)
         elif t == 'pont': fest(c, lambda d: d.ellipse([200, 200, 760, 760], fill=255), BOR); fest(c, lambda d: d.point([(0, 0), (959, 959)], fill=255), BOR)
         elif t == 'vonal': fest(c, lambda d: d.line([30, 480, 930, 480], fill=255, width=90), BOR)
-        elif t == 'korbe': fest(c, lambda d: (d.arc([130, 130, 830, 830], 330, 250, fill=255, width=120), d.polygon([(640, 150), (905, 40), (900, 400), (600, 330)], fill=0), d.polygon([(905, 95), (880, 420), (590, 300)], fill=255)), PIROS)
+        elif t == 'korbe': fest(c, lambda d: (d.arc([130, 160, 830, 860], 330, 245, fill=255, width=120), d.polygon([(330, 60), (640, 175), (420, 400)], fill=255)), PIROS)
         ment(c, id); print(id, k['s'])
     except (StopIteration, FileNotFoundError) as e: print('KIMARAD', id, k['s'], repr(e)[:80])

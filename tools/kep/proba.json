@@ -2,19 +2,14 @@
  "alap": "guas",
  "stilus": {
   "guas": {
-   "t": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows instead of black, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The complete subject is centred and large with a small margin all around, isolated on one perfectly even flat pale grey background with no cast shadow. No text, no letters, no frame.",
-   "e": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows instead of black, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The figure is large and centred, isolated on one perfectly even flat pale grey background with no cast shadow. Correct hands with five fingers. No text, no letters, no frame.",
-   "j": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and colour, confident flat brush strokes left clearly visible, crisp painted edges, soft daylight from the upper left, deep wine-brown shadows instead of black, warm rich palette of tomato red, ochre, leaf green, cobalt and cream. The scene fills the whole square picture edge to edge, one clear simple motif, uncluttered. No text, no letters, no frame."
+   "t": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and natural realistic colours, confident flat brush strokes left clearly visible, crisp painted edges without outlines, soft daylight from the upper left, warm dark brown shadows instead of black. The complete subject is centred and large with a small margin all around, isolated on one perfectly even flat pale grey background with no cast shadow. No text, no letters, no frame.",
+   "e": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and natural realistic colours, confident flat brush strokes left clearly visible, crisp painted edges without outlines, soft daylight from the upper left, warm dark brown shadows instead of black. The figure is large and centred, isolated on one perfectly even flat pale grey background with no cast shadow. Correct hands with five fingers. No text, no letters, no frame.",
+   "j": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s European cookbook and nature-atlas plate: true-to-life shape and natural realistic colours, confident flat brush strokes left clearly visible, crisp painted edges without outlines, soft daylight from the upper left, warm dark brown shadows instead of black. The scene fills the whole square picture edge to edge, one clear simple motif, uncluttered. No text, no letters, no frame."
   },
-  "nyomat": {
-   "t": "Mid-century colour lithograph of {s}. Printed like a fine 1950s Central European picture book: clear flat ink shapes in three or four tones per colour, true-to-life proportions, fine crayon grain in the shadows, crisp edges without black outlines, deep wine-brown as the darkest ink, tomato red, ochre, leaf green, cobalt blue and cream. The complete subject is centred and large with a small margin all around, isolated on one perfectly even flat pale grey background with no cast shadow. No text, no letters, no frame.",
-   "e": "Mid-century colour lithograph of {s}. Printed like a fine 1950s Central European picture book: clear flat ink shapes in three or four tones per colour, true-to-life proportions, fine crayon grain in the shadows, crisp edges without black outlines, deep wine-brown as the darkest ink, tomato red, ochre, leaf green, cobalt blue and cream. The figure is large and centred, isolated on one perfectly even flat pale grey background with no cast shadow. Correct hands with five fingers. No text, no letters, no frame.",
-   "j": "Mid-century colour lithograph of {s}. Printed like a fine 1950s Central European picture book: clear flat ink shapes in three or four tones per colour, true-to-life proportions, fine crayon grain in the shadows, crisp edges without black outlines, deep wine-brown as the darkest ink, tomato red, ochre, leaf green, cobalt blue and cream. The scene fills the whole square picture edge to edge, one clear simple motif, uncluttered. No text, no letters, no frame."
-  },
-  "plakat": {
-   "t": "Mid-century gouache poster illustration of {s}. Painted like a 1950s Central European printed poster: bold simplified yet true-to-life shapes, three or four clear flat tones per colour with crisp edges, a little dry-brush texture, strong light from the upper left, deep wine-brown shadows instead of black, no outlines, clean bright palette of tomato red, ochre yellow, leaf green, cobalt blue and cream. The complete subject is centred and large with a small margin all around, isolated on one perfectly even flat pale grey background with no cast shadow. No text, no letters, no frame.",
-   "e": "Mid-century gouache poster illustration of {s}. Painted like a 1950s Central European printed poster: bold simplified yet true-to-life shapes, three or four clear flat tones per colour with crisp edges, a little dry-brush texture, strong light from the upper left, deep wine-brown shadows instead of black, no outlines, clean bright palette of tomato red, ochre yellow, leaf green, cobalt blue and cream. The figure is large and centred, isolated on one perfectly even flat pale grey background with no cast shadow. Correct hands with five fingers. No text, no letters, no frame.",
-   "j": "Mid-century gouache poster illustration of {s}. Painted like a 1950s Central European printed poster: bold simplified yet true-to-life shapes, three or four clear flat tones per colour with crisp edges, a little dry-brush texture, strong light from the upper left, deep wine-brown shadows instead of black, no outlines, clean bright palette of tomato red, ochre yellow, leaf green, cobalt blue and cream. The scene fills the whole square picture edge to edge, one clear simple motif, uncluttered. No text, no letters, no frame."
+  "guasb": {
+   "t": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s printed European schoolbook plate: true-to-life shape, natural realistic colours kept clean and bright, simplified into a few clear tones with crisp edges and visible flat brush strokes, no outlines, clear light from the upper left, warm brown shadows instead of black. The complete subject is centred and large with a small margin all around, isolated on one perfectly even flat pale grey background with no cast shadow. No text, no letters, no frame.",
+   "e": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s printed European schoolbook plate: true-to-life shape, natural realistic colours kept clean and bright, simplified into a few clear tones with crisp edges and visible flat brush strokes, no outlines, clear light from the upper left, warm brown shadows instead of black. The figure is large and centred, isolated on one perfectly even flat pale grey background with no cast shadow. Correct hands with five fingers. No text, no letters, no frame.",
+   "j": "Hand-painted gouache illustration of {s}. Opaque matte gouache in the manner of a fine 1950s printed European schoolbook plate: true-to-life shape, natural realistic colours kept clean and bright, simplified into a few clear tones with crisp edges and visible flat brush strokes, no outlines, clear light from the upper left, warm brown shadows instead of black. The scene fills the whole square picture edge to edge, one clear simple motif, uncluttered. No text, no letters, no frame."
   }
  },
  "kepek": {
@@ -24,106 +19,22 @@
    "st": "guas",
    "r": 11
   },
-  "csalad-nyomat": {
+  "csalad-guasb": {
    "k": "e",
    "s": "a Central European family of three generations standing close together, seen from the knees up: a grandmother with silver-grey hair in a dark red cardigan, a grandfather with white hair and a moustache in a blue shirt and brown waistcoat, a mother about forty with dark brown hair in a red dress, a father with short brown hair in a green sweater, and a girl of eight with brown plaits in a yellow dress in front, calm warm faces",
-   "st": "nyomat",
-   "r": 11
-  },
-  "csalad-plakat": {
-   "k": "e",
-   "s": "a Central European family of three generations standing close together, seen from the knees up: a grandmother with silver-grey hair in a dark red cardigan, a grandfather with white hair and a moustache in a blue shirt and brown waistcoat, a mother about forty with dark brown hair in a red dress, a father with short brown hair in a green sweater, and a girl of eight with brown plaits in a yellow dress in front, calm warm faces",
-   "st": "plakat",
-   "r": 11
-  },
-  "mama-guas": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, head and shoulders, kind lined face, gentle closed-mouth smile, looking at the viewer",
-   "st": "guas",
-   "r": 11
-  },
-  "mama-nyomat": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, head and shoulders, kind lined face, gentle closed-mouth smile, looking at the viewer",
-   "st": "nyomat",
-   "r": 11
-  },
-  "mama-plakat": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, head and shoulders, kind lined face, gentle closed-mouth smile, looking at the viewer",
-   "st": "plakat",
+   "st": "guasb",
    "r": 11
   },
   "kave-guas": {
    "k": "t",
-   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above\r",
    "st": "guas",
    "r": 11
   },
-  "kave-nyomat": {
+  "kave-guasb": {
    "k": "t",
-   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
-   "st": "nyomat",
-   "r": 11
-  },
-  "kave-plakat": {
-   "k": "t",
-   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above",
-   "st": "plakat",
-   "r": 11
-  },
-  "kenyer-guas": {
-   "k": "t",
-   "s": "a round rustic loaf of white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
-   "st": "guas",
-   "r": 11
-  },
-  "kenyer-nyomat": {
-   "k": "t",
-   "s": "a round rustic loaf of white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
-   "st": "nyomat",
-   "r": 11
-  },
-  "kenyer-plakat": {
-   "k": "t",
-   "s": "a round rustic loaf of white bread with a golden brown crust, one thick slice cut off and leaning against it showing the soft crumb",
-   "st": "plakat",
-   "r": 11
-  },
-  "kutya-guas": {
-   "k": "t",
-   "s": "a friendly medium-sized brown and white dog sitting, whole body, three-quarter view, looking at the viewer",
-   "st": "guas",
-   "r": 11
-  },
-  "kutya-nyomat": {
-   "k": "t",
-   "s": "a friendly medium-sized brown and white dog sitting, whole body, three-quarter view, looking at the viewer",
-   "st": "nyomat",
-   "r": 11
-  },
-  "kutya-plakat": {
-   "k": "t",
-   "s": "a friendly medium-sized brown and white dog sitting, whole body, three-quarter view, looking at the viewer",
-   "st": "plakat",
-   "r": 11
-  },
-  "haz-guas": {
-   "k": "t",
-   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
-   "st": "guas",
-   "r": 11
-  },
-  "haz-nyomat": {
-   "k": "t",
-   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
-   "st": "nyomat",
-   "r": 11
-  },
-  "haz-plakat": {
-   "k": "t",
-   "s": "a simple Central European village house with a red tiled gable roof, cream plastered walls, a brown wooden door, two windows with green shutters and a chimney, three-quarter view",
-   "st": "plakat",
+   "s": "a white porcelain cup full of black coffee on its saucer, a small silver spoon beside it, seen slightly from above\r",
+   "st": "guasb",
    "r": 11
   },
   "_test-guas": {
@@ -132,70 +43,34 @@
    "st": "guas",
    "r": 11
   },
-  "_test-nyomat": {
+  "_test-guasb": {
    "k": "e",
    "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms slightly away from her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
-   "st": "nyomat",
-   "r": 11
-  },
-  "_test-plakat": {
-   "k": "e",
-   "s": "a middle-aged woman standing upright facing the viewer, full body from head to feet, arms slightly away from her sides, short brown hair, plain white t-shirt, blue trousers, bare feet",
-   "st": "plakat",
-   "r": 11
-  },
-  "paradicsom-guas": {
-   "k": "t",
-   "s": "one ripe red tomato with its green stalk",
-   "st": "guas",
-   "r": 11
-  },
-  "paradicsom-nyomat": {
-   "k": "t",
-   "s": "one ripe red tomato with its green stalk",
-   "st": "nyomat",
-   "r": 11
-  },
-  "paradicsom-plakat": {
-   "k": "t",
-   "s": "one ripe red tomato with its green stalk",
-   "st": "plakat",
+   "st": "guasb",
    "r": 11
   },
   "eszik-guas": {
    "k": "e",
-   "s": "a Central European man about sixty with short grey hair in a light blue shirt sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
+   "s": "a Central European man about sixty with short grey hair in a light blue shirt sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him\r",
    "st": "guas",
    "r": 11
   },
-  "eszik-nyomat": {
+  "eszik-guasb": {
    "k": "e",
-   "s": "a Central European man about sixty with short grey hair in a light blue shirt sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
-   "st": "nyomat",
-   "r": 11
-  },
-  "eszik-plakat": {
-   "k": "e",
-   "s": "a Central European man about sixty with short grey hair in a light blue shirt sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him",
-   "st": "plakat",
+   "s": "a Central European man about sixty with short grey hair in a light blue shirt sitting at a small table and eating soup, seen from the front, one hand lifting a spoon to his open mouth, a white bowl of soup in front of him\r",
+   "st": "guasb",
    "r": 11
   },
   "kod-guas": {
    "k": "j",
-   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
+   "s": "thick grey-blue fog over a country road at dawn, dark bare trees along the road fading one behind the other into the mist\r",
    "st": "guas",
    "r": 11
   },
-  "kod-nyomat": {
+  "kod-guasb": {
    "k": "j",
-   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
-   "st": "nyomat",
-   "r": 11
-  },
-  "kod-plakat": {
-   "k": "j",
-   "s": "thick morning fog over a country road, a few bare trees fading away into pale white mist, only the nearest tree clearly visible",
-   "st": "plakat",
+   "s": "thick grey-blue fog over a country road at dawn, dark bare trees along the road fading one behind the other into the mist\r",
+   "st": "guasb",
    "r": 11
   },
   "kez-guas": {
@@ -204,88 +79,34 @@
    "st": "guas",
    "r": 11
   },
-  "kez-nyomat": {
+  "kez-guasb": {
    "k": "t",
    "s": "one open human hand, palm towards the viewer, five fingers spread, cut off at the wrist",
-   "st": "nyomat",
-   "r": 11
-  },
-  "kez-plakat": {
-   "k": "t",
-   "s": "one open human hand, palm towards the viewer, five fingers spread, cut off at the wrist",
-   "st": "plakat",
-   "r": 11
-  },
-  "bicikli-guas": {
-   "k": "t",
-   "s": "a green bicycle, side view",
-   "st": "guas",
-   "r": 11
-  },
-  "bicikli-nyomat": {
-   "k": "t",
-   "s": "a green bicycle, side view",
-   "st": "nyomat",
-   "r": 11
-  },
-  "bicikli-plakat": {
-   "k": "t",
-   "s": "a green bicycle, side view",
-   "st": "plakat",
+   "st": "guasb",
    "r": 11
   },
   "tej-guas": {
    "k": "t",
-   "s": "a glass of white milk beside a glass milk bottle",
+   "s": "a glass of white milk beside a clear glass bottle full of white milk\r",
    "st": "guas",
    "r": 11
   },
-  "tej-nyomat": {
+  "tej-guasb": {
    "k": "t",
-   "s": "a glass of white milk beside a glass milk bottle",
-   "st": "nyomat",
-   "r": 11
-  },
-  "tej-plakat": {
-   "k": "t",
-   "s": "a glass of white milk beside a glass milk bottle",
-   "st": "plakat",
-   "r": 11
-  },
-  "koszonom-guas": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, waist up, holding a small bunch of flowers she has just been given, one hand laid on her heart, touched grateful smile",
-   "st": "guas",
-   "r": 11
-  },
-  "koszonom-nyomat": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, waist up, holding a small bunch of flowers she has just been given, one hand laid on her heart, touched grateful smile",
-   "st": "nyomat",
-   "r": 11
-  },
-  "koszonom-plakat": {
-   "k": "e",
-   "s": "a Central European grandmother about seventy, silver-grey hair pinned up, dark red cardigan over a cream blouse, waist up, holding a small bunch of flowers she has just been given, one hand laid on her heart, touched grateful smile",
-   "st": "plakat",
+   "s": "a glass of white milk beside a clear glass bottle full of white milk\r",
+   "st": "guasb",
    "r": 11
   },
   "sir-guas": {
    "k": "e",
-   "s": "a girl of eight with two brown plaits in a yellow dress, head and shoulders, crying with tears on her cheeks, mouth turned down",
+   "s": "a girl of eight with two brown plaits in a yellow dress, head and shoulders, crying with tears on her cheeks, mouth turned down\r",
    "st": "guas",
    "r": 11
   },
-  "sir-nyomat": {
+  "sir-guasb": {
    "k": "e",
-   "s": "a girl of eight with two brown plaits in a yellow dress, head and shoulders, crying with tears on her cheeks, mouth turned down",
-   "st": "nyomat",
-   "r": 11
-  },
-  "sir-plakat": {
-   "k": "e",
-   "s": "a girl of eight with two brown plaits in a yellow dress, head and shoulders, crying with tears on her cheeks, mouth turned down",
-   "st": "plakat",
+   "s": "a girl of eight with two brown plaits in a yellow dress, head and shoulders, crying with tears on her cheeks, mouth turned down\r",
+   "st": "guasb",
    "r": 11
   },
   "konyha-guas": {
@@ -294,16 +115,10 @@
    "st": "guas",
    "r": 11
   },
-  "konyha-nyomat": {
+  "konyha-guasb": {
    "k": "j",
    "s": "a homely kitchen with a stove, a pot on it, a sink under a window, wooden cupboards and a small table",
-   "st": "nyomat",
-   "r": 11
-  },
-  "konyha-plakat": {
-   "k": "j",
-   "s": "a homely kitchen with a stove, a pot on it, a sink under a window, wooden cupboards and a small table",
-   "st": "plakat",
+   "st": "guasb",
    "r": 11
   },
   "legy-guas": {
@@ -312,16 +127,10 @@
    "st": "guas",
    "r": 11
   },
-  "legy-nyomat": {
+  "legy-guasb": {
    "k": "t",
    "s": "one housefly with big red eyes and clear wings, seen from above, large",
-   "st": "nyomat",
-   "r": 11
-  },
-  "legy-plakat": {
-   "k": "t",
-   "s": "one housefly with big red eyes and clear wings, seen from above, large",
-   "st": "plakat",
+   "st": "guasb",
    "r": 11
   },
   "csizma-guas": {
@@ -330,16 +139,154 @@
    "st": "guas",
    "r": 11
   },
-  "csizma-nyomat": {
+  "csizma-guasb": {
    "k": "t",
    "s": "a pair of tall black leather boots",
-   "st": "nyomat",
+   "st": "guasb",
    "r": 11
   },
-  "csizma-plakat": {
+  "piros-guas": {
    "k": "t",
-   "s": "a pair of tall black leather boots",
-   "st": "plakat",
+   "s": "one thick square patch of bright red paint, a single flat colour, visible brush strokes and rough dry-brush edges\r",
+   "st": "guas",
+   "r": 11
+  },
+  "piros-guasb": {
+   "k": "t",
+   "s": "one thick square patch of bright red paint, a single flat colour, visible brush strokes and rough dry-brush edges\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "fecske-guas": {
+   "k": "t",
+   "s": "a barn swallow flying, dark blue back, red throat, long forked tail, wings spread",
+   "st": "guas",
+   "r": 11
+  },
+  "fecske-guasb": {
+   "k": "t",
+   "s": "a barn swallow flying, dark blue back, red throat, long forked tail, wings spread",
+   "st": "guasb",
+   "r": 11
+  },
+  "fut-guas": {
+   "k": "e",
+   "s": "a man about thirty in shorts and a t-shirt running fast, full body, side view, both feet nearly off the ground\r",
+   "st": "guas",
+   "r": 11
+  },
+  "fut-guasb": {
+   "k": "e",
+   "s": "a man about thirty in shorts and a t-shirt running fast, full body, side view, both feet nearly off the ground\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "piac-guas": {
+   "k": "j",
+   "s": "an open-air market with stalls of vegetables and fruit under coloured awnings and people buying\r",
+   "st": "guas",
+   "r": 11
+  },
+  "piac-guasb": {
+   "k": "j",
+   "s": "an open-air market with stalls of vegetables and fruit under coloured awnings and people buying\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "rizs-guas": {
+   "k": "t",
+   "s": "a white bowl heaped with cooked white rice\r",
+   "st": "guas",
+   "r": 11
+  },
+  "rizs-guasb": {
+   "k": "t",
+   "s": "a white bowl heaped with cooked white rice\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "szemuveg-guas": {
+   "k": "t",
+   "s": "a pair of eyeglasses with a dark brown frame, front view",
+   "st": "guas",
+   "r": 11
+  },
+  "szemuveg-guasb": {
+   "k": "t",
+   "s": "a pair of eyeglasses with a dark brown frame, front view",
+   "st": "guasb",
+   "r": 11
+  },
+  "nyelv-guas": {
+   "k": "t",
+   "s": "an open human mouth with red lips sticking out a pink tongue, very large, seen from the front",
+   "st": "guas",
+   "r": 11
+  },
+  "nyelv-guasb": {
+   "k": "t",
+   "s": "an open human mouth with red lips sticking out a pink tongue, very large, seen from the front",
+   "st": "guasb",
+   "r": 11
+  },
+  "orvos-guas": {
+   "k": "e",
+   "s": "a Central European female doctor about fifty, white coat, stethoscope around her neck, holding a clipboard, waist up, looking at the viewer",
+   "st": "guas",
+   "r": 11
+  },
+  "orvos-guasb": {
+   "k": "e",
+   "s": "a Central European female doctor about fifty, white coat, stethoscope around her neck, holding a clipboard, waist up, looking at the viewer",
+   "st": "guasb",
+   "r": 11
+  },
+  "nyar-guas": {
+   "k": "j",
+   "s": "summer: a sunny lake beach with a striped sunshade, a towel, a beach ball and swimmers in the water\r",
+   "st": "guas",
+   "r": 11
+  },
+  "nyar-guasb": {
+   "k": "j",
+   "s": "summer: a sunny lake beach with a striped sunshade, a towel, a beach ball and swimmers in the water\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "kek-guas": {
+   "k": "t",
+   "s": "one thick square patch of strong blue paint, a single flat colour, visible brush strokes and rough dry-brush edges\r",
+   "st": "guas",
+   "r": 11
+  },
+  "kek-guasb": {
+   "k": "t",
+   "s": "one thick square patch of strong blue paint, a single flat colour, visible brush strokes and rough dry-brush edges\r",
+   "st": "guasb",
+   "r": 11
+  },
+  "ora-guas": {
+   "k": "t",
+   "s": "a round wall clock with a white face, black hands showing ten past ten",
+   "st": "guas",
+   "r": 11
+  },
+  "ora-guasb": {
+   "k": "t",
+   "s": "a round wall clock with a white face, black hands showing ten past ten",
+   "st": "guasb",
+   "r": 11
+  },
+  "fogorvos-guas": {
+   "k": "j",
+   "s": "a dentist with a face mask and a small mirror examining the open mouth of a patient lying in a dental chair",
+   "st": "guas",
+   "r": 11
+  },
+  "fogorvos-guasb": {
+   "k": "j",
+   "s": "a dentist with a face mask and a small mirror examining the open mouth of a patient lying in a dental chair",
+   "st": "guasb",
    "r": 11
   }
  }

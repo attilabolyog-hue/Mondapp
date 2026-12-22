@@ -12,9 +12,9 @@ def folt(size, id):
     import hashlib
     r = np.random.default_rng(int(hashlib.md5(id.encode()).hexdigest()[:8], 16)); W, H = size; y, x = np.mgrid[0:H, 0:W] / np.array([H, W]).reshape(2, 1, 1) * 2 - 1
     a = np.arctan2(y, x); R = (np.abs(x) ** 3.4 + np.abs(y) ** 3.4) ** (1 / 3.4)
-    hullam = sum(r.normal(0, .012) * np.cos(k * a + r.uniform(0, 6.28)) for k in range(2, 9))
-    z = Image.fromarray((r.random((H // 3, W // 14)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC); z = (np.asarray(z, float) / 255 - .5)
-    m = np.clip((.955 + hullam + z * .05 * (np.abs(x) > .55) - R) * 60, 0, 1)
+    hullam = sum(r.normal(0, .006) * np.cos(k * a + r.uniform(0, 6.28)) for k in range(2, 9))
+    z = Image.fromarray((r.random((H // 2, W // 20)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC); z = (np.asarray(z, float) / 255 - .5)
+    m = np.clip((.965 + hullam + z * .035 * (np.abs(x) > .55) - R) * 60, 0, 1)
     return Image.fromarray((m * 255).astype('uint8'))
 def kivag(im, kind, id):
     if kind == 'j': im = im.convert('RGBA'); im.putalpha(folt(im.size, id))
