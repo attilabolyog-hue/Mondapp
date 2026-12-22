@@ -1,0 +1,55 @@
+# A száj renderelése Blenderrel (Cycles, CPU). Csak a proba-blender ágon; a feladatlista: tools/szaj/futas.json.
+name: Száj render
+on:
+  push:
+    branches: [proba-blender]
+    paths: ['tools/szaj/**', '.github/workflows/szaj.yml']
+permissions:
+  contents: read
+concurrency: {group: szaj-render, cancel-in-progress: true}
+env:
+  BPY: 5.2.6
+  BPY_SHA: 8b84fe817b768d90c6065fdb89d6010807e50094b90d6ced3cb863b9567f7cbf
+  ICT: da5f95a607f5e6b37755b38d3385d7f2853732e5
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    outputs: {m: '${{ steps.m.outputs.m }}', n: '${{ steps.m.outputs.n }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          echo "m=$(python3 -c "import json;print(json.dumps(json.load(open('tools/szaj/futas.json'))['feladat']))")" >> "$GITHUB_OUTPUT"
+          echo "n=$(python3 -c "import json;print(json.load(open('tools/szaj/futas.json')).get('gepek',3))")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: lista
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.lista.outputs.n) }}
+      matrix: {f: '${{ fromJSON(needs.lista.outputs.m) }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.13'}
+      - id: gyorsito
+        uses: actions/cache@v6
+        with: {path: ~/forras, key: 'szaj-forras-${{ env.BPY }}-${{ hashFiles(''tools/szaj/ict.sha256'') }}'}
+      - name: Források (rögzített változat, ellenőrzött kivonat)
+        if: steps.gyorsito.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/forras/ict ~/forras/bpy
+          cd ~/forras/bpy && pip download --no-deps "bpy==$BPY" -d . && echo "$BPY_SHA  $(ls *.whl)" | sha256sum -c
+          cd ~/forras/ict && cut -c67- "$GITHUB_WORKSPACE/tools/szaj/ict.sha256" | while read -r f; do p=FaceXModel/$f; [ "$f" = LICENSE ] && p=$f; curl -sfL --retry 4 -o "$f" "https://raw.githubusercontent.com/USC-ICT/ICT-FaceKit/$ICT/$p"; done
+      - name: Telepítés
+        run: |
+          (cd ~/forras/ict && sha256sum -c --quiet "$GITHUB_WORKSPACE/tools/szaj/ict.sha256")
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null
+          pip install -q ~/forras/bpy/*.whl numpy==2.4.1 scipy==1.17.0 numba==0.65.0 opencv-python-headless==4.13.0.90 || pip install -q ~/forras/bpy/*.whl numpy scipy numba opencv-python-headless
+          pip list 2>/dev/null | grep -iE 'bpy|numpy|scipy|numba|opencv'
+      - name: Render
+        run: python tools/szaj/render.py --ict ~/forras/ict --ki ki ${{ matrix.f.arg }} 2>&1 | grep -vE '^(Fra:|Saved|Time:|$)'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: 'szaj-${{ matrix.f.nev }}', path: ki, retention-days: 14, if-no-files-found: warn}

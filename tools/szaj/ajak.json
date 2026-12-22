@@ -1,0 +1,523 @@
+{
+"a": {
+"pose": {
+"mouthPucker": 0.389,
+"mouthFunnel": 0.15,
+"mouthSmile": 0.043,
+"mouthStretch": 0.01,
+"mouthLowerDown": 0.024,
+"mouthUpperUp": 0.006,
+"mouthRollLower": 0.026,
+"mouthRollUpper": 0.014,
+"mouthPress": 0.034
+}
+},
+"á": {
+"pose": {
+"mouthFunnel": 0.168,
+"mouthSmile": 0.124,
+"mouthStretch": 0.06,
+"mouthLowerDown": 0.072,
+"mouthUpperUp": 0.031,
+"mouthRollUpper": 0.004
+}
+},
+"e": {
+"pose": {
+"mouthPucker": 0.026,
+"mouthFunnel": 0.134,
+"mouthSmile": 0.263,
+"mouthStretch": 0.074,
+"mouthLowerDown": 0.06,
+"mouthUpperUp": 0.061
+}
+},
+"é": {
+"pose": {
+"mouthClose": 0.093,
+"mouthPucker": 0.083,
+"mouthFunnel": 0.006,
+"mouthSmile": 0.427,
+"mouthStretch": 0.096,
+"mouthLowerDown": 0.069,
+"mouthUpperUp": 0.087
+}
+},
+"i": {
+"pose": {
+"mouthClose": 0.053,
+"mouthPucker": 0.145,
+"mouthSmile": 0.407,
+"mouthStretch": 0.123,
+"mouthLowerDown": 0.085,
+"mouthUpperUp": 0.095
+}
+},
+"í": {
+"pose": {
+"mouthClose": 0.049,
+"mouthPucker": 0.135,
+"mouthSmile": 0.491,
+"mouthStretch": 0.173,
+"mouthLowerDown": 0.096,
+"mouthUpperUp": 0.104
+}
+},
+"o": {
+"pose": {
+"mouthClose": 0.142,
+"mouthPucker": 0.917,
+"mouthFunnel": 0.357,
+"mouthSmile": 0.101,
+"mouthStretch": 0.095,
+"mouthLowerDown": 0.023,
+"mouthUpperUp": 0.022,
+"mouthRollUpper": 0.036,
+"mouthPress": 0.03
+}
+},
+"ó": {
+"pose": {
+"mouthClose": 0.15,
+"mouthPucker": 0.806,
+"mouthFunnel": 0.35,
+"mouthSmile": 0.104,
+"mouthStretch": 0.065,
+"mouthLowerDown": 0.07,
+"mouthUpperUp": 0.047,
+"mouthRollUpper": 0.036,
+"mouthPress": 0.042,
+"mouthDimple": 0.027
+}
+},
+"ö": {
+"pose": {
+"mouthClose": 0.158,
+"mouthPucker": 0.819,
+"mouthFunnel": 0.321,
+"mouthSmile": 0.097,
+"mouthStretch": 0.09,
+"mouthLowerDown": 0.068,
+"mouthUpperUp": 0.052,
+"mouthRollUpper": 0.037,
+"mouthPress": 0.004
+}
+},
+"ő": {
+"pose": {
+"mouthClose": 0.137,
+"mouthPucker": 0.963,
+"mouthFunnel": 0.305,
+"mouthSmile": 0.09,
+"mouthStretch": 0.095,
+"mouthLowerDown": 0.036,
+"mouthUpperUp": 0.011,
+"mouthRollUpper": 0.044
+}
+},
+"u": {
+"pose": {
+"mouthClose": 0.154,
+"mouthPucker": 0.915,
+"mouthFunnel": 0.386,
+"mouthSmile": 0.103,
+"mouthStretch": 0.096,
+"mouthLowerDown": 0.042,
+"mouthUpperUp": 0.012,
+"mouthRollUpper": 0.039,
+"mouthPress": 0.005
+}
+},
+"ú": {
+"pose": {
+"mouthClose": 0.143,
+"mouthPucker": 0.919,
+"mouthFunnel": 0.371,
+"mouthSmile": 0.097,
+"mouthStretch": 0.065,
+"mouthLowerDown": 0.018,
+"mouthUpperUp": 0.011,
+"mouthRollLower": 0.004,
+"mouthRollUpper": 0.037,
+"mouthPress": 0.005
+}
+},
+"ü": {
+"pose": {
+"mouthClose": 0.154,
+"mouthPucker": 0.915,
+"mouthFunnel": 0.386,
+"mouthSmile": 0.103,
+"mouthStretch": 0.096,
+"mouthLowerDown": 0.042,
+"mouthUpperUp": 0.012,
+"mouthRollUpper": 0.039,
+"mouthPress": 0.005
+}
+},
+"ű": {
+"pose": {
+"mouthClose": 0.143,
+"mouthPucker": 0.919,
+"mouthFunnel": 0.371,
+"mouthSmile": 0.097,
+"mouthStretch": 0.065,
+"mouthLowerDown": 0.018,
+"mouthUpperUp": 0.011,
+"mouthRollLower": 0.004,
+"mouthRollUpper": 0.037,
+"mouthPress": 0.005
+}
+},
+"p": {
+"pose": {
+"mouthClose": 0.086,
+"mouthPucker": 0.017,
+"mouthFunnel": 0.025,
+"mouthSmile": 0.008,
+"mouthStretch": 0.008,
+"mouthLowerDown": 0.004
+},
+"pre": {
+"mouthClose": 0.007,
+"mouthPucker": 0.006,
+"mouthStretch": 0.035,
+"mouthUpperUp": 0.009,
+"mouthRollLower": 0.021
+}
+},
+"b": {
+"pose": {
+"mouthClose": 0.086,
+"mouthPucker": 0.017,
+"mouthFunnel": 0.025,
+"mouthSmile": 0.008,
+"mouthStretch": 0.008,
+"mouthLowerDown": 0.004
+},
+"pre": {
+"mouthClose": 0.007,
+"mouthPucker": 0.006,
+"mouthStretch": 0.035,
+"mouthUpperUp": 0.009,
+"mouthRollLower": 0.021
+}
+},
+"m": {
+"pose": {
+"mouthClose": 0.078,
+"mouthSmile": 0.004
+},
+"pre": {
+"mouthClose": 0.007,
+"mouthPucker": 0.006,
+"mouthStretch": 0.035,
+"mouthUpperUp": 0.009,
+"mouthRollLower": 0.021
+}
+},
+"f": {
+"pose": {
+"mouthFunnel": 0.242,
+"mouthSmile": 0.033,
+"mouthUpperUp": 0.149,
+"mouthRollLower": 0.75,
+"mouthShrugUpper": 0.006
+},
+"pre": {
+"mouthFunnel": 0.071,
+"mouthSmile": 0.053,
+"mouthStretch": 0.006
+}
+},
+"v": {
+"pose": {
+"mouthFunnel": 0.242,
+"mouthSmile": 0.033,
+"mouthUpperUp": 0.149,
+"mouthRollLower": 0.75,
+"mouthShrugUpper": 0.006
+},
+"pre": {
+"mouthFunnel": 0.071,
+"mouthSmile": 0.053,
+"mouthStretch": 0.006
+}
+},
+"t": {
+"pose": {
+"mouthFunnel": 0.149,
+"mouthSmile": 0.091,
+"mouthStretch": 0.038,
+"mouthLowerDown": 0.064,
+"mouthUpperUp": 0.256
+}
+},
+"d": {
+"pose": {
+"mouthFunnel": 0.149,
+"mouthSmile": 0.091,
+"mouthStretch": 0.038,
+"mouthLowerDown": 0.064,
+"mouthUpperUp": 0.256
+}
+},
+"n": {
+"pose": {
+"mouthFunnel": 0.149,
+"mouthSmile": 0.091,
+"mouthStretch": 0.038,
+"mouthLowerDown": 0.064,
+"mouthUpperUp": 0.256
+}
+},
+"l": {
+"pose": {
+"mouthFunnel": 0.211,
+"mouthSmile": 0.018,
+"mouthStretch": 0.053,
+"mouthLowerDown": 0.042,
+"mouthUpperUp": 0.258,
+"mouthRollUpper": 0.007,
+"mouthDimple": 0.006
+}
+},
+"r": {
+"pose": {
+"mouthFunnel": 0.211,
+"mouthSmile": 0.018,
+"mouthStretch": 0.053,
+"mouthLowerDown": 0.042,
+"mouthUpperUp": 0.258,
+"mouthRollUpper": 0.007,
+"mouthDimple": 0.006
+}
+},
+"sz": {
+"pose": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+}
+},
+"z": {
+"pose": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+}
+},
+"c": {
+"pose": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+},
+"pose2": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+}
+},
+"dz": {
+"pose": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+},
+"pose2": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+}
+},
+"s": {
+"pose": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+}
+},
+"zs": {
+"pose": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+}
+},
+"cs": {
+"pose": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+},
+"pose2": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+}
+},
+"dzs": {
+"pose": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+},
+"pose2": {
+"mouthClose": 0.024,
+"mouthPucker": 0.535,
+"mouthFunnel": 0.299,
+"mouthSmile": 0.015,
+"mouthStretch": 0.226,
+"mouthLowerDown": 0.038,
+"mouthUpperUp": 0.031,
+"mouthRollLower": 0.015,
+"mouthRollUpper": 0.017,
+"mouthPress": 0.022,
+"mouthShrugUpper": 0.008
+}
+},
+"j": {
+"pose": {
+"mouthClose": 0.041,
+"mouthPucker": 0.278,
+"mouthFunnel": 0.006,
+"mouthSmile": 0.522,
+"mouthStretch": 0.195,
+"mouthLowerDown": 0.083,
+"mouthUpperUp": 0.079
+}
+},
+"ty": {
+"pose": {
+"mouthFunnel": 0.048,
+"mouthSmile": 0.031,
+"mouthStretch": 0.053,
+"mouthLowerDown": 0.006,
+"mouthUpperUp": 0.014,
+"mouthRollLower": 0.007,
+"mouthRollUpper": 0.013
+}
+},
+"gy": {
+"pose": {
+"mouthFunnel": 0.048,
+"mouthSmile": 0.031,
+"mouthStretch": 0.053,
+"mouthLowerDown": 0.006,
+"mouthUpperUp": 0.014,
+"mouthRollLower": 0.007,
+"mouthRollUpper": 0.013
+}
+},
+"ny": {
+"pose": {
+"mouthFunnel": 0.048,
+"mouthSmile": 0.031,
+"mouthStretch": 0.053,
+"mouthLowerDown": 0.006,
+"mouthUpperUp": 0.014,
+"mouthRollLower": 0.007,
+"mouthRollUpper": 0.013
+}
+},
+"k": {
+"pose": {
+"mouthFunnel": 0.028,
+"mouthSmile": 0.059,
+"mouthUpperUp": 0.005
+}
+},
+"g": {
+"pose": {
+"mouthFunnel": 0.028,
+"mouthSmile": 0.059,
+"mouthUpperUp": 0.005
+}
+},
+"x": {
+"pose": {
+"mouthFunnel": 0.028,
+"mouthSmile": 0.059,
+"mouthUpperUp": 0.005
+},
+"pose2": {
+"mouthClose": 0.053,
+"mouthPucker": 0.028,
+"mouthFunnel": 0.286,
+"mouthSmile": 0.653,
+"mouthStretch": 0.236,
+"mouthLowerDown": 0.113,
+"mouthUpperUp": 0.102
+}
+},
+"h": {
+"pose": {
+"mouthClose": 0.005
+}
+}
+}
