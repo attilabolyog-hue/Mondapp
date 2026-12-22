@@ -19,4 +19,4 @@ Nincs fordítási lépés: a gyökérmappa maga az app, az `android/` csak a ker
 
 ## Források
 
-Képek: Microsoft Fluent Emoji (MIT); piktogramok: Sergio Palao, ARASAAC (arasaac.org), Aragónia kormánya, CC BY-NC-SA. Betűk: Atkinson Hyperlegible Next, Schibsted Grotesk (OFL). 3D: three.js (MIT). Hang: Supertonic 3 (OpenRAIL-M), géppel készült.
+Képek: Microsoft Fluent Emoji (MIT); piktogramok: Sergio Palao, ARASAAC (arasaac.org), Aragónia kormánya, CC BY-NC-SA. Betűk: Atkinson Hyperlegible Next, Schibsted Grotesk (OFL). 3D: three.js (MIT). Hang: Supertonic 3, Supertone Inc. (OpenRAIL-M), géppel készült; az élő hang ennek kicsinyített változata (`tools/hang/elo/OLVASS-EL.txt`), futtatja az ONNX Runtime (MIT).

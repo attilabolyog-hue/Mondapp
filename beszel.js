@@ -55,11 +55,11 @@ kepernyok.beszel = () => {
     mutat([]); gomb.allapot('gondol'); uz.textContent = 'Gondolkodom…';
     const beszed = (async () => {
       for (;;) {
-        while (Q.length) { const m = Q.shift(); if (!elo(t)) return false; volt.push(m); mutat(volt.slice(-2)); gomb.allapot('szol'); uz.textContent = 'Figyelj!'; if (!await mondja(m) || !elo(t)) return false; }
+        while (Q.length) { const m = Q.shift(); if (!elo(t)) return false; volt.push(m); mutat(volt.slice(-2)); gomb.allapot('szol'); uz.textContent = 'Figyelj!'; const p = mondja(m); if (Q[0]) H.elore(Q[0]); if (!await p || !elo(t)) return false; }
         if (kesz) return true; if (volt.length) gomb.allapot('gondol'); await new Promise(r => { jelez = r; });
       }
     })();
-    let r = null; try { r = await esz.kerdez(alts, m => { Q.push(m); jelez(); }); } catch { } kesz = true; jelez();
+    let r = null; try { r = await esz.kerdez(alts, m => { Q.push(m); if (volt.length && Q.length === 1) H.elore(m); jelez(); }); } catch { } kesz = true; jelez();
     if (!await beszed || !elo(t)) return;
     if (!r && !volt.length) { temak(); return mond(navigator.onLine === false ? 'Most nincs internet. Válassz egy témát!' : 'Most nem tudok felelni. Próbáld újra, vagy válassz egy témát!', {te}); }
     mit = utolso = volt.join(' '); aj.innerHTML = valaszGombok(r?.valaszok || []); befer(); hallg();
@@ -129,5 +129,5 @@ kepernyok.beszel = () => {
     ind: b => szabad([b.dataset.v]), gyakorlo: () => { gyakorlo = true; sor = []; lap = 0; H.buzz('erint'); kezd('Miről beszélgessünk?'); },
     tovabb: () => { const v = $(aj, '.be')?.dataset.v; if (!tk) return szabad([v]); const t = tk.turn, r = tk.choose(v); if (!r.ok) return mond(t.model, {kiir: t.model}).then(() => { }); felel(TARTALOM.react(t, [v]) || r.reply, v); },
   });
-  return {el, szin: 'ma', be() { if (!mit) { H.awake(true); kezd(); } }, szunet() { fut++; esz.megszakit(); H.hush(); H.stopListening(); }, folytat() { gomb.allapot('var'); uz.textContent = 'Nyomd meg, és mondd!'; }, ki() { vege = true; fut++; esz.megszakit(); H.awake(false); }};
+  return {el, szin: 'ma', be() { if (!mit) { H.awake(true); if (szabadon()) H.eloMelegit(); kezd(); } }, szunet() { fut++; esz.megszakit(); H.hush(); H.stopListening(); }, folytat() { gomb.allapot('var'); uz.textContent = 'Nyomd meg, és mondd!'; }, ki() { vege = true; fut++; esz.megszakit(); H.awake(false); }};
 };

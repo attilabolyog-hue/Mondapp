@@ -5,3 +5,4 @@ android/.gradle/
 _*.html
 __pycache__/
 .wrangler/
+beszelo.tar

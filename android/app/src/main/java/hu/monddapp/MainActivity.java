@@ -68,6 +68,7 @@ public class MainActivity extends ComponentActivity {
     private PermissionRequest pendingWeb;
     private TextToSpeech tts;
     private boolean ttsReady;
+    private Beszelo beszelo;
     private String insets = "[0,0,0,0]";
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -92,7 +93,9 @@ public class MainActivity extends ComponentActivity {
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHapticFeedbackEnabled(true);
-        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+        boolean proba = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (proba) WebView.setWebContentsDebuggingEnabled(true);
+        beszelo = new Beszelo(this, proba ? getFilesDir() : null, (id, hiba) -> { if (hiba) emit("mondta", "id", id, "hiba", true); else emit("mondta", "id", id); });
 
         WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
@@ -297,13 +300,21 @@ public class MainActivity extends ComponentActivity {
             runOnUiThread(() -> { mute(false); tts.setSpeechRate(rate); tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id); });
         }
 
+        /** Élő hang: nincs | tolt | kesz (lásd Beszelo). */
+        @JavascriptInterface public String eloHang() { return beszelo.allapot(); }
+
+        @JavascriptInterface
+        public void mondElo(String text, float rate, String id) { runOnUiThread(() -> mute(false)); beszelo.mond(text, rate, id); }
+
+        @JavascriptInterface public void mondElore(String text, float rate) { beszelo.elore(text, rate); }
+
         /** Ha a mikrofont kétszer elutasították, az Android többé nem kérdez: csak a beállításokban lehet engedélyezni. */
         @JavascriptInterface
         public void beallitasok() {
             runOnUiThread(() -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))));
         }
 
-        @JavascriptInterface public void csend() { if (ttsReady) tts.stop(); }
+        @JavascriptInterface public void csend() { beszelo.csend(); if (ttsReady) tts.stop(); }
 
         @JavascriptInterface
         public void rezeg(String mi) {
@@ -354,6 +365,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onPause() {
         stopListening();
+        beszelo.csend();
         if (ttsReady) tts.stop();
         js("window.nativ&&window.nativ({t:'hatter'})");
         super.onPause();
@@ -363,7 +375,11 @@ public class MainActivity extends ComponentActivity {
     protected void onResume() { super.onResume(); web.onResume(); js("window.nativ&&window.nativ({t:'eloter'})"); }
 
     @Override
+    public void onTrimMemory(int szint) { super.onTrimMemory(szint); if (szint >= TRIM_MEMORY_BACKGROUND) beszelo.elenged(); }
+
+    @Override
     protected void onDestroy() {
+        beszelo.vege();
         if (recognizer != null) recognizer.destroy();
         if (tts != null) tts.shutdown();
         web.destroy(); web = null;

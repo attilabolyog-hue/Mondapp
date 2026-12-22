@@ -1,5 +1,6 @@
-// Hang be és ki. Kimenet: családi felvétel > beépített felvétel > a telefon magyar hangja.
+// Hang be és ki. Kimenet: családi felvétel > beépített felvétel > élő hang (ugyanaz a hang, a telefon számolja) > a telefon magyar hangja.
 // Bemenet: a natív app felismerője (window.Nativ), böngészőben a Web Speech. A kettő sosem megy egyszerre.
+import {kimond} from './kimond.js';
 const N = window.Nativ;
 export const native = !!N;
 
@@ -13,7 +14,10 @@ const audio = new Audio(); let blobUrl = null, token = 0, ended = null;
 
 function voiceWeb() { return window.speechSynthesis?.getVoices().find(v => v.lang.replace('_', '-').startsWith('hu')); }
 export const recorded = t => !!clips[key(t)];
-export const canSpeak = t => !!clips[key(t)] || (N ? N.vanHang() : !!voiceWeb());
+const elo = () => (N?.eloHang?.() || 'nincs') !== 'nincs';
+export const canSpeak = t => !!clips[key(t)] || elo() || (N ? N.vanHang() : !!voiceWeb());
+export const eloMelegit = () => { if (elo()) N.mondElo('', 1, ''); };   // előre betölti az élő hangot, hogy az első válasz ne várjon rá; beszélgetés nyitásakor hívd
+export const elore = (text, rate = 1) => { if (elo() && !recorded(text)) N.mondElore(kimond(text), rate * tempo); };   // a következő mondat elkészül, amíg az előző szól; a speak() ugyanezzel a szöveggel azonnal kezdi
 
 const viaTts = (text, rate) => new Promise(res => {
   const limit = setTimeout(res, 3000 + 170 * text.length / rate);   // ha a telefon nem jelzi a végét
@@ -22,6 +26,12 @@ const viaTts = (text, rate) => new Promise(res => {
   if (!window.speechSynthesis) return ended();
   const u = new SpeechSynthesisUtterance(text), v = voiceWeb(); u.lang = 'hu-HU'; u.rate = .85 * rate; if (v) u.voice = v;
   u.onend = u.onerror = ended; speechSynthesis.speak(u);
+});
+// Bármilyen mondat, net nélkül. 'hiba', ha ezen a telefonon nem megy.
+const viaElo = (text, rate) => new Promise(res => {
+  if (!elo()) return res('hiba');
+  const limit = setTimeout(() => { N.csend(); res('hiba'); }, 20000 + 500 * text.length / rate);
+  ended = h => { clearTimeout(limit); res(h); }; ttsId = String(Date.now()); N.mondElo(kimond(text), rate, ttsId);
 });
 const viaAudio = (src, rate) => new Promise(res => { ended = res; audio.src = src; audio.defaultPlaybackRate = audio.playbackRate = rate; audio.onended = res; audio.onerror = () => res('hiba'); audio.play().catch(() => res('hiba')); });
 let ttsId = '', tempo = 1; export const setTempo = x => { tempo = x; };   // a család lassabb beszédet kérhet
@@ -34,14 +44,14 @@ export async function speak(text, {rate = 1, id, part, sub} = {}) {
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
   const cut = part && setInterval(() => { const left = audio.duration * part + .06 - audio.currentTime; if (left < .06) audio.volume = Math.max(0, left / .06); if (left <= 0) { audio.pause(); ended?.(); } }, 15);
   if (own) await viaAudio(blobUrl = URL.createObjectURL(own), rate);
-  else if (!file || await viaAudio('hang/' + file, rate) === 'hiba') await viaTts(sub || text, rate);
+  else if ((!file || await viaAudio('hang/' + file, rate) === 'hiba') && t === token && await viaElo(sub || text, rate) === 'hiba' && t === token) await viaTts(sub || text, rate);
   if (cut) clearInterval(cut); audio.volume = 1;
   ended = null;
   if (t !== token) return false;
   ear?.go(); return true;
 }
 export function hush() {
-  token++; audio.pause(); if (N) N.csend(); else window.speechSynthesis?.cancel();
+  token++; ttsId = ''; audio.pause(); if (N) N.csend(); else window.speechSynthesis?.cancel();
   const e = ended; ended = null; e?.();
 }
 
@@ -114,7 +124,7 @@ export const playBlob = async b => { hush(); const t = token, u = URL.createObje
 // ---------- natív események, rezgés, ébrenlét ----------
 const other = new Set(); export const onNative = fn => other.add(fn);
 window.nativ = e => {
-  if (e.t === 'mondta') { if (e.id === ttsId) { const f = ended; ended = null; f?.(); } }
+  if (e.t === 'mondta') { if (e.id && e.id === ttsId) { const f = ended; ended = null; f?.(e.hiba && 'hiba'); } }
   else if (e.t === 'hatter') { hush(); stopListening(); for (const f of other) f(e); }
   else if (['szel', 'offline', 'eloter', 'tts-nincs'].includes(e.t)) for (const f of other) f(e);
   else ear?.native(e);

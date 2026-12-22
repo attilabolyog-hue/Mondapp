@@ -1,0 +1,5 @@
+Beszélő modell a Monddapp apphoz. / Speech model for the Monddapp app.
+
+EN: Derivative of "Supertonic 3" by Supertone Inc. (https://huggingface.co/Supertone/supertonic-3), licensed under the BigScience Open RAIL-M License (see LICENSE.txt in this package). THE FILES WERE CHANGED: weights quantised (see kicsinyit.py), character table reduced to Latin letters, only the F3 voice style kept. The use-based restrictions in paragraph 5 and Attachment A of the licence apply to everyone who uses or redistributes these files; among others: no unlawful use, no harm to minors, no impersonation, no medical advice, and generated speech must be disclosed as machine generated.
+
+HU: A Supertone Inc. „Supertonic 3” modelljének módosított változata, Open RAIL-M licenc alatt (LICENSE.txt). A FÁJLOK MÓDOSULTAK: tömörebb súlyok, csak latin betűk, csak az F3 hang. A licenc 5. pontja és „A” melléklete szerinti tiltások mindenkire vonatkoznak, aki használja vagy továbbadja; például tilos jogsértésre, megtévesztésre, más személy utánzására és orvosi tanácsadásra használni, és jelezni kell, hogy a hang géppel készült.

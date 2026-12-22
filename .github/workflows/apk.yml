@@ -56,7 +56,7 @@ jobs:
           arch: x86_64
           profile: pixel_4a
           disable-animations: false
-          script: bash tools/apk-teszt.sh
+          script: bash tools/apk-teszt.sh && { bash tools/elo-teszt.sh || bash tools/elo-teszt.sh; }   # másodszor is, mert a rendszer közben leállíthatja az appot
       - uses: actions/upload-artifact@v7
         if: always()
         with: {name: kepek, path: teszt}
