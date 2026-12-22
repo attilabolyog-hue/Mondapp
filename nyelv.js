@@ -71,6 +71,12 @@ export function said(target, heard) {
   return got >= need.length - (need.length >= 5 ? 1 : 0);
 }
 
+// A szó hány százalékánál ér véget az első szótag (a rögzített hangból ennyit játszunk le súgásnak).
+export function firstPart(t) {
+  const w = u => u.reduce((a, x) => a + (/[áéíóőúű]/.test(x) ? 1.7 : isVowel(x) ? 1.15 : .8), 0), s = syllables(t);
+  return s.length < 2 ? .6 : w(units(s[0])) / w(units(s.join('')));
+}
+
 // A célhoz legközelebbi hallott rész, és hogy a cél mely hangjai csúsztak el.
 // Visszaad: {sim: 0..1, heard, bad: [egység-indexek a célban]}
 export function closeness(target, heard) {
@@ -92,3 +98,6 @@ export function closeness(target, heard) {
   }
   return best;
 }
+
+// Amit egy betűnél hallani kell: magánhangzó önmagában, mássalhangzó „a”-val (k → ka). A betű nevét (ká) nem mondjuk, az félrevezet.
+export const sample = l => { const s = l.toLowerCase(); return isVowel(s) ? s : {y: 'i', q: 'kva', w: 'va', x: 'iksz', ly: 'ja'}[s] || s + 'a'; };

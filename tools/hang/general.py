@@ -43,7 +43,7 @@ def trim(x, sr):   # csend le a két végéről, rövid be- és kiúsztatás, eg
 lista, rep = {}, []
 for it in items:
     t, say = it['t'], it.get('m') or it['t']
-    say = say if say[-1] in '.!?…' else say + '.'
+    say = say if say[-1] in '.!?,' else say + '.'
     best = None
     for k in range(TRIES):
         w, sr = tts(say, k); w = trim(w, sr)

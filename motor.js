@@ -5,7 +5,7 @@ export const TRACKS = ['hang', 'szotag', 'szo', 'kifejezes', 'mondat'];   // kö
 export const GOAL = 10;                       // napi cél: ennyi kimondott feladat
 export const KNOWN = 3;                       // ettől a rekesztől "megy" egy elem
 const GAP = [0, 1, 2, 4, 8, 16, 32];          // rekeszenként ennyi nap múlva jön vissza (bővülő ismétlés)
-const UP = {n: 8, avg: .8}, DOWN = {n: 5, avg: .35};   // szintlépés: az utolsó n eredmény átlaga
+const UP = {n: 8, avg: .8}, DOWN = {n: 5, avg: .5};   // szintlépés: az utolsó n eredmény átlaga
 const HARD = ['k', 't', 'l'];                 // induló nehéz hangok, amíg nincs saját adat
 
 export const dayNo = (t = Date.now()) => { const d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 6e4) / 864e5); };
@@ -51,7 +51,7 @@ export function hearSounds(s, text, bad) {
   units(text.replace(/[^\p{L}]/gu, '')).forEach((u, i) => { const x = s.snd[soundOf(u)] ??= {n: 0, bad: 0}; x.n++; if (bad.includes(i)) x.bad++; });
 }
 export function hardSounds(s, k = 3) {
-  const own = Object.entries(s.snd).filter(([, x]) => x.n >= 5 && x.bad / x.n >= .25).sort((a, b) => b[1].bad / b[1].n - a[1].bad / a[1].n).map(e => e[0]);
+  const own = Object.entries(s.snd).filter(([, x]) => x.n >= 10 && x.bad / x.n >= .25).sort((a, b) => b[1].bad / b[1].n - a[1].bad / a[1].n).map(e => e[0]);
   return [...new Set([...own, ...HARD])].slice(0, k);
 }
 
@@ -64,8 +64,11 @@ export function choose(s, items, n, {d = dayNo(), rnd = Math.random, level} = {}
   const due = shuffle(items.filter(i => s.it[i.id]?.n && s.it[i.id].due <= d && i.level <= lv + 1), rnd).sort((a, b) => s.it[a.id].b - s.it[b.id].b);
   const fresh = shuffle(items.filter(i => !s.it[i.id]?.n), rnd).sort((a, b) => Math.abs(a.level - lv) - Math.abs(b.level - lv) || weight(b) - weight(a));
   const rest = shuffle(items.filter(i => s.it[i.id]?.n && s.it[i.id].due > d), rnd).sort((a, b) => s.it[a.id].due - s.it[b.id].due);
-  const half = Math.ceil(n / 2), out = due.slice(0, half);
-  for (const list of [fresh, due.slice(half), rest]) for (const x of list) { if (out.length >= n) break; if (!out.includes(x)) out.push(x); }
+  const half = Math.ceil(n * .7), out = due.slice(0, half); let room = Math.max(1, Math.round(n * .4));   // nehéz hangos új szó legfeljebb a blokk 40%-a
+  const put = x => { if (out.length < n && !out.includes(x)) out.push(x); };
+  const far = x => Math.abs(x.level - lv);
+  for (const k of [0, 1, 2, 3]) { const same = fresh.filter(x => far(x) === k); for (const x of same) if (!weight(x) || room-- > 0) put(x); for (const x of same) put(x); }
+  for (const x of [...due.slice(half), ...rest]) put(x);
   return out;
 }
 
@@ -77,5 +80,12 @@ export function daily(s, pool, {d = dayNo(), rnd = Math.random} = {}) {
   const mid = Object.entries(mix).flatMap(([t, n]) => choose(s, by(t), n, {d, rnd}));
   const easy = mid.filter(i => i.track === 'szo').sort((a, b) => (s.it[b.id]?.b || 0) - (s.it[a.id]?.b || 0) || a.level - b.level)[0];
   return [hang, ...mid.filter(i => i !== easy), easy].filter(Boolean);
+}
+// Fáradás: az utolsó 5 feladat az első 5-höz képest. r: [{p: pont, ms: idő az első szóig, skipped}]. Két jel kell hozzá.
+export function tired(r) {
+  if (r.length < 7) return false;
+  const a = r.slice(0, 5), b = r.slice(-5), avg = l => l.reduce((x, y) => x + y.p, 0) / l.length;
+  const med = l => { const m = l.map(x => x.ms).filter(Boolean).sort((x, y) => x - y); return m[m.length >> 1] || 0; };
+  return (avg(a) - avg(b) >= .3) + (med(a) > 0 && med(b) >= med(a) * 1.5) + (r.slice(-4).filter(x => x.skipped).length >= 2) >= 2;
 }
 export const known = (s, i) => (s.it[i.id]?.b || 0) >= KNOWN;

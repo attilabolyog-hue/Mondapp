@@ -1,0 +1,23 @@
+# Rögzített hang készítése. Indítás: írj bármit a tools/hang/keres.txt-be. Az eredmény a futás mellékleteiben: node tools/hang/szovegek.mjs --osszefuz <mappa>
+name: Hang
+on:
+  push: {paths: ['tools/hang/keres.txt']}
+permissions: {contents: read}
+jobs:
+  hang:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Eszközök
+        run: |
+          pip install -q supertonic faster-whisper librosa soundfile numpy
+          which ffmpeg || { sudo apt-get update -q >/dev/null; sudo apt-get install -yq ffmpeg >/dev/null; }
+      - run: node tools/hang/szovegek.mjs szovegek.json && python tools/hang/general.py szovegek.json out F3 ${{ matrix.n }} 20
+      - uses: actions/upload-artifact@v7
+        with: {name: 'hang-${{ matrix.n }}', path: out}

@@ -25,14 +25,16 @@ const viaTts = (text, rate) => new Promise(res => {
 const viaAudio = (src, rate) => new Promise(res => { ended = res; audio.src = src; audio.defaultPlaybackRate = audio.playbackRate = rate; audio.onended = res; audio.onerror = () => res('hiba'); audio.play().catch(() => res('hiba')); });
 let ttsId = '';
 
-// Kimondja a szöveget. rate: 1 rendes, .7 lassú. Igaz, ha végigért; hamis, ha közben mást kértek vagy elhallgattatták.
-export async function speak(text, {rate = 1, id} = {}) {
+// Kimondja a szöveget. rate: 1 rendes, .7 lassú. part: a felvételnek csak az eleje (0..1), sub: ugyanez szövegként, ha nincs felvétel. Igaz, ha végigért; hamis, ha közben mást kértek vagy elhallgattatták.
+export async function speak(text, {rate = 1, id, part, sub} = {}) {
   hush(); const t = token; ear?.hold();
   const own = id ? await family(id).catch(() => null) : null, file = clips[key(text)];
   if (t !== token) return false;
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+  const cut = part && setInterval(() => { const left = audio.duration * part + .06 - audio.currentTime; if (left < .06) audio.volume = Math.max(0, left / .06); if (left <= 0) { audio.pause(); ended?.(); } }, 15);
   if (own) await viaAudio(blobUrl = URL.createObjectURL(own), rate);
-  else if (!file || await viaAudio('hang/' + file, rate) === 'hiba') await viaTts(text, rate);
+  else if (!file || await viaAudio('hang/' + file, rate) === 'hiba') await viaTts(sub || text, rate);
+  if (cut) clearInterval(cut); audio.volume = 1;
   ended = null;
   if (t !== token) return false;
   ear?.go(); return true;

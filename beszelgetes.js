@@ -12,8 +12,8 @@ export class Talk {
   accepts(heard) {
     const t = this.turn, h = norm(heard); if (!h) return false;
     if (!(t.expect || []).length || t.expect.includes('*')) return true;
-    if ([...t.expect, ...(t.choices || [])].some(e => said(e, heard))) return true;
-    if (this.miss < 2 || !t.model) return false;
+    if ([...t.expect, ...(t.quiz ? [] : t.choices || [])].some(e => said(e, heard))) return true;   // quiz: csak egy jó válasz van
+    if (this.miss < 2 || !t.model || t.quiz && !t.expect.some(e => said(e, t.model))) return false;
     const need = norm(t.model).split(' ').filter(w => w.length > 2), got = need.filter(w => h.includes(w)).length;
     return got >= Math.ceil(need.length / 2) || closeness(t.model, heard).sim >= .5;
   }
@@ -21,6 +21,6 @@ export class Talk {
     if (alts.some(a => this.accepts(a))) { const reply = this.turn.reply || ''; if (this.miss < 2) this.good++; this.next(); return {ok: true, reply}; }
     this.miss++; return {ok: false, help: this.help};
   }
-  choose() { const reply = this.turn.reply || ''; this.next(); return {ok: true, reply}; }
+  choose(c) { if (this.turn.quiz && c && !this.turn.expect.some(e => said(e, c))) { this.miss++; return {ok: false, help: this.help}; } const reply = this.turn.reply || ''; this.next(); return {ok: true, reply}; }
   next() { this.i++; this.miss = 0; }
 }
