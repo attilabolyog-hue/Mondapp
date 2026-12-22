@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {understand, timeText, dateText, letterFrom} from './segito.js';
+const C = {topics: ['Állatok', 'Étel és ital', 'Család'], games: ['Memória', 'Találós kérdések', 'Ellentétek']};
+const is = (t, d, a) => { const r = understand(t, C); assert.equal(r.do, d, `${t} → ${JSON.stringify(r)}`); if (a !== undefined) assert.equal(r.arg, a, t); };
+is('Hogyan mondjam, hogy kenyér?', 'mondd', 'kenyér'); is('hogy mondják azt hogy jó reggelt', 'mondd', 'jó reggelt'); is('hogyan kell kimondani a kutya szót', 'mondd', 'kutya');
+is('mondd azt, hogy szeretlek', 'mondd', 'szeretlek'); is('mutasd a k betűt', 'hang', 'k'); is('hogyan ejtsem a ká betűt', 'hang', 'k'); is('hogyan mondjam ki az sz hangot', 'hang', 'sz'); is('az á betűt', 'hang', 'á'); is('az a betűt mutasd', 'hang', 'a');
+is('Hány óra van?', 'ido'); is('milyen nap van ma', 'datum'); is('játsszunk', 'jatek', undefined); is('játsszunk memóriát', 'jatek', 'Memória'); is('gyakoroljuk az állatokat', 'tema', 'Állatok');
+is('gyakoroljunk', 'gyakorlas'); is('beszélgessünk', 'beszel'); is('elfáradtam', 'faradt'); is('rosszul vagyok', 'baj'); is('hívd a mentőt', 'baj'); is('mentő kell', 'baj'); is('játszani szeretnék', 'jatek'); is('mondd lassabban', 'lassan'); is('mondd még egyszer', 'ujra'); is('nem megy', 'segits');
+is('szia', 'szia'); is('köszönöm szépen', 'koszonom'); is('alma', 'ismeretlen', 'alma'); is('hol tartok', 'haladas');
+assert.equal(timeText(new Date(2026, 11, 22, 15, 20)), 'Tizenöt óra húsz perc van.'); assert.equal(dateText(new Date(2026, 11, 22)), 'Ma kedd van, december huszonkettedike.'); assert.equal(dateText(new Date(2026, 0, 31)), 'Ma szombat van, január harmincegyedike.');
+assert.equal(letterFrom('té'), 't'); assert.equal(letterFrom('kutya'), null);
+console.log('segito.js rendben');
