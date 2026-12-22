@@ -148,8 +148,8 @@ def nyelv_kozep(v, ZL=None):
     at = lambda q: np.stack([np.interp(q, uu, C[:, k]) for k in (0, 1)], -1); a, b = at(u), at(13 - 6 * s ** 1.12)
     # felemelt hegynél a szabad nyelvpenge valódi vastagságú (kb. 7-9 mm), nem lemez
     if v[12] < 1:
-        q = ((1 - sst(2., 3., u)) * (1 - v[12]))[:, None]; a = a * (1 - q) + cr(np.array(P[:7]), np.minimum(u, 6)) * q; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .34; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), 2 * r + .26 * (l - r)); aa = ndimage.gaussian_filter1d(a, 2., axis=0, mode='nearest'); t = np.gradient(aa, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
-        no = np.stack([-t[:, 1], t[:, 0]], -1); k = ((1 - sst(.7, 2.1, l)) * (1 - v[12]))[:, None]; b = b * (1 - k) + (a + no * m[:, None]) * k                # az alsó felszín a fonetikai felső görbe párhuzamosa, lekerekített heggyel
+        q = ((1 - sst(2., 3., u)) * (1 - v[12]))[:, None]; a = a * (1 - q) + cr(np.array(P[:7]), np.minimum(u, 6)) * q; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; r = .34; m = np.where(l < r, 2 * np.sqrt(np.clip(r * r - (r - l) ** 2, 0, None)), 2 * r + .50 * (l - r)); aa = ndimage.gaussian_filter1d(a, 2., axis=0, mode='nearest'); t = np.gradient(aa, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+        no = np.stack([-t[:, 1], t[:, 0]], -1); k = ((1 - sst(.9, 2.9, l)) * (1 - v[12]))[:, None]; b = b * (1 - k) + (a + no * m[:, None]) * k                # az alsó felszín a fonetikai felső görbe párhuzamosa, lekerekített heggyel
         for _ in range(4): b[1:-1] = (b[:-2] + 2 * b[1:-1] + b[2:]) / 4
         w = (sst(.15, .6, l) * (1 - sst(2.2, 3.2, l)))[:, None]; b = b * (1 - w) + ndimage.gaussian_filter1d(b, 4., axis=0, mode='nearest') * w
     if ZL is not None:
@@ -249,7 +249,9 @@ def metszet(ict, X, v, ZL=None):
     ny = [szaj, orr]
     if vel > .02: ny.append(np.vstack([wall, [V8[4]], vl[::-1][:3], V8[[3]], vu[::-1][:14], [[3.5, -.8]]]))
     fej = polg(fejp); ureg = polg(*ny); velm = polg(np.vstack([vu, vl[::-1]])); ureg[velm > 0] = 0; epm = polg(smooth(EPI, 6, True)); ureg[epm > 0] = 0
-    szov = fej & (1 - ureg); return dict(ny=nyelv_kozep(v, ZL), iu=iu, il=il, szaj=szaj, orr=orr, fejp=fejp, fej=fej, ureg=ureg, szov=szov, velm=velm, epm=epm, talp=talp, up=up, lo=lo, V8=V8, pal=pal, g1f=g1f)
+    ny_ = nyelv_kozep(v, ZL); b_ = ny_[2]; b_ = b_[(b_[:, 1] < g1f[-1, 1] + .05) & (b_[:, 0] > 7.2)]                     # szájfenék: a nyelv töve és az állcsont között nem maradhat rés
+    if len(b_) > 1: ureg[polg(np.vstack([g1f[-1:], b_, talp[talp[:, 0] > b_[-1, 0]]])) > 0] = 0
+    szov = fej & (1 - ureg); return dict(ny=ny_, iu=iu, il=il, szaj=szaj, orr=orr, fejp=fejp, fej=fej, ureg=ureg, szov=szov, velm=velm, epm=epm, talp=talp, up=up, lo=lo, V8=V8, pal=pal, g1f=g1f)
 
 # ---------- a metszeti felület festése (nyugodt, tompa színek) ----------
 SZIN = dict(bor='#e2ab8d', zsir='#f1d2b6', izom='#cd8c80', csont='#f4e8cf', kereg='#dcc59c', nyh='#bf625f', nyelvh='#b64a55', nyelvi='#d98683', porc='#dbe3e4', fog='#fcfbf5', dentin='#f3e7cb', bel='#d99a86', korong='#d9d6c4', ajak='#c4605f', velum='#d58b83')
