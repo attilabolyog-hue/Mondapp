@@ -117,7 +117,7 @@ rejtveny('Ruhák', 3, `
 nadrág|0,1,f|👖|Két szára van.
 kalap|0,4,f|👒|Karimája van, a fejünkön hordjuk.
 sapka|1,0,v|🧢|Ezt húzzuk a fejünkre a hidegben.
-ruha|3,1,v|👗|Egyberészes, nők hordják.`),
+ruha|3,1,v|👗|Nők hordják, egyben van a blúz és a szoknya.`),
 rejtveny('Az erdőben', 3, `
 farkas|0,4,f|🐺|Kutyára hasonlít, és üvölt.
 gomba|1,0,v|🍄|Eső után nő ki, kalapja van.
@@ -241,7 +241,7 @@ Mikor / jön / haza / a / lányom?|3|
 Nagyon / örülök, / hogy / eljöttél / hozzánk.|3|
 Ha / hazaértél, / hívj / fel, / kérlek!|3|
 Tegnap / eső / esett, / ezért / itthon maradtam.|4|
-Nem / jut / eszembe / ez / a / szó.|4|Nem eszembe jut ez a szó.
+Nem / jut / eszembe / ez / a / szó.|4|
 Szeretnék / a / jövő / hétre / időpontot / kérni.|4|Szeretnék időpontot a jövő hétre kérni.
 Köszönöm, / hogy / ma / is / segítettél / nekem.|4|Köszönöm, hogy segítettél ma is nekem.
 Reggel / bevettem / a / gyógyszert, / és utána / reggeliztem.|4|
@@ -251,7 +251,7 @@ Holnap / orvoshoz / megyek, / ezért korán / kelek.|4|`)
 
 const beturako = rows(`
 k-é-z|✋|Öt ujj van rajta.|1
-n-a-p|☀️|Nappal süt.|1
+n-a-p|☀️|Az égen süt, és melegít.|1
 t-e-j|🥛|Fehér ital.|1
 h-í-d|🌉|A folyó fölött vezet át.|1
 f-e-j||Ezen van a hajunk.|1
