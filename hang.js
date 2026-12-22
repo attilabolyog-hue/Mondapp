@@ -23,11 +23,11 @@ const viaTts = (text, rate) => new Promise(res => {
   u.onend = u.onerror = ended; speechSynthesis.speak(u);
 });
 const viaAudio = (src, rate) => new Promise(res => { ended = res; audio.src = src; audio.defaultPlaybackRate = audio.playbackRate = rate; audio.onended = res; audio.onerror = () => res('hiba'); audio.play().catch(() => res('hiba')); });
-let ttsId = '';
+let ttsId = '', tempo = 1; export const setTempo = x => { tempo = x; };   // a család lassabb beszédet kérhet
 
 // Kimondja a szöveget. rate: 1 rendes, .7 lassú. part: a felvételnek csak az eleje (0..1), sub: ugyanez szövegként, ha nincs felvétel. Igaz, ha végigért; hamis, ha közben mást kértek vagy elhallgattatták.
 export async function speak(text, {rate = 1, id, part, sub} = {}) {
-  hush(); const t = token; ear?.hold();
+  hush(); const t = token; ear?.hold(); rate *= tempo;
   const own = id ? await family(id).catch(() => null) : null, file = clips[key(text)];
   if (t !== token) return false;
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }

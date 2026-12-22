@@ -839,16 +839,20 @@ class Szaj {
   play(slow, word = null) {
     this.word = word; this.hq = null;
     this.slow = slow ?? this.o.slow ? 2.5 : 1;
-    this.done?.(); this.score = this.word ? wordScore(this.word, this.pose.slice()) : fromPose(single(S[this.id], REST), this.pose.slice()); this.mode = 'play'; this.t = 0; this.last = 0; this.goal = null; this.dirty = true; wake();
+    this.until = 0; this.done?.(); this.score = this.word ? wordScore(this.word, this.pose.slice()) : fromPose(single(S[this.id], REST), this.pose.slice()); this.mode = 'play'; this.t = 0; this.last = 0; this.goal = null; this.dirty = true; wake();
     return new Promise(r => this.done = r);
   }
   stop() { this.word = null; this.mode = 'poster'; this.from = null; this.done?.(); this.done = null; this.emit(-1); this.dirty = true; wake(); }
   setKey(key, o = {}) { const id = norm(key); if (!id) return; this.word = null; this.id = id; this.label(); if (o.play === false && this.still) { this.stop(); this.snap(); } else if (o.play === false) { this.done?.(); this.done = null; this.from = this.pose.slice(); this.mt = 0; this.mode = 'poster'; this.dirty = true; wake(); } else return this.play(o.slow); }
-  setView(v) { if (!VIEWS[v] || v === this.view) return; this.snap(); this.view = v; this.dirty = true; wake(); }
+  setView(v) { if (!VIEWS[v] || v === this.view) return; this.snap(); this.view = v; this.cam = null; this.dirty = true; wake(); }
   setTheme(t) { this.theme = {...this.theme, ...t}; this.dirty = true; wake(); }
   seek(t) { this.score = single(S[this.id], REST); this.goal = null; this.t = t; this.mode = 'seek'; this.dirty = true; wake(); }
+  // egyetlen lépés mozgása (0, 1, 2), a végén megáll a pózban; a 3. lépés végigmegy
+  toStep(i, slow) { if (!this.score || this.word) this.pose.set(REST); this.word = null; this.done?.(); this.slow = slow ? 2.5 : 1.4; const sc = this.score = single(S[this.id], REST); this.goal = null; this.t = i ? sc.steps[i][0] - .15 : 0; this.until = i < 2 ? sc.holds[i + 1][1] : 0; this.mode = 'play'; this.last = 0; this.hq = null; this.dirty = true; wake(); return new Promise(r => this.done = r); }
+  // elforgatás a nézethez képest (fok)
+  turn(yaw) { const v = VIEWS[this.view]; this.cam = {yaw: v.yaw + yaw}; this.dirty = true; wake(); }
   destroy() { mounts.delete(this); this.ro.disconnect(); this.io.disconnect(); this.done?.(); this.done = null; if (this.el.__szaj3d === this) { this.el.__szaj3d = null; this.el.replaceChildren(); } }
-  fallback() { const {el, o, id} = this; this.destroy(); Object.setPrototypeOf(this, null); this.alt = flatMount(el, id, o); for (const k of ['play', 'stop', 'setKey', 'setView', 'setTheme', 'destroy']) this[k] = (...a) => this.alt[k](...a); }
+  fallback() { const {el, o, id} = this; this.destroy(); Object.setPrototypeOf(this, null); this.alt = flatMount(el, id, o); for (const k of ['play', 'stop', 'setKey', 'setView', 'setTheme', 'toStep', 'turn', 'destroy']) this[k] = (...a) => this.alt[k](...a); }
   emit(i) { if (i === this.step) return; this.step = i; const key = this.word?.[i]?.id || this.id; this.o.onStep?.(i, key); this.el.dispatchEvent(new CustomEvent('szaj3d:step', {detail: {key, step: i}, bubbles: true})); }
   snap() { if (!this.cv.width) return; const c = this.ghost ||= document.createElement('canvas'); c.width = this.cv.width; c.height = this.cv.height; c.getContext('2d').drawImage(this.cv, 0, 0); this.fade = performance.now(); }
   // --- állapot egy időpontban ---
@@ -861,7 +865,7 @@ class Szaj {
     if (this.mode === 'poster' && !this.dirty && !this.from && now - this.last < 32) return true;      // tartáskor elég 30 kép/mp
     this.last = now; const time = this.freeze ?? now / 1000;
     if (this.mode === 'play' || this.mode === 'seek') {
-      const sc = this.score; if (this.mode === 'play') this.t += dt / this.slow; let t = this.t;
+      const sc = this.score; if (this.mode === 'play') this.t += dt / this.slow; if (this.until && this.t >= this.until) { this.t = this.until; this.until = 0; this.mode = 'seek'; const d = this.done; this.done = null; d?.(); } let t = this.t;
       if (t >= sc.end && this.mode === 'play') { this.mode = 'poster'; if (this.still) this.snap(); else { this.from = this.pose.slice(); this.mt = 0; } this.word = null; const d = this.done; this.done = null; d?.(); this.o.onEnd?.(); }
       if (this.still && this.mode === 'play') {      // csökkentett mozgás: álló képek rövid átúszással
         let q = sc.holds[0]; for (const h of sc.holds) if (t >= h[0]) q = h; if (q !== this.hq) { this.hq = q; this.snap(); } t = q[1];
@@ -879,7 +883,7 @@ class Szaj {
     }
     let pose = this.pose, tap = 1; const sc = this.mode === 'poster' ? null : this.score, near = !sc ? 1 : this.word ? 0 : sst(sc.t1 - .12, sc.t1 + .1, this.t), live = !this.still && this.freeze === undefined;
     if (s.m === 'tril' && st.air > .3 && live) { const w = (sin(time * 2 * PI * 7) + 1) / 2 * st.air; pose = pose.slice(); pose[10] += .8 * w; pose[11] += 6.5 * w; pose[14] += 2.6 * w; pose[32] += 2 * w; tap = 1 - .75 * w; }
-    Object.assign(st, {pose, snd: s, view: this.view, time: live ? time : 0, still: !live, vfold: st.voice, wob: st.voice * (live ? sin(time * 2 * PI * 9) : 0), pulse: live ? sin(time * 2 * PI * 1.4) : 0, hot: st.mark * tap, near, touch: st.mark, goal: this.goal || [0, 0], cam: this.cam, apart: 0});
+    Object.assign(st, {pose, snd: s, view: this.view, cam: this.cam, time: live ? time : 0, still: !live, vfold: st.voice, wob: st.voice * (live ? sin(time * 2 * PI * 9) : 0), pulse: live ? sin(time * 2 * PI * 1.4) : 0, hot: st.mark * tap, near, touch: st.mark, goal: this.goal || [0, 0], cam: this.cam, apart: 0});
     // hosszúság: rövid magánhangzó rövid sáv, hosszú magánhangzó háromszor olyan hosszú, a hang közben telik meg
     const ln = s.m === 'v' && !this.word && this.o.length !== false, L = this.len; L.hidden = !ln;
     if (ln) { L.style.setProperty('--c', this.theme.voice); L.style.width = s.len > 1 ? '84px' : '28px'; const q = this.score?.len; L.firstChild.style.transform = `scaleX(${this.mode === 'poster' ? 1 : q ? clamp((this.t - q[0]) / (q[1] - q[0])) : 0})`; }
@@ -888,15 +892,15 @@ class Szaj {
     cx.drawImage(eng.canvas, 0, 0);
     if (this.fade) { const a = 1 - (now - this.fade) / 260; if (a > 0) { cx.globalAlpha = a; cx.drawImage(this.ghost, 0, 0, W, H); cx.globalAlpha = 1; } else this.fade = 0; }
     this.dirty = false; this.n = (this.n || 0) + 1;
-    return this.mode === 'play' || !!this.from || !!this.fade || (this.mode === 'poster' && live);
+    return this.mode === 'play' || (this.mode === 'seek' && live) || !!this.from || !!this.fade || (this.mode === 'poster' && live);
   }
 }
 // tartalék WebGL nélkül: a 2D metszet (hangkepzes.js)
 function flatMount(el, id, o) {
   let c = window.Artic?.mount(el, id, {slow: o.slow}); const re = k => { id = norm(k) || id; c = window.Artic?.mount(el, id, {slow: o.slow}); };
-  return {play: s => { c?.play(s); return Promise.resolve(); }, stop: () => c?.stop(), setKey: re, setView() {}, setTheme() {}, destroy() { c?.stop(); el.replaceChildren(); }, flat: true};
+  return {play: s => { c?.play(s); return Promise.resolve(); }, stop: () => c?.stop(), setKey: re, setView() {}, setTheme() {}, turn() {}, toStep: () => { c?.play(true); return Promise.resolve(); }, destroy() { c?.stop(); el.replaceChildren(); }, flat: true};
 }
-const mount = (el, key, o = {}) => !norm(key) ? (el.replaceChildren(), {play: () => Promise.resolve(), stop() {}, setKey() {}, setView() {}, setTheme() {}, destroy() {}}) : ready() && !dead ? new Szaj(el, key, o) : flatMount(el, norm(key), o);
+const mount = (el, key, o = {}) => !norm(key) ? (el.replaceChildren(), {play: () => Promise.resolve(), stop() {}, setKey() {}, setView() {}, setTheme() {}, turn() {}, toStep: () => Promise.resolve(), destroy() {}}) : ready() && !dead ? new Szaj(el, key, o) : flatMount(el, norm(key), o);
 // a lépések szövege a hangkepzes.js-ből (ott nincs külön függvény rá: egy leválasztott elembe rajzoltatjuk és kiolvassuk)
 const stepC = {};
 function steps(key) { const k = norm(key); if (!k) return []; if (stepC[k]?.length) return stepC[k]; if (!window.Artic) return []; const d = document.createElement('div'); window.Artic.mount(d, k)?.stop(); return stepC[k] = [...d.querySelectorAll('.artic-steps li span')].map(e => e.textContent); }

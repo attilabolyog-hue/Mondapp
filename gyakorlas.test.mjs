@@ -10,7 +10,7 @@ const make = (item, opt = {}) => {
 const kutya = {id: 'kutya', t: 'kutya', track: 'szo', level: 1};
 { // elsőre jó
   const x = make(kutya); await x.p.start(); x.v.ear.onHeard(['a kutya'], false);
-  const {ms, ...k} = x.of('kesz')[0]; assert.deepEqual(k, {tries: 1, cue: 0, bad: [], close: false, skipped: false}); assert.ok(ms >= 0);
+  const {ms, ...k} = x.of('kesz')[0]; assert.deepEqual(k, {tries: 1, cue: 0, bad: [], judged: true, close: false, skipped: false}); assert.ok(ms >= 0);
 }
 { // lépcsős segítség: újra, lassan, száj, együtt; a végén siker; közben sosem léptet
   const x = make(kutya); await x.p.start();

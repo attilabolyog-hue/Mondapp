@@ -40,7 +40,7 @@ export class Proba {
     this.ear = this.voice.listen({
       words: [this.target, ...(this.item.near || [])],
       onLevel: v => this.on('ero', v),
-      onState: s => { if (['pihen', 'tiltva', 'nincs', 'net'].includes(s)) this.ear = null; if (s === 'net') { this.judge = false; this.on('mik', 'net'); } else this.on('mik', s); },
+      onState: s => { if (['pihen', 'tiltva', 'nincs', 'net'].includes(s)) { this.ear = null; clearTimeout(this.timer); } if (s === 'net' || s === 'nincs') this.judge = false; this.on('mik', s); },   // felismerő nélkül felvétel és visszahallgatás marad
       onHeard: (alts, fin) => this.heard(alts, fin),
     });
     this.nudge();
@@ -52,7 +52,7 @@ export class Proba {
   heard(alts, fin) {
     if (this.over || !this.ear) return; this.nudge();
     this.ms ??= Date.now() - this.t0;
-    if (alts.some(a => said(this.target, a))) return this.win();
+    if (alts.some(a => [this.target, ...(this.item.accept || [])].some(t => said(t, a)))) return this.win();
     this.on('resz', alts[0]);
     if (!fin) return;
     this.tries++;
@@ -84,6 +84,7 @@ export class Proba {
 
   win() { if (this.over) return; this.end({skipped: false}); this.voice.buzz('jo'); }
   skip() { this.end({skipped: true}); }
-  end(r) { if (this.over) return; this.over = true; this.turn++; this.quietStop(); this.on('mik', 'ki'); this.on('kesz', {tries: this.tries + (this.judge && !r.skipped ? 1 : 0), cue: this.judge ? Math.max(0, this.cue - 1) : 1, bad: this.bad, ms: this.ms, close: !!this.close, ...r}); }
+  end(r) { if (this.over) return; this.over = true; this.turn++; this.quietStop(); this.on('mik', 'ki'); this.on('kesz', {tries: this.tries + (this.judge && !r.skipped ? 1 : 0), cue: this.judge ? Math.max(0, this.cue - 1) : 1, bad: this.bad, judged: !!this.judge, ms: this.ms, close: !!this.close, ...r}); }
+  pause() { this.turn++; this.quietStop(); this.voice.hush?.(); this.on('minta', null); this.on('mik', 'ki'); }
   stop() { this.over = true; this.turn++; this.quietStop(); this.voice.hush?.(); }
 }
