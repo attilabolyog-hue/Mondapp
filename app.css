@@ -164,7 +164,7 @@ h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.022em;paddin
 .utem button{min-width:76px;height:100px;border-radius:28px;background:var(--lap);font-size:32px;font-weight:800;padding:0 16px}.utem .eros{height:132px;align-self:center;font-size:40px}.utem{align-items:center}.utem .volt{background:var(--nyelv);color:var(--tinta)}
 /* beszélgetés */
 .szoveg{overflow:hidden;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;padding:8px 4px 0}
-.szoveg p{font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.szoveg p{font-size:var(--m,29px);font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .szoveg .te{background:var(--lap);border-radius:28px;padding:10px 20px;font-size:22px;font-weight:600;letter-spacing:0;align-self:flex-start;max-width:100%}
 .ajanlat{display:grid;gap:8px}.ajanlat button{min-height:58px;border-radius:29px;background:var(--lap);font-size:23px;font-weight:700;line-height:1.1;padding:4px 20px;display:flex;align-items:center;gap:12px;text-align:left}
 .ajanlat .kp{width:42px;height:42px}.ajanlat .be{background:var(--iras);color:var(--inv)}.ajanlat .ik{margin-left:auto}
@@ -190,7 +190,7 @@ h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.022em;paddin
   .racs button{grid-template-rows:48px 32px;font-size:31px}.racs .sz{width:66px;height:54px}
   .ter{height:calc(100% - var(--also) - 322px)}.lapos{gap:8px;padding-top:30px}.betusor .kor{height:56px}.lepes{font-size:24px;height:60px}.cta{height:72px}
   .mondo{--szaj:168px;--gomb:92px}.szo{line-height:1.12;margin-top:2px;min-height:65px}.csik{height:28px}.kepe{margin:4px 0 6px}.seg .pir{height:56px}.uz{font-size:24px;line-height:28px;min-height:28px;margin:4px -8px 3px}
-  .beszel .mondo{--szaj:140px;--gomb:84px}.szoveg p{font-size:25px}.ajanlat button{min-height:56px;font-size:21px}
+  .beszel .mondo{--szaj:140px;--gomb:84px}.szoveg p{font-size:var(--m,25px)}.ajanlat button{min-height:56px;font-size:21px}
   .kerd{font-size:24px;min-height:56px}.valaszok button{min-height:66px}.lapka,.hely{height:58px;font-size:29px}.also-uz{min-height:25px;font-size:20px}.nagyszo{font-size:46px}
 .keszlista span{height:33px;font-size:21px}
   .temak{gap:0}.temak button{font-size:20px}.lepesek{gap:7px}.lepesek button{min-height:58px;font-size:20px}

@@ -18,11 +18,11 @@ kepernyok.beszel = () => {
   const el = h(`<div class="kep-er gyak beszel"><div class="sor"><button class="pir" data-a="vege">${ik('x')}Vége</button><button class="pir" data-a="ujra">${ik('hang')}Ismételd</button></div><div class="szoveg rug" aria-live="polite"></div><div class="ajanlat"></div><div class="mondo"><div class="uz"></div></div></div>`);
   const sz = $(el, '.szoveg'), aj = $(el, '.ajanlat'), uz = $(el, '.uz'), gomb = new Szajgomb(() => mik()); $(el, '.mondo').append(gomb.el);
   let vege = false, tk = null, mit = '', fut = 0, utolso = '', lap = 0, figyel = false, tilt = false, sor = [], valasz = null, gyakorlo = false;
-  const esz = new Beszelgetes((m, o) => forras()(m, o), {rola: () => opt('rola', '')}), szabadon = () => !!forras() && !gyakorlo;
+  const esz = new Beszelgetes((m, o) => forras()(m, o), {rola: () => opt('rola', '')}), szabadon = () => opt('ai', true) && !!forras() && !gyakorlo;
   const elo = t => t === fut && !vege;
   // Kiírja és kimondja; utána figyel (ha kell).
   async function mond(txt, {v, te, hallgat = true, kiir = txt} = {}) {
-    const t = ++fut; esz.megszakit(); H.stopListening(); mit = txt; sz.innerHTML = `${te ? `<p class="te">Te: ${esc(te[0].toUpperCase() + te.slice(1))}</p>` : ''}<p>${esc(kiir.replace(/\{(\w+)\}/g, (_, k) => v?.[k] ?? ''))}</p>`; gomb.allapot('szol'); uz.textContent = 'Figyelj!';
+    const t = ++fut; esz.megszakit(); H.stopListening(); mit = txt; sz.style.removeProperty('--m'); sz.innerHTML = `${te ? `<p class="te">Te: ${esc(te[0].toUpperCase() + te.slice(1))}</p>` : ''}<p>${esc(kiir.replace(/\{(\w+)\}/g, (_, k) => v?.[k] ?? ''))}</p>`; gomb.allapot('szol'); uz.textContent = 'Figyelj!';
     const ok = await mondja(txt, v); if (!elo(t)) return false; if (hallgat) hallg(); else gomb.allapot('var'); return ok;
   }
   function hallg() {
@@ -38,16 +38,20 @@ kepernyok.beszel = () => {
   // ---- szabad beszélgetés: a modell mondatonként felel, minden mondatot azonnal kimond ----
   const APP = ['mondd', 'hang', 'gyakorlas', 'tema', 'jatek', 'haladas', 'ido', 'datum', 'ujra', 'lassan'];
   // Az app kezelése csak rövid kérés lehet; „Mondd el, hogyan kell…” már a modellé.
+  // Beszélgetés közben a „társasjáték” vagy az „állatok” lehet egyszerű válasz is: játékot, témát csak határozott kérésre nyit.
+  const KERO = {jatek: /játss?z(unk|anék|hatunk)|játszani (szeretnék|akarok)|(szeretnék|akarok) játszani/i, tema: /gyakorol(junk|ni|nék)|mutasd|nyisd/i, gyakorlas: /gyakorol(junk|ni|nék)/i};
   function kihez(alts) {
     if (!szabadon()) return keres_(alts);
     const us = alts.map(a => understand(a, {topics: [...SZOTEMAK, ...MONDATTEMAK].map(t => t.name), games: JATEKOK.map(j => j.cim)}));
     if (us.some(u => u.do === 'baj')) return keres_(alts.filter((_, i) => us[i].do === 'baj'));
-    const u = us[0], app = APP.includes(u.do) && alts[0].trim().split(/\s+/).length < 8 && !(u.do === 'mondd' && /^(el|meg)( |$)/.test(u.arg));
+    const u = us[0], app = APP.includes(u.do) && (!KERO[u.do] || KERO[u.do].test(alts[0])) && alts[0].trim().split(/\s+/).length < 8 && !(u.do === 'mondd' && /^(el|meg)( |$)/.test(u.arg));
     app ? keres_(alts) : szabad(alts);
   }
+  // a hosszabb válasz kisebb betűvel fér ki; ha úgy sem, a régebbi mondat marad el
+  const befer = () => { for (;;) { for (const m of ['', '25px', '22px', '20px']) { sz.style.setProperty('--m', m); if (sz.scrollHeight <= sz.clientHeight + 1) return; } if (sz.children.length < 2) return; sz.firstChild.remove(); } };
   async function szabad(alts) {
     const t = ++fut, te = alts[0], Q = [], volt = []; let kesz = false, jelez = () => { }; esz.megszakit(); H.stopListening(); tk = null; aj.innerHTML = '';
-    const mutat = m => { sz.innerHTML = `${volt.length < 2 ? `<p class="te">Te: ${esc(cap(te))}</p>` : ''}${m.map(x => `<p>${esc(x)}</p>`).join('')}`; };
+    const mutat = m => { sz.innerHTML = `${volt.length < 2 ? `<p class="te">Te: ${esc(cap(te))}</p>` : ''}${m.map(x => `<p>${esc(x)}</p>`).join('')}`; befer(); };
     mutat([]); gomb.allapot('gondol'); uz.textContent = 'Gondolkodom…';
     const beszed = (async () => {
       for (;;) {
@@ -58,7 +62,7 @@ kepernyok.beszel = () => {
     let r = null; try { r = await esz.kerdez(alts, m => { Q.push(m); jelez(); }); } catch { } kesz = true; jelez();
     if (!await beszed || !elo(t)) return;
     if (!r && !volt.length) { temak(); return mond(navigator.onLine === false ? 'Most nincs internet. Válassz egy témát!' : 'Most nem tudok felelni. Próbáld újra, vagy válassz egy témát!', {te}); }
-    mit = utolso = volt.join(' '); aj.innerHTML = valaszGombok(r?.valaszok || []); hallg();
+    mit = utolso = volt.join(' '); aj.innerHTML = valaszGombok(r?.valaszok || []); befer(); hallg();
   }
   const valaszGombok = (v, kiemel) => v.slice(0, 3).map(c => `<button data-a="val" data-v="${esc(c)}"${kiemel === c ? ' class="be"' : ''}>${esc(c)}${ik('hang')}</button>`).join('') + (kiemel ? `<button data-a="tovabb" style="background:none">Tovább${ik('jobbra')}</button>` : '');
 
