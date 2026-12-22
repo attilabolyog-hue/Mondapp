@@ -12,10 +12,11 @@ export const napszaj = (n, w) => n ? szajSvg(n > 9 ? 'á' : n > 4 ? 'e' : 'é', 
 const BETUI = BETUK.map(b => b.t), NEHEZ = () => hardSounds(S);
 
 // ---------- Ma ----------
+let szajDb = 0;   // saját vágóazonosító kell: rejtett képernyő azonos nevű clipPath-ja elrontaná
 const nagySzaj = (cim, al, hiv) => {
-  const be = szajGorbe(174, 74, 150, 50, 188, .05, .35), mb = hiv.length > 8 ? 28 : 34;
-  return `<svg viewBox="0 0 348 288" aria-hidden="true"><path class="ajak" d="${szajGorbe(174, 74, 168, 72, 210, .09, .35)}"/><path class="nyilas" d="${be}"/><clipPath id="nszaj"><path d="${be}"/></clipPath><g clip-path="url(#nszaj)"><path class="fog" d="M24 20H324V${74 - 50 + 14}Q174 ${74 - 50 + 39} 24 ${74 - 50 + 14}z"/><ellipse class="nyelv" cx="174" cy="268" rx="150" ry="116"/></g>
-  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><use href="#play" x="${174 - hiv.length * mb * .27 - 26}" y="${206.5 - mb * .81}" width="${mb * .94}" height="${mb * .94}" style="color:var(--tinta)"/><text x="190" y="207" font-size="${mb}" letter-spacing="-.6" fill="var(--tinta)">${hiv}</text></g></svg>`;
+  const vag = `nszaj${szajDb++}`, be = szajGorbe(174, 74, 150, 50, 188, .05, .35), mb = hiv.length > 8 ? 28 : 34;
+  return `<svg viewBox="0 0 348 288" aria-hidden="true"><path class="ajak" d="${szajGorbe(174, 74, 168, 72, 210, .09, .35)}"/><path class="nyilas" d="${be}"/><clipPath id="${vag}"><path d="${be}"/></clipPath><g clip-path="url(#${vag})"><path class="fog" d="M24 20H324V${74 - 50 + 14}Q174 ${74 - 50 + 39} 24 ${74 - 50 + 14}z"/><ellipse class="nyelv" cx="174" cy="268" rx="150" ry="116"/></g>
+  <g class="felir"><text x="174" y="98" font-size="31" letter-spacing="-.46" fill="#fff">${cim}</text><text x="174" y="126" font-size="22" style="font-weight:600" fill="#fff">${al}</text><rect x="${174 - hiv.length * mb * .27 - 44}" y="171" width="${hiv.length * mb * .54 + 88}" height="62" rx="31" fill="var(--nyelv-el)"/><rect x="${174 - hiv.length * mb * .27 - 44}" y="165" width="${hiv.length * mb * .54 + 88}" height="62" rx="31" fill="#fff"/><use href="#play" x="${174 - hiv.length * mb * .27 - 26}" y="${206.5 - mb * .81}" width="${mb * .94}" height="${mb * .94}" style="color:var(--tinta)"/><text x="190" y="207" font-size="${mb}" letter-spacing="-.6" fill="var(--tinta)">${hiv}</text></g></svg>`;
 };
 kepernyok.ma = () => {
   const d = new Date(), n = mai(), g = goal(), marad = g - n, ma = dayNo(), het = (d.getDay() + 6) % 7;
@@ -55,14 +56,14 @@ kepernyok.hang = ({kulcs, szo}) => {
   <div class="sor lent"><button class="pir" data-a="ujra">${ik('play')}Újra</button><button class="pir${lassu ? ' be' : ''}" data-a="lassan" aria-pressed="${lassu}">${ik('teknos')}Lassan</button></div>
   <div class="lapos"><svg class="alap" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--lap)" d="M0 32C64 32 92 4 138 4c18 0 26 10 42 10s24-10 42-10c46 0 74 28 138 28v368H0z"/></svg>
   <div class="sor betusor"><button class="kor" data-a="elozo"></button><button class="b" data-a="szol"></button><button class="kor" data-a="kovetkezo"></button></div>
-  <div class="szamok">${[1, 2, 3].map(n => `<button data-a="lepes" data-i="${n - 1}" aria-label="${n}. lépés">${n}</button>`).join('')}</div><div class="lepes" aria-live="polite"></div>
+  <div class="szamok">${[1, 2, 3].map(n => `<button data-a="lepes" data-i="${n - 1}" aria-label="${n}. lépés">${n}. lépés</button>`).join('')}</div><div class="lepes" aria-live="polite"></div>
   <button class="cta" data-a="mondd">${ik('mic')}Most te mondd</button></div></div>`);
   const ter = $(el, '.ter'), k = () => lista[i], kerdo = () => S3.steps(k()), hangja = () => sample(BETUI.includes(k()) ? k() : soundOf(k()));
   const jel = n => { lep = Math.max(0, n); $$(el, '.szamok button').forEach((b, j) => b.classList.toggle('be', j === lep)); $(el, '.lepes').textContent = kerdo()[lep] || ''; };
   const nez = () => { $(el, '[data-a=nezet]').innerHTML = `${ik('szajik')}${{oldal: 'Szemből', szemben: 'Felülről', fel: 'Oldalról'}[nezet]}`; };
   const fej = () => {
     const a = $(el, '[data-a=elozo]'), b = $(el, '[data-a=kovetkezo]'); a.style.visibility = i ? '' : 'hidden'; b.style.visibility = i < lista.length - 1 ? '' : 'hidden';
-    a.innerHTML = ik('balra') + (lista[i - 1] || ''); b.innerHTML = (lista[i + 1] || '') + ik('jobbra'); const n = $(el, '[data-a=szol]'); n.innerHTML = `${szajSvg(k(), 80)}${k()}`; n.setAttribute('aria-label', `${k()} hang meghallgatása`);
+    a.innerHTML = ik('balra') + (lista[i - 1] || ''); b.innerHTML = (lista[i + 1] || '') + ik('jobbra'); const n = $(el, '[data-a=szol]'); n.innerHTML = `${szajSvg(k(), 60)}<span${k().length < 2 ? ' class="par"' : ''}>${k().length < 2 ? cap(k()) + ' ' : ''}${k()}</span>`; n.setAttribute('aria-label', `${k()} hang meghallgatása`);
   };
   // A bemutató: a három lépés egymás után, mindegyiket fel is olvassa, a végén a hang. Bármilyen koppintás megszakítja.
   async function bemutat() {
@@ -160,7 +161,7 @@ kepernyok.gyak = ({cim, elemek, innen, kepe}) => {
   async function utazik() {
     if (calm()) return; const g = m.gomb, c = $(g.el, 'svg').getBoundingClientRect(), d = h('<div class="nagy" aria-hidden="true"></div>'); svg = d;
     d.style.cssText = `position:fixed;margin:0;left:${innen.left}px;top:${innen.top}px;width:${innen.width}px;height:${innen.height}px;transform-origin:0 0;z-index:4;pointer-events:none;will-change:transform`;
-    d.innerHTML = kepe.replaceAll('nszaj', 'nszaj2'); document.body.append(d); $(d, '.felir').animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}); g.nyitva(); g.el.style.opacity = 0;
+    d.innerHTML = kepe.replaceAll('nszaj', 'uszaj'); document.body.append(d); $(d, '.felir').animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}); g.nyitva(); g.el.style.opacity = 0;
     for (const e of [...el.children].filter(e => !e.contains(m.el))) e.animate([{opacity: 0}, {}], {duration: 260}); $$(m.el, ':scope > :not(.alj)').forEach(e => e.animate([{opacity: 0, transform: 'translateY(16px)'}, {}], {duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)'}));
     await new Spring(0, x => { d.style.transform = `translate(${(c.left - innen.left) * x}px,${(c.top - innen.top) * x}px) scale(${1 + (c.width / innen.width - 1) * x},${1 + (c.height / innen.height - 1) * x})`; }, {response: .42, eps: .004}).to(1);
     g.el.style.opacity = ''; $(g.el, '.mik').animate([{scale: .6, opacity: 0}, {}], {duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)'}); g.enged(); d.remove();
@@ -172,8 +173,8 @@ kepernyok.gyak = ({cim, elemek, innen, kepe}) => {
 kepernyok.kesz = ({jo, cim, mondat}) => {
   const n = mai(), g = goal(), nap = n >= g, u = jo.filter(i => !i.elo), txt = mondat || (jo.length ? `${jo.length} ${jo.every(i => i.track === 'hang') ? 'hang' : jo.every(i => i.track === 'szo' && !i.t.includes(' ')) ? 'szó' : 'feladat'} sikerült!` : 'Holnap is lesz nap. Pihenj egyet!');
   const el = h(`<div class="kep-er"><div class="nagy kis">${nagySzaj('', '', '').replace(/<g class="felir">.*<\/g>/s, '')}</div><h1>${nap ? 'Mára kész vagy.' : 'Megvan egy kör.'}</h1><p class="monda">${txt}${nap ? '' : ` Mára még ${g - n} maradt.`}</p>
-  <div class="keszlista rug">${u.slice(0, innerHeight < 681 ? 6 : 10).map(i => `<span>${i.t.length < 13 ? szajSvg(hangjai(i.t)[0], 34) : ''}${esc(i.t.length > 24 ? '' : i.t)}</span>`).join('')}</div>
-  <button class="pir feher" data-a="meg">${nap ? 'Még tíz szó' : 'Folytassuk'}</button><button class="cta" data-a="kesz">Kész</button></div>`);
+  <div class="keszlista rug">${u.slice(0, 10).map(i => `<span>${i.t.length < 13 ? szajSvg(hangjai(i.t)[0], 34) : ''}${esc(i.t.length > 24 ? '' : i.t)}</span>`).join('')}</div>
+  ${nap ? '<button class="pir feher" data-a="meg">Még tíz szó</button><button class="cta" data-a="kesz">Kész</button>' : '<button class="pir feher" data-a="kesz">Most ennyi elég</button><button class="cta" data-a="meg">Folytassuk</button>'}</div>`);
   gombok(el, {meg: () => csere('gyak', {cim: 'nap', elemek: napi(nap ? 10 : Math.max(3, g - n))}), kesz: () => vissza()});
   return {el, szin: 'ma', be() { H.buzz('jo'); H.speak(egyet(nap ? SEG.praise.nap : SEG.praise.kor)); }};
 };

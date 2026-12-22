@@ -23,7 +23,7 @@ kepernyok.beszel = () => {
   function hallg() {
     if (vege) return; if (tilt || !H.canHear()) { gomb.allapot(tilt ? 'nincs' : 'var'); uz.textContent = tilt ? 'A mikrofon ki van kapcsolva.' : 'Koppints egy válaszra!'; return; } figyel = true;
     H.listen({words: tk?.turn ? tk.words() : [], onLevel: x => gomb.ero(x), onHeard: hall, onState: s => {
-      if (vege) return; if (s === 'figyel' || s === 'beszel') { gomb.allapot('hallgat'); uz.textContent = 'Hallgatlak'; }
+      if (vege) return; if (s === 'figyel' || s === 'beszel') { gomb.allapot('hallgat'); uz.textContent = s === 'figyel' ? 'Most te mondd!' : 'Hallgatlak'; }
       else if (s === 'tiltva') { tilt = true; gomb.allapot('nincs'); uz.textContent = 'A mikrofon ki van kapcsolva.'; } else if (s === 'net' || s === 'nincs') { gomb.allapot('var'); uz.textContent = 'Nincs net: koppints egy válaszra!'; } else if (s === 'pihen') { gomb.allapot('var'); uz.textContent = 'Nyomd meg, ha kész vagy!'; }
     }});
   }

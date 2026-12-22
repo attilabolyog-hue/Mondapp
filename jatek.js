@@ -100,7 +100,7 @@ const B = {
       const r = await new Promise(kov => {
         const gomb = new Szajgomb(() => p.mic()), e = {...szoElem(w.w), track: undefined}; $(k.tabla, '.alj')?.remove(); $(k.tabla, '.mondo').append(gomb.el);
         const p = new Proba(e, {speak: H.speak, listen: H.listen, stopListening: H.stopListening, recordOnce: H.recordOnce, playBlob: H.playBlob, canHear: H.canHear, buzz: H.buzz, hush: H.hush}, (ev, d) => {
-          if (ev === 'mik') { gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'var' ? 'szol' : 'var'); uz.textContent = {figyel: 'Hallgatlak', beszel: 'Hallgatlak', felvesz: 'Mondd most!', ki: 'Nyomd meg, és mondd!', pihen: 'Nyomd meg, ha kész vagy!', net: 'Nincs net. Vedd fel a hangod!', nincs: 'Vedd fel a hangod!', tiltva: 'A mikrofon ki van kapcsolva.'}[d] || 'Figyelj!'; }
+          if (ev === 'mik') { gomb.allapot(['figyel', 'beszel', 'felvesz'].includes(d) ? 'hallgat' : d === 'var' ? 'szol' : 'var'); uz.textContent = {figyel: 'Most te mondd!', beszel: 'Hallgatlak', felvesz: 'Most te mondd!', ki: 'Nyomd meg, és mondd!', pihen: 'Nyomd meg, ha kész vagy!', net: 'Nincs net. Vedd fel a hangod!', nincs: 'Vedd fel a hangod!', tiltva: 'A mikrofon ki van kapcsolva.'}[d] || 'Figyelj!'; }
           else if (ev === 'ero') gomb.ero(d); else if (ev === 'segit') { miss++; sug = d >= 4 ? w.w.length : Math.min(w.w.length, d + alap); rajz(); if (d > 2) k.fontos(); } else if (ev === 'dontes') p.accept();
           else if (ev === 'kesz') { gomb.allapot(d.skipped ? 'var' : 'jo'); kov(d); }
         }, {first: true});
