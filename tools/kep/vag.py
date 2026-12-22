@@ -5,7 +5,7 @@ M = 320; _s = None
 def maszk(im):
     global _s
     from rembg import remove, new_session
-    _s = _s or new_session('birefnet-general')
+    _s = _s or new_session('birefnet-general-lite')
     return remove(im, session=_s, only_mask=True).convert('L')
 def folt(size, id):
     # szabálytalan, ecsettel húzott szélű lekerekített folt
