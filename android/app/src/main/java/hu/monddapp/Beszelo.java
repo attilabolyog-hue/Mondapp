@@ -115,6 +115,7 @@ final class Beszelo {
                 Log.i(TAG, String.format("élő hang: %.2f mp hang %.2f mp alatt, arány %.2f, %d lépés", w.length / (float) SR, mp, arany, lepes));
                 if (naplo != null) ment(w, id + "-" + n++);
                 while (!sor.offer(w, 200, TimeUnit.MILLISECONDS)) if (en != kor) return;
+                if (w.length < 2 * SR) continue;   // rövid mondatból nem derül ki, gyors-e a telefon
                 if (arany > .8f && lepes > 5) lepes = 5; else if (arany > 1.6f) allapot = "nincs";   // ilyen lassan nem lehet beszélgetni: marad a telefon hangja
             }
             while (!sor.offer(CSEND, 200, TimeUnit.MILLISECONDS)) if (en != kor) return;
