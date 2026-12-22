@@ -3,7 +3,7 @@ name: APK
 on:
   push:
     branches: [main, v2]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'tools/hang/**', '.github/workflows/hang*.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,7 +35,8 @@ jobs:
       - name: Aláírás ellenőrzése
         run: |
           mkdir out && cp android/app/build/outputs/apk/release/app-release.apk out/Monddapp.apk && cp android/app/build/outputs/apk/debug/app-debug.apk out/debug.apk
-          "$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs out/Monddapp.apk | head -4; ls -la out
+          "$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs out/Monddapp.apk | tee cert.txt; ls -la out
+          grep -q 1041594e93e2183b88476959afa390e2de3850a28b9e82eeebb7e670a3208ac9 cert.txt   # más kulccsal aláírt app nem frissítené a régit
       - uses: actions/upload-artifact@v7
         with: {name: apk, path: out}
 

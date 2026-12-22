@@ -1,0 +1,20 @@
+# Egyszeri összehasonlítás: melyik szabadon használható magyar hang a legérthetőbb és legtermészetesebb.
+name: Hangpróba
+on:
+  push: {paths: ['tools/hang/proba.py', '.github/workflows/hangproba.yml']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  proba:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: {hang: [anna, berta, imre, F1, F2, F3, F4, F5, M1, M3]}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q piper-tts supertonic faster-whisper librosa soundfile numpy && sudo apt-get install -yq ffmpeg >/dev/null
+      - run: python tools/hang/proba.py ${{ matrix.hang }} out/${{ matrix.hang }}
+      - uses: actions/upload-artifact@v7
+        with: {name: 'hang-${{ matrix.hang }}', path: out}

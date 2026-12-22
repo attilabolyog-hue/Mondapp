@@ -12,6 +12,7 @@ import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognitionSupport;
 import android.speech.RecognitionSupportCallback;
@@ -24,6 +25,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -99,6 +101,9 @@ public class MainActivity extends ComponentActivity {
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }   // kevés memória: újratölt, nem áll le
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -289,8 +294,13 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void mond(String text, float rate, String id) {
             if (!ttsReady) { emit("mondta", "id", id, "hiba", true); return; }
-            tts.setSpeechRate(rate);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id);
+            runOnUiThread(() -> { mute(false); tts.setSpeechRate(rate); tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id); });
+        }
+
+        /** Ha a mikrofont kétszer elutasították, az Android többé nem kérdez: csak a beállításokban lehet engedélyezni. */
+        @JavascriptInterface
+        public void beallitasok() {
+            runOnUiThread(() -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))));
         }
 
         @JavascriptInterface public void csend() { if (ttsReady) tts.stop(); }
