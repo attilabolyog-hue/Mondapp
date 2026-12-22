@@ -1,0 +1,58 @@
+# Nyelvi modellek próbája magyarul, az ingyenes építőgépen. Csak a proba-ai ágon fut; a modelleket a proba/modellek.json sorolja fel.
+name: Modellpróba
+on:
+  push: {branches: [proba-ai], paths: ['proba/**', '.github/workflows/proba-ai.yml']}
+permissions: {contents: read}
+concurrency: {group: proba-ai, cancel-in-progress: true}
+env: {LLAMA: b13604}
+
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    outputs: {m: '${{ steps.l.outputs.m }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - id: l
+        run: echo "m=$(jq -c . proba/modellek.json)" >> "$GITHUB_OUTPUT"
+  proba:
+    needs: lista
+    if: needs.lista.outputs.m != '[]'
+    strategy: {fail-fast: false, matrix: {m: '${{ fromJSON(needs.lista.outputs.m) }}'}}
+    name: ${{ matrix.m.nev }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: llama.cpp
+        if: ${{ !matrix.m.litert }}
+        run: |
+          mkdir ll && curl -sSfL "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" | tar xz -C ll
+          echo "SZ=$(find "$PWD/ll" -name llama-server -type f)" >> "$GITHUB_ENV"; lscpu | grep -E 'Model name|Thread'; free -m; df -h / | tail -1
+      - name: Modell letöltése
+        if: matrix.m.url
+        run: curl -sSfL --retry 5 -o modell.gguf "https://huggingface.co/${{ matrix.m.url }}" && ls -l modell.gguf
+      - name: Modell átalakítása
+        if: matrix.m.atalakit
+        run: |
+          git clone -q --depth 1 -b "$LLAMA" https://github.com/ggml-org/llama.cpp src
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sentencepiece protobuf huggingface_hub ./src/gguf-py
+          hf download "${{ matrix.m.atalakit }}" --local-dir hf --exclude '*.pth' > /dev/null
+          python src/convert_hf_to_gguf.py hf --outtype bf16 --outfile f16.gguf 2>&1 | tail -3
+          "$(dirname "$SZ")/llama-quantize" f16.gguf modell.gguf ${{ matrix.m.kvant }} 4 2>&1 | tail -3; rm -rf f16.gguf hf
+      - name: Próba
+        if: ${{ !matrix.m.litert }}
+        env: {VALTOZAT: "${{ matrix.m.valtozat || 'A,B' }}", MAGOK: "${{ matrix.m.magok || '1' }}"}
+        run: python proba/futtat.py "${{ matrix.m.nev }}" modell.gguf "$SZ" 4
+      - name: Próba LiteRT-LM-mel
+        if: matrix.m.litert
+        env: {VALTOZAT: "${{ matrix.m.valtozat || 'A,B' }}"}
+        run: |
+          pip install -q litert-lm-api==0.21.0
+          curl -sSfL --retry 5 -o modell.litertlm "https://huggingface.co/${{ matrix.m.litert }}" && ls -l modell.litertlm
+          python proba/litert.py "${{ matrix.m.nev }}" modell.litertlm 2>&1 | grep -v '^[IW]0' | tail -40
+          test -s "eredmeny-${{ matrix.m.nev }}.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: 'er-${{ matrix.m.nev }}', path: "eredmeny-*.json\nszerver.log", if-no-files-found: ignore}
