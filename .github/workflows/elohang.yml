@@ -1,7 +1,7 @@
 # Élő beszéd próbája: a hangmodell kicsinyítése és mérése. Csak a proba-hangelo ágon fut.
 name: Élő hang
 on:
-  push: {branches: [proba-hangelo], paths: ['tools/hang/elo/**', '.github/workflows/elohang.yml']}
+  push: {branches: [proba-hangelo], paths: ['tools/hang/elo/kicsinyit.py', 'tools/hang/elo/mondatok.json']}
 permissions: {contents: read}
 jobs:
   meres:
